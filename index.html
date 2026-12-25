@@ -19,7 +19,7 @@
   <meta name="application-name" content="SV Gaschurn-Partenen (Öffentlich)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.json?v=2" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" id="favicon-link" type="image/jpeg" href="./app-icon-public.jpg" />
   <link rel="shortcut icon" id="shortcut-icon-link" type="image/jpeg" href="./app-icon-public.jpg" />
   <link rel="apple-touch-icon" id="apple-touch-icon-link" href="./app-icon-public.jpg" />
@@ -2820,7 +2820,14 @@
     }
 
     /* VERSTECKTER REDAKTIONS-MODUS (nur nach Auth-Login sichtbar) */
-    body:not(.editor-active) .editor-only { display: none !important; }
+    body:not(.editor-active) .editor-only,
+    body:not(.editor-active) .editor-bar,
+    body:not(.editor-active) .edit-inline-btn,
+    body:not(.editor-active) .editor-card-btns,
+    body:not(.editor-active) .season-editor-bar,
+    body:not(.editor-active) .chronik-upload-btn,
+    body:not(.editor-active) #toggle-post-form-btn,
+    body:not(.editor-active) #toggle-event-form-btn { display: none !important; }
 
     .editor-bar {
       position: sticky;
@@ -3605,7 +3612,7 @@
         </div>
 
         <div class="news-grid" id="news-container">
-          <div class="card empty-state" style="grid-column:1 / -1">Öffentliche Meldungen werden geladen …</div>
+          <div class="card empty-state" style="grid-column:1 / -1">Aktuell sind keine weiteren Sondermeldungen hinterlegt – besucht uns gerne an unseren regulären Öffnungstagen!</div>
         </div>
       </div>
 
@@ -3657,13 +3664,13 @@
         <h2 class="section-title" data-i18n="eventsTitle">Termine &amp; Feste</h2>
         <p class="section-sub" data-i18n-html="eventsSubHtml">
           Marktstände, Platzkonzerte, Ausrückungen und offene Schießabende in Gaschurn-Partenen. Mit einem Klick
-          speichern Sie jeden Termin direkt in Ihrem Kalender (<code>.ics</code>).
+          speichert ihr jeden Termin direkt in eurem Kalender (<code>.ics</code>).
         </p>
       </div>
 
       <div class="tab-section">
         <div class="editor-only" style="margin-bottom:16px;display:flex;justify-content:flex-end">
-          <button type="button" class="btn btn-brass" id="toggle-event-form-btn">+ Neuen Termin / Veranstaltung eintragen</button>
+          <button type="button" class="btn btn-brass editor-only" id="toggle-event-form-btn">+ Neuen Termin / Veranstaltung eintragen</button>
         </div>
 
         <!-- TERMIN-FORMULAR (nur nach Login sichtbar) -->
@@ -4146,7 +4153,7 @@
           <p class="kontakt-address-line" data-i18n="kontaktAddrCompact">📍 Schützenhaus Partenen · Rütler 43b, 6794 Partenen</p>
 
           <p class="hub-lead" data-i18n="clubBannerDesc">
-            Kommen Sie gerne auf ein gemütliches Beisammensein in unserer Schützenstube oder zum Gästeschießen vorbei!
+            Kommt gerne auf ein gemütliches Beisammensein in unserer Schützenstube oder zum Gästeschießen vorbei!
             Leihgewehre und eine ruhige Einweisung durch unsere Aufsicht stehen bereit – Vorkenntnisse sind nicht nötig.
           </p>
 
@@ -4393,9 +4400,9 @@
               <strong>ASVÖ Vorarlberg</strong>
               <span>asvoe-vbg.at ↗</span>
             </a>
-            <a class="kontakt-partner-pill" href="https://vbg.oekb.net/" target="_blank" rel="noopener noreferrer">
+            <a class="kontakt-partner-pill" href="https://www.vkb.at/" target="_blank" rel="noopener noreferrer">
               <strong>Vorarlberger Traditionsschützenregiment</strong>
-              <span data-i18n="partnerVkbPortal">Über VKB-Portal ↗</span>
+              <span data-i18n="partnerVkbPortal">vkb.at (VKB-Portal) ↗</span>
             </a>
             <a class="kontakt-partner-pill" href="https://www.gaschurn-partenen.at/" target="_blank" rel="noopener noreferrer">
               <strong data-i18n="partnerMunicipality">Gemeinde Gaschurn-Partenen</strong>
@@ -4413,16 +4420,17 @@
     <div class="container footer-inner">
       <div class="footer-grid">
         <div>
-          <p class="footer-brand">Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen</p>
+          <p class="footer-brand">KB Schützenverein Gaschurn-Partenen</p>
           <p class="footer-desc" data-i18n-html="footerDescHtml">
-            Öffentliche Vereins- und Gäste-App. ZVR-Zahl <span class="tabular" style="color:var(--brass)">624291509</span> ·
-            Obmann Simon Schweighofer · Vereinssitz: Rütler 43b, 6794 Partenen, Vorarlberg, Österreich.
+            Kameradschaftsbund und Schützenverein Gaschurn - Partenen (KB-SV-GP) · ZVR-Zahl <span class="tabular" style="color:var(--brass)">624291509</span> ·
+            Zustelladresse: Valschavielstraße 160, 6793 Gaschurn · Schützenhaus: Rütler 43b, 6794 Partenen, Vorarlberg, Österreich.
           </p>
         </div>
         <div>
           <p class="footer-heading" data-i18n="footerContactHeading">Kontakt &amp; Besuch</p>
           <ul class="footer-links">
             <li data-i18n="footerHoursLine">Jeden 2. Freitag von 19:00 bis 21:00 Uhr</li>
+            <li><a href="tel:+436503049466">+43 650 3049466</a></li>
             <li><a href="mailto:schutzenvereingaschurn@gmail.com">schutzenvereingaschurn@gmail.com</a></li>
             <li>
               <a href="https://www.google.com/maps/search/?api=1&query=R%C3%BCtler+43b+6794+Partenen" target="_blank" rel="noopener noreferrer" data-i18n="footerMapsLink">
@@ -4434,7 +4442,7 @@
         <div>
           <p class="footer-heading" data-i18n="footerLegalHeading">Pflichtangaben</p>
           <ul class="footer-links">
-            <li><button type="button" data-legal="impressum" data-i18n="footerImprintBtn">Impressum (§ 25 MedienG)</button></li>
+            <li><button type="button" data-legal="impressum" data-i18n="footerImprintBtn">Impressum (§ 5 ECG / § 25 MedienG)</button></li>
             <li><button type="button" data-legal="datenschutz" data-i18n="footerPrivacyBtn">Datenschutzerklärung</button></li>
           </ul>
         </div>
@@ -4524,7 +4532,7 @@
         </p>
         <div class="editor-field">
           <label for="login-email">E-Mail</label>
-          <input type="email" id="login-email" required autocomplete="username" value="schutzenvereingaschurn@gmail.com" />
+          <input type="email" id="login-email" required autocomplete="off" value="" placeholder="E-Mail-Adresse eingeben" />
         </div>
         <div class="editor-field">
           <label for="login-password">Passwort</label>
@@ -4683,7 +4691,7 @@
           newsTitle: "Aktuelles aus dem Vereinsleben",
           eventsKicker: "Öffentliche Veranstaltungen",
           eventsTitle: "Termine & Feste",
-          eventsSubHtml: "Marktstände, Platzkonzerte, Ausrückungen und offene Schießabende in Gaschurn-Partenen. Mit einem Klick speichern Sie jeden Termin direkt in Ihrem Kalender (<code>.ics</code>).",
+          eventsSubHtml: "Marktstände, Platzkonzerte, Ausrückungen und offene Schießabende in Gaschurn-Partenen. Mit einem Klick speichert ihr jeden Termin direkt in eurem Kalender (<code>.ics</code>).",
           eventsLoading: "Öffentliche Termine werden geladen …",
           eventsFooterNote: "Es werden ausschließlich öffentliche Termine angezeigt. Regulärer Öffnungstag im Schützenhaus Partenen: jeden 2. Freitag von 19:00 bis 21:00 Uhr.",
           terminePostsKicker: "Berichte & Fotogalerie",
@@ -4758,7 +4766,7 @@
           memorialEmpty: "Keine Einträge für diese Suche gefunden.",
           clubBannerKicker: "Schützenhaus Partenen",
           clubBannerTitle: "Besuch & Gästeschießen im Schützenhaus Partenen",
-          clubBannerDesc: "Kommen Sie gerne auf ein gemütliches Beisammensein in unserer Schützenstube oder zum Gästeschießen vorbei! Leihgewehre und eine ruhige Einweisung durch unsere Aufsicht stehen bereit – Vorkenntnisse sind nicht nötig.",
+          clubBannerDesc: "Kommt gerne auf ein gemütliches Beisammensein in unserer Schützenstube oder zum Gästeschießen vorbei! Leihgewehre und eine ruhige Einweisung durch unsere Aufsicht stehen bereit – Vorkenntnisse sind nicht nötig.",
           routeBtn: "📍 Route zum Schützenhaus (Google Maps)",
           clubBannerAddr: "Rütler 43b, 6794 Partenen, Vorarlberg",
           seasonKicker: "Saison 2026/2027",
@@ -4807,14 +4815,14 @@
           partyCopyHint: "Kein E-Mail-Programm eingerichtet? Einfach Text kopieren & im Webmail einfügen.",
           partnersKicker: "Verbundenheit & Dachverbände",
           partnersTitle: "Unsere Dachverbände & Gemeinde",
-          partnerVkbPortal: "Über VKB-Portal ↗",
+          partnerVkbPortal: "vkb.at (VKB-Portal) ↗",
           partnerMunicipality: "Gemeinde Gaschurn-Partenen",
-          footerDescHtml: "Öffentliche Vereins- und Gäste-App. ZVR-Zahl <span class=\"tabular\" style=\"color:var(--brass)\">624291509</span> · Obmann Simon Schweighofer · Vereinssitz: Rütler 43b, 6794 Partenen, Vorarlberg, Österreich.",
+          footerDescHtml: "Kameradschaftsbund und Schützenverein Gaschurn - Partenen (KB-SV-GP) · ZVR-Zahl <span class=\"tabular\" style=\"color:var(--brass)\">624291509</span> · Zustelladresse: Valschavielstraße 160, 6793 Gaschurn · Schützenhaus: Rütler 43b, 6794 Partenen, Vorarlberg, Österreich.",
           footerContactHeading: "Kontakt & Besuch",
           footerHoursLine: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr",
           footerMapsLink: "Google Maps Route",
           footerLegalHeading: "Pflichtangaben",
-          footerImprintBtn: "Impressum (§ 25 MedienG)",
+          footerImprintBtn: "Impressum (§ 5 ECG / § 25 MedienG)",
           footerPrivacyBtn: "Datenschutzerklärung",
           modalClose: "Schließen"
         },
@@ -5000,9 +5008,9 @@
           partyCopyHint: "No email app set up? Simply copy the inquiry text and paste it into your webmail.",
           partnersKicker: "Umbrella Organizations & Community",
           partnersTitle: "Partner Associations & Municipality",
-          partnerVkbPortal: "Via VKB Portal ↗",
+          partnerVkbPortal: "vkb.at (VKB Portal) ↗",
           partnerMunicipality: "Municipality of Gaschurn-Partenen",
-          footerDescHtml: "Public club and guest app. Association ID (ZVR) <span class=\"tabular\" style=\"color:var(--brass)\">624291509</span> · Chairman Simon Schweighofer · Registered address: Rütler 43b, 6794 Partenen, Vorarlberg, Austria.",
+          footerDescHtml: "Kameradschaftsbund und Schützenverein Gaschurn - Partenen (KB-SV-GP) · Association ID (ZVR) <span class=\"tabular\" style=\"color:var(--brass)\">624291509</span> · Mailing address: Valschavielstraße 160, 6793 Gaschurn · Clubhouse: Rütler 43b, 6794 Partenen, Vorarlberg, Austria.",
           footerContactHeading: "Contact & Visit",
           footerHoursLine: "Every 2nd Friday from 7:00 PM to 9:00 PM",
           footerMapsLink: "Google Maps Route",
@@ -5439,8 +5447,8 @@
           sortKey: "2026-12-14",
           dateText: "14.12.2026",
           featured: true,
-          excerpt: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr öffnen sich unsere Türen für Einheimische, Urlauber und Interessierte. Schauen Sie gerne unverbindlich zum Gästeschießen oder auf ein gutes Gespräch vorbei.",
-          body: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr laden wir herzlich ins Schützenhaus Partenen (Rütler 43b, 6794 Partenen) ein. Urlaubsgäste, Neubürger und Freunde des Vereins sind ohne Voranmeldung willkommen. Unsere Standaufsicht weist Sie ruhig in die Handhabung der bereitgestellten Leihgewehre ein."
+          excerpt: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr öffnen sich unsere Türen für Einheimische, Urlauber und Interessierte. Schaut gerne unverbindlich zum Gästeschießen oder auf ein gutes Gespräch vorbei.",
+          body: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr laden wir herzlich ins Schützenhaus Partenen (Rütler 43b, 6794 Partenen) ein. Urlaubsgäste, Neubürger und Freunde des Vereins sind ohne Voranmeldung willkommen. Unsere Standaufsicht weist euch ruhig in die Handhabung der bereitgestellten Leihgewehre ein."
         },
         {
           id: "ausklang",
@@ -5451,7 +5459,7 @@
           sortKey: "2026-12-08",
           dateText: "08.12.2026",
           excerpt: "Unser Dank gilt allen Gönnern, befreundeten Vereinen und Gemeindebürgern für die treue Verbundenheit im vergangenen Vereinsjahr.",
-          body: "Hinter uns liegt ein schönes Vereinsjahr mit feierlichen Ausrückungen, gut besuchten Freitagabenden und verlässlichem Zusammenhalt in Gaschurn-Partenen. Vielen Dank für Ihre Unterstützung!"
+          body: "Hinter uns liegt ein schönes Vereinsjahr mit feierlichen Ausrückungen, gut besuchten Freitagabenden und verlässlichem Zusammenhalt in Gaschurn-Partenen. Vielen Dank für eure Unterstützung!"
         },
         {
           id: "jugend",
@@ -5552,6 +5560,7 @@
         var homeGotoSeasonBtn = document.getElementById("home-goto-season-btn");
         if (!badgeCard && !badgeText && !badgeSub && !homeNextOpen) return;
 
+        sortSeasonDays();
         var todayIso = getTodayIsoLocal();
         var nextOpen = null;
         var nextClosedBeforeOpen = null;
@@ -5835,14 +5844,23 @@
       var LEGAL_CONTENT = {
         impressum: {
           title: "Impressum",
-          html: "<h3>Angaben gemäß § 25 Mediengesetz &amp; Vereinsgesetz 2002</h3>" +
-                "<p><strong>Medieninhaber &amp; Herausgeber:</strong> Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen<br />" +
-                "<strong>ZVR-Zahl:</strong> <span class='tabular'>624291509</span><br />" +
-                "<strong>Vereinssitz:</strong> Rütler 43b, 6794 Partenen, Bezirk Bludenz, Vorarlberg, Österreich<br />" +
-                "<strong>Vertretungsberechtigter:</strong> Obmann Simon Schweighofer<br />" +
-                "<strong>E-Mail:</strong> <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a><br />" +
-                "<strong>Zuständige Vereinsbehörde:</strong> Bezirkshauptmannschaft Bludenz</p>" +
-                "<h3>Grundlegende Richtung</h3>" +
+          html: "<h3>Angaben gemäß § 5 ECG, § 25 MedienG &amp; Vereinsgesetz 2002</h3>" +
+                "<p><strong>Medieninhaber &amp; Herausgeber (§ 1 Abs. 1 Statuten):</strong><br />" +
+                "KB Schützenverein Gaschurn-Partenen<br />" +
+                "<em>(Kameradschaftsbund und Schützenverein Gaschurn - Partenen, KB-SV-GP)</em></p>" +
+                "<p><strong>ZVR-Zahl:</strong> <span class='tabular'>624291509</span><br />" +
+                "<strong>Zuständige Vereinsbehörde:</strong> Bezirkshauptmannschaft Bludenz<br />" +
+                "<strong>Vereinssitz &amp; Zustelladresse (§ 1 Abs. 2 Statuten):</strong> Valschavielstraße 160, 6793 Gaschurn, Vorarlberg, Österreich<br />" +
+                "<strong>Vereinslokal / Schützenhaus:</strong> Rütler 43b, 6794 Partenen, Vorarlberg, Österreich</p>" +
+                "<h3>Vertretungsbefugte Organe (§ 13 Abs. 2 Statuten)</h3>" +
+                "<p><strong>Oberschützenmeister (Obmann):</strong> Simon Schweighofer<br />" +
+                "<strong>Schriftführerin:</strong> Sabrina Kinzl<br />" +
+                "<strong>Kassierin:</strong> Karin Stocker<br />" +
+                "<em>(Zeichnungsberechtigt für schriftliche Ausfertigungen gemeinsam mit der Schriftführerin Sabrina Kinzl bzw. in Geldangelegenheiten gemeinsam mit der Kassierin Karin Stocker)</em></p>" +
+                "<h3>Kontakt</h3>" +
+                "<p><strong>Telefon (Obmann):</strong> <a href='tel:+436503049466'>+43 650 3049466</a><br />" +
+                "<strong>E-Mail:</strong> <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a></p>" +
+                "<h3>Grundlegende Richtung (§ 25 MedienG)</h3>" +
                 "<p>Diese öffentlich zugängliche Webseite informiert Gäste, Urlauber und Gemeindebürger über den gemeinnützigen Verein, seine Geschichte, öffentliche Veranstaltungen und Öffnungszeiten.</p>" +
                 "<h3>Haftung &amp; Urheberrecht</h3>" +
                 "<p>Inhalte werden sorgfältig gepflegt. Für externe verlinkte Seiten wird keine Haftung übernommen. Fotos, Vereinswappen und Texte unterliegen dem Urheberrecht.</p>"
@@ -5850,15 +5868,15 @@
         datenschutz: {
           title: "Datenschutzerklärung",
           html: "<h3>1. Verantwortlicher</h3>" +
-                "<p>Verantwortlich im Sinne der DSGVO und des TKG 2021 ist der <strong>Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen</strong>, Obmann Simon Schweighofer, ZVR 624291509, Rütler 43b, 6794 Partenen, E-Mail: <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a>.</p>" +
+                "<p>Verantwortlich im Sinne der DSGVO und des TKG 2021 ist der <strong>KB Schützenverein Gaschurn-Partenen</strong> (Kameradschaftsbund und Schützenverein Gaschurn - Partenen, KB-SV-GP), Obmann Simon Schweighofer, ZVR 624291509, Zustelladresse: Valschavielstraße 160, 6793 Gaschurn (Schützenhaus: Rütler 43b, 6794 Partenen), Tel.: <a href='tel:+436503049466'>+43 650 3049466</a>, E-Mail: <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a>.</p>" +
                 "<h3>2. Hosting über GitHub Pages</h3>" +
                 "<p>Diese Seite wird über <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf können technisch notwendige Server-Logdaten (z. B. IP-Adresse, Zeitpunkt, Browsertyp) zur Auslieferung und Sicherheit verarbeitet werden.</p>" +
                 "<h3>3. Öffentliche Inhalte über Google Firebase</h3>" +
                 "<p>Zur Darstellung öffentlicher Beiträge, Fotos, Öffnungstage und Seitentexte nutzt diese Homepage ein eigenes öffentliches Firebase-Projekt (Google Ireland Limited). Für Besucher werden keine personenbezogenen Nutzerkonten angelegt, keine Tracking-Cookies gesetzt und keine Analysetools eingesetzt.</p>" +
                 "<h3>4. Google Maps &amp; Kalender-Export</h3>" +
-                "<p>Der Button „Route zum Schützenhaus (Google Maps)“ öffnet einen externen Link zu <strong>Google Maps</strong> erst nach Ihrem aktiven Klick; es wird keine Karte automatisch eingebettet. Die Funktion „In Kalender speichern (.ics)“ erstellt eine Kalenderdatei vollständig lokal in Ihrem Browser.</p>" +
-                "<h3>5. Kontaktaufnahme &amp; Ihre Rechte</h3>" +
-                "<p>Schnellanfragen öffnen Ihr eigenes E-Mail-Programm (<code>mailto:</code>). Ihnen stehen die DSGVO-Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde bei der österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien, dsb.gv.at) zu.</p>"
+                "<p>Der Button „Route zum Schützenhaus (Google Maps)“ öffnet einen externen Link zu <strong>Google Maps</strong> erst nach eurem aktiven Klick; es wird keine Karte automatisch eingebettet. Die Funktion „In Kalender speichern (.ics)“ erstellt eine Kalenderdatei vollständig lokal in eurem Browser.</p>" +
+                "<h3>5. Kontaktaufnahme &amp; eure Rechte</h3>" +
+                "<p>Schnellanfragen öffnen euer eigenes E-Mail-Programm (<code>mailto:</code>). Euch stehen die DSGVO-Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde bei der österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien, dsb.gv.at) zu.</p>"
         }
       };
 
@@ -5866,14 +5884,23 @@
         impressum: {
           title: "Legal Notice / Imprint",
           html: "<p style='font-size:12.5px;color:var(--brass-ink);font-weight:600;margin-bottom:12px'>Convenience translation – the German legal notice is legally binding.</p>" +
-                "<h3>Information pursuant to § 25 Austrian Media Act &amp; Associations Act 2002</h3>" +
-                "<p><strong>Media Owner &amp; Publisher:</strong> Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen<br />" +
-                "<strong>ZVR Number (Association Register):</strong> <span class='tabular'>624291509</span><br />" +
-                "<strong>Registered Address:</strong> Rütler 43b, 6794 Partenen, District Bludenz, Vorarlberg, Austria<br />" +
-                "<strong>Authorized Representative:</strong> Chairman Simon Schweighofer<br />" +
-                "<strong>Email:</strong> <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a><br />" +
-                "<strong>Competent Authority:</strong> Bezirkshauptmannschaft Bludenz</p>" +
-                "<h3>Editorial Focus</h3>" +
+                "<h3>Information pursuant to § 5 Austrian ECG, § 25 Media Act &amp; Associations Act 2002</h3>" +
+                "<p><strong>Media Owner &amp; Publisher (§ 1 para. 1 Statutes):</strong><br />" +
+                "KB Schützenverein Gaschurn-Partenen<br />" +
+                "<em>(Kameradschaftsbund und Schützenverein Gaschurn - Partenen, KB-SV-GP)</em></p>" +
+                "<p><strong>ZVR Number (Association Register):</strong> <span class='tabular'>624291509</span><br />" +
+                "<strong>Competent Authority:</strong> Bezirkshauptmannschaft Bludenz<br />" +
+                "<strong>Registered Seat &amp; Mailing Address (§ 1 para. 2 Statutes):</strong> Valschavielstraße 160, 6793 Gaschurn, Vorarlberg, Austria<br />" +
+                "<strong>Clubhouse:</strong> Rütler 43b, 6794 Partenen, Vorarlberg, Austria</p>" +
+                "<h3>Authorized Representatives (§ 13 para. 2 Statutes)</h3>" +
+                "<p><strong>Chief Marksman (Chairman):</strong> Simon Schweighofer<br />" +
+                "<strong>Secretary:</strong> Sabrina Kinzl<br />" +
+                "<strong>Treasurer:</strong> Karin Stocker<br />" +
+                "<em>(Authorized to sign jointly for written documents with Secretary Sabrina Kinzl, or for financial matters jointly with Treasurer Karin Stocker)</em></p>" +
+                "<h3>Contact</h3>" +
+                "<p><strong>Phone (Chairman):</strong> <a href='tel:+436503049466'>+43 650 3049466</a><br />" +
+                "<strong>Email:</strong> <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a></p>" +
+                "<h3>Editorial Focus (§ 25 Austrian Media Act)</h3>" +
                 "<p>This public website informs guests, visitors, and local residents about our non-profit association, its history, public events, and clubhouse opening hours.</p>" +
                 "<h3>Liability &amp; Copyright</h3>" +
                 "<p>All content is maintained carefully. We assume no liability for external linked websites. Photos, the club crest, and texts are protected by copyright.</p>"
@@ -5882,7 +5909,7 @@
           title: "Privacy Policy",
           html: "<p style='font-size:12.5px;color:var(--brass-ink);font-weight:600;margin-bottom:12px'>Convenience translation – the German privacy policy is legally binding.</p>" +
                 "<h3>1. Controller</h3>" +
-                "<p>Responsible under the GDPR and Austrian TKG 2021: <strong>Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen</strong>, Chairman Simon Schweighofer, ZVR 624291509, Rütler 43b, 6794 Partenen, Email: <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a>.</p>" +
+                "<p>Responsible under the GDPR and Austrian TKG 2021: <strong>KB Schützenverein Gaschurn-Partenen</strong> (Kameradschaftsbund und Schützenverein Gaschurn - Partenen, KB-SV-GP), Chairman Simon Schweighofer, ZVR 624291509, Mailing address: Valschavielstraße 160, 6793 Gaschurn (Clubhouse: Rütler 43b, 6794 Partenen), Phone: <a href='tel:+436503049466'>+43 650 3049466</a>, Email: <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a>.</p>" +
                 "<h3>2. Hosting via GitHub Pages</h3>" +
                 "<p>This site is hosted via <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). Technically necessary server log data (e.g., IP address, timestamp, browser type) may be processed to deliver and secure the website.</p>" +
                 "<h3>3. Public Content via Google Firebase</h3>" +
@@ -6560,8 +6587,8 @@
           empty.className = "card empty-state";
           empty.style.gridColumn = "1 / -1";
           empty.textContent = t(
-            "Aktuell sind keine öffentlichen Meldungen veröffentlicht.",
-            "There are currently no public announcements published."
+            "Aktuell sind keine weiteren Sondermeldungen hinterlegt – besucht uns gerne an unseren regulären Öffnungstagen!",
+            "There are currently no additional special announcements – feel free to visit us on our regular opening days!"
           );
           newsContainer.appendChild(empty);
           return;
@@ -7553,10 +7580,11 @@
           return;
         }
         loginError.style.display = "none";
+        if (loginEmail) loginEmail.value = "";
         loginPassword.value = "";
         loginBackdrop.classList.add("open");
         document.body.style.overflow = "hidden";
-        setTimeout(function () { loginPassword.focus(); }, 60);
+        setTimeout(function () { if (loginEmail) loginEmail.focus(); else loginPassword.focus(); }, 60);
       }
 
       function closeLoginModal() {
@@ -7960,7 +7988,7 @@
         var estimatedPayloadBytes = estimatePostImagesPayloadBytes(finalImages);
         if (estimatedPayloadBytes > MAX_POST_TOTAL_BYTES) {
           postFormMsg.className = "editor-error";
-          postFormMsg.textContent = "Die ausgewählten Fotos sind zusammen zu groß (ca. " + Math.round(estimatedPayloadBytes / 1024) + " KB – maximal 850 KB pro Beitrag möglich). Bitte entfernen Sie 1–2 Fotos und versuchen Sie es erneut.";
+          postFormMsg.textContent = "Die ausgewählten Fotos sind zusammen zu groß (ca. " + Math.round(estimatedPayloadBytes / 1024) + " KB – maximal 850 KB pro Beitrag möglich). Bitte entfernt 1–2 Fotos und versucht es erneut.";
           postFormMsg.style.display = "block";
           return;
         }
@@ -8049,9 +8077,9 @@
             postFormMsg.className = "editor-error";
             var errText = String((err && err.message) || "");
             if (estimatedPayloadBytes > MAX_POST_TOTAL_BYTES || (err && err.code === "invalid-argument") || /exceeds the maximum allowed size|maximum size|1048576/i.test(errText)) {
-              postFormMsg.textContent = "Die ausgewählten Fotos sind zusammen zu groß (maximal 850 KB pro Beitrag möglich). Bitte entfernen Sie 1–2 Fotos und versuchen Sie es erneut.";
+              postFormMsg.textContent = "Die ausgewählten Fotos sind zusammen zu groß (maximal 850 KB pro Beitrag möglich). Bitte entfernt 1–2 Fotos und versucht es erneut.";
             } else {
-              postFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüfen Sie die Firestore-Regeln.";
+              postFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüft die Firestore-Regeln.";
             }
             postFormMsg.style.display = "block";
           });
@@ -8343,7 +8371,7 @@
             evSubmitBtn.disabled = false;
             evSubmitBtn.textContent = defaultBtnText;
             evFormMsg.className = "editor-error";
-            evFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüfen Sie die Firestore-Regeln.";
+            evFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüft die Firestore-Regeln.";
             evFormMsg.style.display = "block";
           });
       });
@@ -8409,7 +8437,7 @@
       function validatePartyForm(data) {
         if (!data.name) {
           showPartyMsg(t(
-            "Bitte geben Sie Ihren Namen / Ansprechpartner an.",
+            "Bitte gebt euren Namen / Ansprechpartner an.",
             "Please enter your name / contact person."
           ), true);
           if (partyNameInput) partyNameInput.focus();
@@ -8417,7 +8445,7 @@
         }
         if (!data.dateIso) {
           showPartyMsg(t(
-            "Bitte wählen Sie ein Wunschdatum aus.",
+            "Bitte wählt ein Wunschdatum aus.",
             "Please select a preferred date."
           ), true);
           if (partyDateInput) partyDateInput.focus();
@@ -8425,7 +8453,7 @@
         }
         if (!data.guestsRaw || isNaN(data.guests) || data.guests < 1) {
           showPartyMsg(t(
-            "Bitte geben Sie eine gültige Personenanzahl zwischen 1 und 30 ein.",
+            "Bitte gebt eine gültige Personenanzahl zwischen 1 und 30 ein.",
             "Please enter a valid number of guests between 1 and 30."
           ), true);
           if (partyGuestsInput) partyGuestsInput.focus();
@@ -8535,7 +8563,7 @@
             "?subject=" + encodeURIComponent(mail.subject) +
             "&body=" + encodeURIComponent(mail.body);
           showPartyMsg(t(
-            "Ihr E-Mail-Programm wird mit der ausgefüllten Termin-Anfrage geöffnet. Falls sich nichts öffnet, nutzen Sie bitte „Anfrage-Text kopieren“.",
+            "Euer E-Mail-Programm wird mit der ausgefüllten Termin-Anfrage geöffnet. Falls sich nichts öffnet, nutzt bitte „Anfrage-Text kopieren“.",
             "Your email app will open with the pre-filled inquiry. If nothing opens, please use “Copy inquiry text”."
           ), false);
           window.location.href = mailtoUrl;
@@ -8570,7 +8598,7 @@
             })
             .catch(function () {
               showPartyMsg(t(
-                "Kopieren nicht möglich. Bitte senden Sie Ihre Anfrage direkt an " + EMAIL + ".",
+                "Kopieren nicht möglich. Bitte sendet eure Anfrage direkt an " + EMAIL + ".",
                 "Unable to copy. Please send your inquiry directly to " + EMAIL + "."
               ), true);
             });
