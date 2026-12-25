@@ -1,0 +1,25 @@
+{
+  "id": "/sv-gaschurn-partenen/",
+  "name": "Kameradschaftsbund & Schützenverein Gaschurn-Partenen",
+  "short_name": "SV Gaschurn",
+  "description": "Öffentliche Vereins- und Gäste-Website des Kameradschaftsbund & Schützenverein Gaschurn-Partenen",
+  "start_url": "/sv-gaschurn-partenen/",
+  "scope": "/sv-gaschurn-partenen/",
+  "display": "standalone",
+  "background_color": "#0d3b46",
+  "theme_color": "#0d3b46",
+  "icons": [
+    {
+      "src": "./app-icon-public.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
