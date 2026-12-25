@@ -20,8 +20,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/jpeg" href="./app-icon-public.jpg" />
-  <link rel="apple-touch-icon" href="./app-icon-public.jpg" />
+  <link rel="icon" id="favicon-link" type="image/jpeg" href="./app-icon-public.jpg" />
+  <link rel="shortcut icon" id="shortcut-icon-link" type="image/jpeg" href="./app-icon-public.jpg" />
+  <link rel="apple-touch-icon" id="apple-touch-icon-link" href="./app-icon-public.jpg" />
+  <script>
+    (function () {
+      var iconProbe = new Image();
+      iconProbe.onerror = function () {
+        var ids = ["favicon-link", "shortcut-icon-link", "apple-touch-icon-link"];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (el) {
+            el.href = "./logo.png";
+            if (el.getAttribute("type")) el.setAttribute("type", "image/png");
+          }
+        }
+      };
+      iconProbe.src = "./app-icon-public.jpg";
+    })();
+  </script>
   <meta name="theme-color" content="#0d3b46" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3375,7 +3392,7 @@
     <div class="container editor-bar-inner">
       <div class="editor-bar-status">
         <span>✏️ Redaktions-Modus aktiv</span>
-        <span class="editor-bar-stats" id="editor-bar-stats">· 👁️ <span id="stat-views">–</span> Aufrufe · 📲 <span id="stat-shares">–</span>× geteilt</span>
+        <span class="editor-bar-stats" id="editor-bar-stats">· 👁️ <span id="stat-views">0</span> Aufrufe · 📲 <span id="stat-shares">0</span>× geteilt</span>
       </div>
       <div class="editor-bar-actions">
         <button type="button" class="editor-bar-btn" id="bar-new-post-btn">+ Beitrag mit Foto</button>
@@ -4047,10 +4064,18 @@
               <input
                 type="search"
                 id="memorial-search"
+                name="memorial-filter-query"
                 class="memorial-search"
+                value=""
                 placeholder="🔍 Nach Nachnamen oder Vornamen suchen..."
                 aria-label="Nach Nachnamen oder Vornamen suchen"
                 autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                data-lpignore="true"
+                data-1p-ignore="true"
+                data-form-type="other"
               />
               <button type="button" id="memorial-search-clear" class="memorial-search-clear" aria-label="Suche leeren">×</button>
             </div>
@@ -5296,20 +5321,42 @@
         }
       }
 
+      function renderStatsValues(data) {
+        var d = data || {};
+        if (statViewsEl) statViewsEl.textContent = formatStatNum(d.views || 0);
+        if (statSharesEl) statSharesEl.textContent = formatStatNum(d.shares || 0);
+      }
+
       function recordPublicView() {
         if (!db || typeof firebase === "undefined" || !firebase.firestore || !firebase.firestore.FieldValue) return;
         try {
           if (sessionStorage.getItem("sv_counted")) return;
-          sessionStorage.setItem("sv_counted", "1");
-        } catch (err) {
-          return;
-        }
-        try {
-          db.collection("public_stats").doc("counter").set(
+        } catch (err) {}
+        var ref = db.collection("public_stats").doc("counter");
+        var incView = function () {
+          return ref.set(
             { views: firebase.firestore.FieldValue.increment(1) },
             { merge: true }
-          ).catch(function () {});
-        } catch (err) {}
+          );
+        };
+        try {
+          ref.get().then(function (snap) {
+            if (snap && snap.exists) {
+              return incView();
+            }
+            return ref.set({ views: 1, shares: 0 });
+          }).catch(function () {
+            return incView();
+          }).then(function () {
+            try { sessionStorage.setItem("sv_counted", "1"); } catch (e) {}
+          }).catch(function () {});
+        } catch (err) {
+          try {
+            incView().then(function () {
+              try { sessionStorage.setItem("sv_counted", "1"); } catch (e) {}
+            }).catch(function () {});
+          } catch (e2) {}
+        }
       }
 
       function recordPublicShare() {
@@ -5323,15 +5370,30 @@
       }
 
       function startPublicStatsListener() {
+        if (statViewsEl && (!statViewsEl.textContent || statViewsEl.textContent.trim() === "–")) {
+          statViewsEl.textContent = "0";
+        }
+        if (statSharesEl && (!statSharesEl.textContent || statSharesEl.textContent.trim() === "–")) {
+          statSharesEl.textContent = "0";
+        }
         if (!db || statsUnsubscribe) return;
+        var ref = db.collection("public_stats").doc("counter");
         try {
-          statsUnsubscribe = db.collection("public_stats").doc("counter").onSnapshot(
+          ref.get().then(function (snap) {
+            renderStatsValues(snap && snap.exists ? snap.data() : { views: 0, shares: 0 });
+          }).catch(function () {
+            renderStatsValues({ views: 0, shares: 0 });
+          });
+        } catch (err) {}
+        try {
+          statsUnsubscribe = ref.onSnapshot(
             function (snap) {
-              var data = snap && snap.exists ? (snap.data() || {}) : {};
-              if (statViewsEl) statViewsEl.textContent = formatStatNum(data.views);
-              if (statSharesEl) statSharesEl.textContent = formatStatNum(data.shares);
+              renderStatsValues(snap && snap.exists ? snap.data() : { views: 0, shares: 0 });
             },
-            function () {}
+            function () {
+              if (statViewsEl && statViewsEl.textContent.trim() === "–") statViewsEl.textContent = "0";
+              if (statSharesEl && statSharesEl.textContent.trim() === "–") statSharesEl.textContent = "0";
+            }
           );
         } catch (err) {}
       }
@@ -5341,8 +5403,8 @@
           try { statsUnsubscribe(); } catch (err) {}
           statsUnsubscribe = null;
         }
-        if (statViewsEl) statViewsEl.textContent = "–";
-        if (statSharesEl) statSharesEl.textContent = "–";
+        if (statViewsEl) statViewsEl.textContent = "0";
+        if (statSharesEl) statSharesEl.textContent = "0";
       }
 
       var yearEl = document.getElementById("year");
@@ -8680,11 +8742,27 @@
       ];
 
       var memorialFilter = "all";
+      var memorialDetails = document.getElementById("gedenktafeln-gaschurn");
       var memorialTbody = document.getElementById("memorial-tbody");
       var memorialSearch = document.getElementById("memorial-search");
       var memorialClear = document.getElementById("memorial-search-clear");
       var memorialCount = document.getElementById("memorial-count");
       var memorialEmpty = document.getElementById("memorial-empty");
+
+      function resetMemorialView() {
+        memorialFilter = "all";
+        if (memorialSearch) memorialSearch.value = "";
+        document.querySelectorAll("[data-memorial-filter]").forEach(function (other) {
+          var active = other.getAttribute("data-memorial-filter") === "all";
+          other.classList.toggle("active", active);
+          other.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderMemorialTable();
+      }
+
+      if (memorialSearch) {
+        memorialSearch.value = "";
+      }
 
       function updateMemorialLabels() {
         if (memorialSearch) {
@@ -8819,14 +8897,27 @@
         });
       }
 
+      if (memorialDetails) {
+        memorialDetails.addEventListener("toggle", function () {
+          if (memorialDetails.open) {
+            resetMemorialView();
+          }
+        });
+      }
+
+      window.addEventListener("pageshow", function () {
+        resetMemorialView();
+      });
+
       document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           setLanguage(btn.getAttribute("data-set-lang"), false);
         });
       });
 
-      // Gespeicherte Sprache direkt beim Start anwenden
+      // Gespeicherte Sprache direkt beim Start anwenden und Gedenktafeln sofort leer/vollständig rendern
       setLanguage(currentLang, true);
+      resetMemorialView();
     })();
   </script>
 </body>
