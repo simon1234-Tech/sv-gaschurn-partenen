@@ -171,71 +171,6 @@
     @media (min-width: 640px) { .hero-inner { padding: 56px 32px 54px; } }
     @media (min-width: 1024px) { .hero-inner { padding: 62px 32px 62px; } }
 
-    /* Sprach-Umschalter (DE / EN) oben rechts im Kopfbereich */
-    .lang-switch-bar {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 6;
-    }
-
-    @media (min-width: 640px) {
-      .lang-switch-bar {
-        top: 20px;
-        right: 24px;
-      }
-    }
-
-    .lang-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: 9999px;
-      border: 1px solid rgba(243, 198, 119, 0.55);
-      background: rgba(8, 39, 47, 0.72);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-    }
-
-    .lang-pill-sep {
-      color: rgba(243, 198, 119, 0.45);
-      font-size: 11px;
-      line-height: 1;
-      user-select: none;
-      padding: 0 1px;
-    }
-
-    .lang-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 32px;
-      padding: 5px 11px;
-      border: 0;
-      border-radius: 9999px;
-      background: transparent;
-      color: #eaf2f4;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-
-    .lang-pill-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
-
-    .lang-pill-btn.active {
-      background: var(--brass);
-      color: var(--petrol-deep);
-    }
-
     .crest-wrap {
       width: 104px;
       height: 104px;
@@ -1418,76 +1353,6 @@
 
     .text-link-btn:hover { text-decoration-color: var(--petrol); }
 
-    .post-translate-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid #c9dbe0;
-      background: var(--petrol-soft);
-      color: var(--petrol);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      line-height: 1.3;
-      cursor: pointer;
-      transition: background-color 150ms ease, border-color 150ms ease;
-    }
-
-    .post-translate-link:hover:not(:disabled) {
-      background: #d8e6ea;
-      border-color: var(--petrol);
-    }
-
-    .post-translate-link:disabled {
-      opacity: 0.7;
-      cursor: wait;
-    }
-
-    .post-translate-link.is-translated {
-      border-color: #d4af66;
-      background: #fdf8eb;
-      color: #6b4e16;
-    }
-
-    .post-translate-link.is-translated:hover:not(:disabled) {
-      background: #f8efd6;
-      border-color: #b47d23;
-    }
-
-    .editor-en-details {
-      border: 1px solid #d4e0e3;
-      border-radius: 8px;
-      background: #f8fbfc;
-      overflow: hidden;
-    }
-
-    .editor-en-details summary {
-      cursor: pointer;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--petrol);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .editor-en-details summary::-webkit-details-marker { display: none; }
-    .editor-en-details summary::after { content: "▾"; font-size: 12px; color: var(--brass-ink); }
-    .editor-en-details[open] summary::after { transform: rotate(180deg); }
-
-    .editor-en-body {
-      padding: 4px 12px 12px;
-      display: grid;
-      gap: 10px;
-      border-top: 1px solid #e4ecee;
-    }
-
     .post-card-links {
       display: flex;
       flex-wrap: wrap;
@@ -2087,7 +1952,7 @@
     @media (max-width: 640px) {
       .memorial-summary { padding: 16px; }
       .memorial-body { padding: 16px; }
-      .memorial-summary-right span[data-i18n] { display: none; }
+      .memorial-summary-right span:first-child { display: none; }
       .memorial-search-wrap { max-width: none; }
     }
 
@@ -3426,15 +3291,6 @@
     />
     <div class="hero-scrim" aria-hidden="true"></div>
 
-    <!-- SPRACH-UMSCHALTER (DE / EN) -->
-    <div class="lang-switch-bar" role="group" aria-label="Sprache wählen / Choose language">
-      <div class="lang-pill">
-        <button type="button" class="lang-pill-btn active" data-set-lang="de" aria-pressed="true">🇩🇪 DE</button>
-        <span class="lang-pill-sep" aria-hidden="true">|</span>
-        <button type="button" class="lang-pill-btn" data-set-lang="en" aria-pressed="false">🇬🇧 EN</button>
-      </div>
-    </div>
-
     <div class="hero-inner">
       <div class="crest-wrap" id="hero-crest">
         <img
@@ -3450,10 +3306,10 @@
         </svg>
       </div>
 
-      <p class="hero-kicker tabular" data-i18n="heroKicker">ZVR 624291509 · Montafon, Vorarlberg</p>
-      <h1 class="hero-title" data-i18n="heroTitle">KAMERADSCHAFTSBUND &amp; SCHÜTZENVEREIN</h1>
+      <p class="hero-kicker tabular">ZVR 624291509 · Montafon, Vorarlberg</p>
+      <h1 class="hero-title">KAMERADSCHAFTSBUND &amp; SCHÜTZENVEREIN</h1>
       <p class="hero-subtitle">Gaschurn – Partenen</p>
-      <p class="hero-motto" data-i18n="heroMotto">Tradition · Kameradschaft · Heimat</p>
+      <p class="hero-motto">Tradition · Kameradschaft · Heimat</p>
 
       <!-- AUTOMATISCHE ÖFFNUNGSZEITEN-ANZEIGE AUS SAISON-TABELLE 2026/2027 (statisch, ohne Datenbank) -->
       <div class="ampel-card" id="ampel-card" role="status" aria-live="polite">
@@ -3463,8 +3319,8 @@
 
       <div class="hero-actions">
         <button type="button" class="btn btn-brass" id="share-btn">📲 Seite teilen</button>
-        <button type="button" class="btn btn-hero-ghost" id="qr-btn" data-i18n="qrBtn">📱 QR-Code</button>
-        <button type="button" class="btn btn-hero-ghost" data-go-tab="kontakt" data-i18n="heroRouteBtn">🎯 Schützenhaus &amp; Route</button>
+        <button type="button" class="btn btn-hero-ghost" id="qr-btn">📱 QR-Code</button>
+        <button type="button" class="btn btn-hero-ghost" data-go-tab="kontakt">🎯 Schützenhaus &amp; Route</button>
       </div>
     </div>
   </header>
@@ -3473,10 +3329,10 @@
   <nav class="desktop-nav" aria-label="Hauptnavigation" id="content-top">
     <div class="container desktop-nav-inner">
       <div class="nav-tabs" role="tablist">
-        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="aktuelles" data-i18n="navHome">🏠 Aktuelles</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="termine" data-i18n="navEvents">📅 Termine</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="chronik" data-i18n="navChronicle">📜 Chronik</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="kontakt" data-i18n="navContact">🎯 Schützenhaus &amp; Anfragen</button>
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="aktuelles">🏠 Aktuelles</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="termine">📅 Termine</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="chronik">📜 Chronik</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="kontakt">🎯 Schützenhaus &amp; Anfragen</button>
       </div>
     </div>
   </nav>
@@ -3489,9 +3345,9 @@
       <!-- 1. BLOCK: WILLKOMMEN -->
       <div class="tab-section">
         <div class="welcome-header">
-          <p class="kicker" data-i18n="welcomeKicker">Herzlich willkommen im hinteren Montafon</p>
+          <p class="kicker">Herzlich willkommen im hinteren Montafon</p>
           <h2 class="section-title">
-            <span data-i18n="aboutTitle">Über unseren Verein</span>
+            <span>Über unseren Verein</span>
             <button type="button" class="edit-inline-btn editor-only" data-edit-text="welcome">✏️ Bearbeiten</button>
           </h2>
         </div>
@@ -3506,7 +3362,7 @@
           <div class="home-hours-grid">
             <div class="home-hours-cell">
               <p class="home-hours-label">
-                <span data-i18n="hoursCardLabel">🕒 Öffnungszeiten Schützenhaus Partenen</span>
+                <span>🕒 Öffnungszeiten Schützenhaus Partenen</span>
                 <button type="button" class="edit-inline-btn editor-only" data-edit-text="hours">✏️ Bearbeiten</button>
               </p>
               <p class="home-hours-value" id="home-hours-title">Jeden 2. Freitag von 19:00 bis 21:00 Uhr</p>
@@ -3515,7 +3371,7 @@
 
             <div class="home-hours-cell">
               <p class="home-hours-label">
-                <span data-i18n="closingCardLabel">🔒 Schließregelung</span>
+                <span>🔒 Schließregelung</span>
                 <button type="button" class="edit-inline-btn editor-only" data-edit-text="closing">✏️ Bearbeiten</button>
               </p>
               <p class="home-hours-rule" id="home-closing-rule">
@@ -3525,7 +3381,7 @@
 
             <div class="home-hours-cell home-hours-cell--next">
               <p class="home-hours-label">
-                <span data-i18n="nextOpenLabel">📅 Nächster Öffnungstag</span>
+                <span>📅 Nächster Öffnungstag</span>
                 <button type="button" class="edit-inline-btn editor-only" id="home-edit-season-btn" title="Öffnungstage im Terminplan bearbeiten" aria-label="Öffnungstage bearbeiten">✏️</button>
               </p>
               <p class="home-hours-value tabular" id="home-next-open">Freitag, 15.01.2027 · 19:00 – 21:00 Uhr</p>
@@ -3538,7 +3394,6 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-petrol btn-wrap"
-              data-i18n="homeRouteBtn"
             >📍 Route zum Schützenhaus (Rütler 43b)</a>
             <button type="button" class="text-link-btn" id="home-goto-season-btn" style="margin-top:0">Alle 14 Öffnungstage ansehen →</button>
           </div>
@@ -3551,8 +3406,8 @@
       <div class="tab-section">
         <div class="section-head-centered">
           <div>
-            <p class="kicker" data-i18n="newsKicker">Öffentliche Meldungen</p>
-            <h2 class="section-title" style="font-size:clamp(1.6rem,2.6vw,2.15rem)" data-i18n="newsTitle">Aktuelles aus dem Vereinsleben</h2>
+            <p class="kicker">Öffentliche Meldungen</p>
+            <h2 class="section-title" style="font-size:clamp(1.6rem,2.6vw,2.15rem)">Aktuelles aus dem Vereinsleben</h2>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px">
             <button type="button" class="btn btn-brass editor-only" id="toggle-post-form-btn">+ Neuer Beitrag mit Foto</button>
@@ -3597,19 +3452,6 @@
               <span class="editor-hint" id="post-photo-info">Bis zu 6 Fotos · Jedes Bild wird automatisch komprimiert (max. 800 px, JPEG Qualität 0.65, ca. 70–90 KB).</span>
               <div class="editor-thumbs-grid" id="post-photo-preview" style="display:none"></div>
             </div>
-            <details class="editor-en-details" id="post-en-details">
-              <summary>🇬🇧 Optionale eigene englische Übersetzung (falls leer, wird automatisch übersetzt)</summary>
-              <div class="editor-en-body">
-                <div class="editor-field">
-                  <label for="post-title-en">Englischer Titel (title_en, optional)</label>
-                  <input type="text" id="post-title-en" maxlength="160" placeholder="Optional English title (leave empty for automatic translation)" />
-                </div>
-                <div class="editor-field">
-                  <label for="post-text-en">Englischer Text / Bericht (text_en, optional)</label>
-                  <textarea id="post-text-en" maxlength="4000" style="min-height:84px" placeholder="Optional English text / description (leave empty for automatic translation) …"></textarea>
-                </div>
-              </div>
-            </details>
             <div id="post-form-msg" style="display:none"></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
               <button type="button" class="btn btn-outline" id="post-form-cancel">Abbrechen</button>
@@ -3619,7 +3461,7 @@
         </div>
 
         <div class="news-grid" id="news-container">
-          <div class="card empty-state" style="grid-column:1 / -1" data-i18n="newsEmptyPlaceholder">Aktuell sind keine weiteren Sondermeldungen hinterlegt – besucht uns gerne an unseren regulären Öffnungstagen!</div>
+          <div class="card empty-state" style="grid-column:1 / -1">Aktuell sind keine weiteren Sondermeldungen hinterlegt – besucht uns gerne an unseren regulären Öffnungstagen!</div>
         </div>
       </div>
 
@@ -3629,8 +3471,8 @@
       <div class="tab-section">
         <div class="section-head-centered">
           <div>
-            <p class="kicker" data-i18n="pillarsKicker">Unser Fundament</p>
-            <h3 class="section-title" style="font-size:clamp(1.55rem,2.4vw,2rem)" data-i18n="pillarsTitle">Die drei Säulen des Vereins</h3>
+            <p class="kicker">Unser Fundament</p>
+            <h3 class="section-title" style="font-size:clamp(1.55rem,2.4vw,2rem)">Die drei Säulen des Vereins</h3>
           </div>
         </div>
         <div class="pillars-grid">
@@ -3639,8 +3481,8 @@
               <div class="pillar-icon" aria-hidden="true">🤝</div>
               <span class="pillar-num tabular">01</span>
             </div>
-            <h3 data-i18n="pillar1Title">Kameradschaftsbund</h3>
-            <p data-i18n="pillar1Desc">Kameradschafts- und Traditionspflege, respektvolles Gedenken an Gefallene und Veteranen sowie starker Zusammenhalt im Dorf.</p>
+            <h3>Kameradschaftsbund</h3>
+            <p>Kameradschafts- und Traditionspflege, respektvolles Gedenken an Gefallene und Veteranen sowie starker Zusammenhalt im Dorf.</p>
           </article>
 
           <article class="card pillar-card">
@@ -3648,8 +3490,8 @@
               <div class="pillar-icon" aria-hidden="true">🎯</div>
               <span class="pillar-num tabular">02</span>
             </div>
-            <h3 data-i18n="pillar2Title">Sportschützen</h3>
-            <p data-i18n="pillar2Desc">Sportliches Luftgewehr- und Luftpistoleschießen im Schützenhaus Partenen – offen auch für Gäste.</p>
+            <h3>Sportschützen</h3>
+            <p>Sportliches Luftgewehr- und Luftpistoleschießen im Schützenhaus Partenen – offen auch für Gäste.</p>
           </article>
 
           <article class="card pillar-card">
@@ -3657,8 +3499,8 @@
               <div class="pillar-icon" aria-hidden="true">🎖️</div>
               <span class="pillar-num tabular">03</span>
             </div>
-            <h3 data-i18n="pillar3Title">Traditionsschützenkompanie</h3>
-            <p data-i18n="pillar3Desc">Feierliche Ausrückungen mit Karabiner K98 sowie unsere Marketenderinnen in Uniform und Montafoner Tracht.</p>
+            <h3>Traditionsschützenkompanie</h3>
+            <p>Feierliche Ausrückungen mit Karabiner K98 sowie unsere Marketenderinnen in Uniform und Montafoner Tracht.</p>
           </article>
         </div>
       </div>
@@ -3667,9 +3509,9 @@
     <!-- TAB 2: TERMINE & ÖFFNUNGSTAGE -->
     <section class="tab-panel" id="panel-termine" role="tabpanel">
       <div class="tab-header">
-        <p class="kicker" data-i18n="eventsKicker">Öffentliche Veranstaltungen</p>
-        <h2 class="section-title" data-i18n="eventsTitle">Termine &amp; Feste</h2>
-        <p class="section-sub" data-i18n-html="eventsSubHtml">
+        <p class="kicker">Öffentliche Veranstaltungen</p>
+        <h2 class="section-title">Termine &amp; Feste</h2>
+        <p class="section-sub">
           Marktstände, Platzkonzerte, Ausrückungen und offene Schießabende in Gaschurn-Partenen. Mit einem Klick
           speichert ihr jeden Termin direkt in eurem Kalender (<code>.ics</code>).
         </p>
@@ -3729,10 +3571,10 @@
         </div>
 
         <div class="card events-list" id="events-container">
-          <div class="empty-state" data-i18n="eventsLoading">Öffentliche Termine werden geladen …</div>
+          <div class="empty-state">Öffentliche Termine werden geladen …</div>
         </div>
 
-        <p style="margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.55;text-align:center" data-i18n="eventsFooterNote">
+        <p style="margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.55;text-align:center">
           Es werden ausschließlich öffentliche Termine angezeigt. Regulärer Öffnungstag im Schützenhaus Partenen: jeden 2. Freitag von 19:00 bis 21:00 Uhr.
         </p>
       </div>
@@ -3740,12 +3582,12 @@
       <!-- SAISONPLAN 2026/2027 (14 Öffnungstage) -->
       <div class="hours-section tab-section" id="oeffnungszeiten-saison">
         <div class="hours-section-head" style="text-align:center">
-          <p class="kicker" data-i18n="seasonKicker">Saison 2026/2027</p>
+          <p class="kicker">Saison 2026/2027</p>
         </div>
 
         <div class="card season-card">
           <div class="season-card-head">
-            <h4 data-i18n="seasonTableTitle">📅 Öffnungstage Saison 2026/2027</h4>
+            <h4>📅 Öffnungstage Saison 2026/2027</h4>
             <p class="season-card-meta" id="season-meta">14 Termine · 12 geöffnet, 2 geschlossen</p>
           </div>
           <div class="season-editor-bar editor-only">
@@ -3786,9 +3628,9 @@
             <table class="season-table" aria-label="Öffnungstage Saison 2026/2027">
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="thDate">Datum</th>
-                  <th scope="col" data-i18n="thStatus">Status</th>
-                  <th scope="col" data-i18n="thHours">Öffnungszeit</th>
+                  <th scope="col">Datum</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Öffnungszeit</th>
                   <th scope="col" class="editor-only" style="text-align:right">Aktion</th>
                 </tr>
               </thead>
@@ -3811,13 +3653,12 @@
             </table>
           </div>
           <div class="season-invite">
-            <p class="season-invite-text" data-i18n="seasonInviteText">Wir freuen uns auf euren Besuch im Schützenhaus!</p>
+            <p class="season-invite-text">Wir freuen uns auf euren Besuch im Schützenhaus!</p>
             <a
               href="https://www.google.com/maps/search/?api=1&query=R%C3%BCtler+43b+6794+Partenen"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-petrol btn-wrap"
-              data-i18n="seasonRouteBtn"
             >
               📍 Route planen: Rütler 43b, 6794 Partenen
             </a>
@@ -3826,8 +3667,8 @@
       </div>
 
       <div class="cross-posts-section" id="termine-posts-section" style="display:none">
-        <p class="kicker" data-i18n="terminePostsKicker">Berichte &amp; Fotogalerie</p>
-        <h3 data-i18n="terminePostsTitle">🎉 Feste &amp; Veranstaltungen</h3>
+        <p class="kicker">Berichte &amp; Fotogalerie</p>
+        <h3>🎉 Feste &amp; Veranstaltungen</h3>
         <div class="news-grid" id="termine-posts-container"></div>
       </div>
     </section>
@@ -3835,9 +3676,9 @@
     <!-- TAB 3: CHRONIK (1846 BIS HEUTE) -->
     <section class="tab-panel" id="panel-chronik" role="tabpanel">
       <div class="tab-header">
-        <p class="kicker" data-i18n="chronKicker">Vereinsgeschichte seit 1846</p>
-        <h2 class="section-title" data-i18n="chronTitle">Chronik (1846 bis heute)</h2>
-        <p class="section-sub" data-i18n="chronSub">
+        <p class="kicker">Vereinsgeschichte seit 1846</p>
+        <h2 class="section-title">Chronik (1846 bis heute)</h2>
+        <p class="section-sub">
           Über ein Jahrhundert gelebte Kameradschaft, Brauchtumspflege und Schießsport in Gaschurn-Partenen.
         </p>
       </div>
@@ -3852,7 +3693,7 @@
             onerror="this.style.display='none'; var fb=document.getElementById('chronik-hero-fallback'); if(fb) fb.style.display='flex';"
           />
           <div class="chronik-fallback" id="chronik-hero-fallback" aria-hidden="true">
-            <div style="font-family:var(--font-serif);font-size:26px;color:var(--brass)" data-i18n="chronFallbackTitle">Schützenkompanie &amp; Marketenderinnen</div>
+            <div style="font-family:var(--font-serif);font-size:26px;color:var(--brass)">Schützenkompanie &amp; Marketenderinnen</div>
             <div style="margin-top:6px;font-size:14px;color:#d6e4e7">Gaschurn-Partenen</div>
           </div>
           <input type="file" id="chronik-photo-input" accept="image/*" style="display:none" />
@@ -3862,7 +3703,7 @@
             id="chronik-upload-btn"
           >📸 Foto für diesen Bereich auswählen / austauschen</button>
         </div>
-        <figcaption class="chronik-caption" data-i18n="chronCaption">
+        <figcaption class="chronik-caption">
           Ausrückung unserer Schützenkompanie und Marketenderinnen in Uniform und Montafoner Tracht
         </figcaption>
       </figure>
@@ -3871,9 +3712,9 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl1Year">1846 &amp; 1868</span>
-            <h4 data-i18n="tl1Title">Die Anfänge des Schützenwesens</h4>
-            <p data-i18n="tl1Desc">
+            <span class="year-badge tabular">1846 &amp; 1868</span>
+            <h4>Die Anfänge des Schützenwesens</h4>
+            <p>
               Erste urkundliche Erwähnung eines Gaschurner Schützen im Landesoberstschützenmeisteramt Bregenz (1846).
               Erste bekannte Standliste aus dem Jahr 1868 mit 48 eingetragenen Schützen unter Oberschützenmeister
               Johann Anton Keßler.
@@ -3884,9 +3725,9 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl2Year">11. Juni 1900</span>
-            <h4 data-i18n="tl2Title">Brand &amp; Wiederaufbau / Militär- und Veteranenverein</h4>
-            <p data-i18n="tl2Desc">
+            <span class="year-badge tabular">11. Juni 1900</span>
+            <h4>Brand &amp; Wiederaufbau / Militär- und Veteranenverein</h4>
+            <p>
               Vollständige Zerstörung des Schießstandes bei der Mühle in Gaschurn durch einen Brand; rascher
               Wiederaufbau (Distanzen 150 und 200 Schritte) sowie Gründung des Militär- und Veteranenvereins Gaschurn
               (1914 rund 45 Mitglieder).
@@ -3897,9 +3738,9 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl3Year">1938–1944</span>
-            <h4 data-i18n="tl3Title">Schützenhaus Partenen</h4>
-            <p data-i18n="tl3Desc">
+            <span class="year-badge tabular">1938–1944</span>
+            <h4>Schützenhaus Partenen</h4>
+            <p>
               Errichtung des Schützenhauses in Partenen mit fünf Kleinkaliberständen (50 m und 150 m), das über
               Jahrzehnte den Mittelpunkt des Schießsports in der Gemeinde bildete.
             </p>
@@ -3909,9 +3750,9 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl4Year">1970 &amp; 1999</span>
-            <h4 data-i18n="tl4Title">Gründung &amp; Ruhendmeldung</h4>
-            <p data-i18n="tl4Desc">
+            <span class="year-badge tabular">1970 &amp; 1999</span>
+            <h4>Gründung &amp; Ruhendmeldung</h4>
+            <p>
               Gründung des Kameradschaftsbundes Gaschurn-Partenen (1970, ca. 35 Mitglieder) zur Kameradschafts- und
               Traditionspflege; 1999 altersbedingte Ruhendmeldung.
             </p>
@@ -3921,15 +3762,15 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl5Year">4. Nov. 2001 &amp; Jänner 2002</span>
-            <h4 data-i18n="tl5Title">Rettung &amp; Neugründung</h4>
-            <p data-i18n-html="tl5DescHtml">
+            <span class="year-badge tabular">4. Nov. 2001 &amp; Jänner 2002</span>
+            <h4>Rettung &amp; Neugründung</h4>
+            <p>
               Rettungstreffen nach der Gefallenengedenkfeier am 4. November 2001 im Kiosk in Gaschurn (Initiative von
               Frank Sandrell und Konrad Kofler). Überarbeitung der Statuten am 20. November 2001, Generalversammlung
               am 15. Dezember 2001 und behördliche Genehmigung im Jänner 2002 als <em>Kameradschaftsbund und
               Schützenverein Gaschurn-Partenen</em>.
             </p>
-            <p class="timeline-highlight" data-i18n="tl5Highlight">
+            <p class="timeline-highlight">
               Seit 2003 Mitglied bei VKB, ASVÖ Österreichischer Sportschützenverband, Vorarlberger Traditionsschützenregiment und VTM.
             </p>
           </article>
@@ -3938,14 +3779,14 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl6Year">2003–2008</span>
-            <h4 data-i18n="tl6Title">Umbau &amp; Sanierung Schützenhaus Partenen</h4>
-            <p data-i18n="tl6Desc">
+            <span class="year-badge tabular">2003–2008</span>
+            <h4>Umbau &amp; Sanierung Schützenhaus Partenen</h4>
+            <p>
               Planung mit Landesschützenmeister Sigfried Caser (Bauverhandlung Dez. 2003, Baubeginn Jän. 2004, Umbau
               des Untergeschosses zum Zimmergewehrstand, Fertigstellung Juli 2008, feierliche Eröffnung September 2008
               mit Pfarrer Joe Egle unter Bauleiter Oberschützenmeister Hauptmann Konrad Kofler).
             </p>
-            <p class="timeline-highlight tabular" data-i18n="tl6Highlight">
+            <p class="timeline-highlight tabular">
               Kosten ca. 45.000 Euro (davon ca. 24.000 Euro Spenden) · 3.660 ehrenamtliche Arbeitsstunden
             </p>
           </article>
@@ -3954,9 +3795,9 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl7Year">2010</span>
-            <h4 data-i18n="tl7Title">Starke Gemeinschaft</h4>
-            <p data-i18n="tl7Desc">
+            <span class="year-badge tabular">2010</span>
+            <h4>Starke Gemeinschaft</h4>
+            <p>
               Im Jahr 2010 zählte der Verein 47 Mitglieder (26 aktive Mitglieder in Uniform, 3 Ehrenmitglieder,
               4 Marketenderinnen in Uniform und Montafoner Tracht sowie 3 Marketenderinnen in Montafoner Tracht).
             </p>
@@ -3966,9 +3807,9 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl8Year">2023</span>
-            <h4 data-i18n="tl8Title">Stabsübergabe und Kontinuität</h4>
-            <p data-i18n="tl8Desc">
+            <span class="year-badge tabular">2023</span>
+            <h4>Stabsübergabe und Kontinuität</h4>
+            <p>
               Nach 22 Jahren unermüdlichen Einsatzes – von der Neugründung 2001 über den Bau des Schützenhauses bis
               zur Festigung der Traditionsschützen – übergab Konrad Kofler die Vereinsführung in jüngere Hände. Als
               neuer Obmann und Oberschützenmeister wurde Simon Schweighofer gewählt, der den Verein mit Respekt vor
@@ -3980,9 +3821,9 @@
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
           <article class="card timeline-card">
-            <span class="year-badge tabular" data-i18n="tl9Year">2026</span>
-            <h4 data-i18n="tl9Title">Aktueller Mitgliederstand</h4>
-            <p data-i18n="tl9Desc">
+            <span class="year-badge tabular">2026</span>
+            <h4>Aktueller Mitgliederstand</h4>
+            <p>
               Heute zählt der Verein 20 Mitglieder: 10 aktive Mitglieder in Uniform, 4 Ehrenmitglieder,
               2 Marketenderinnen in Uniform sowie 4 Marketenderinnen in Tracht – als lebendiger Bewahrer von
               Tradition, Kameradschaft, Sport und Heimatverbundenheit.
@@ -3992,20 +3833,20 @@
       </ol>
 
       <div class="cross-posts-section" id="chronik-posts-section" style="display:none">
-        <p class="kicker" data-i18n="chronPostsKicker">Aus dem Vereinsarchiv</p>
-        <h3 data-i18n="chronPostsTitle">📜 Chronik &amp; Vereinsgeschichte</h3>
+        <p class="kicker">Aus dem Vereinsarchiv</p>
+        <h3>📜 Chronik &amp; Vereinsgeschichte</h3>
         <div class="news-grid" id="chronik-posts-container"></div>
       </div>
 
       <details class="card credits-details">
         <summary class="credits-summary">
-          <span data-i18n="creditsSummary">📋 Historische Oberschützenmeister, Gründungsvorstand 2001 &amp; Helfer-Dank</span>
+          <span>📋 Historische Oberschützenmeister, Gründungsvorstand 2001 &amp; Helfer-Dank</span>
           <span class="chevron" aria-hidden="true">▾</span>
         </summary>
         <div class="credits-body">
           <div class="credits-col">
-            <h4 data-i18n="creditsCol1Title">Historische Oberschützenmeister</h4>
-            <p class="sub" data-i18n="creditsCol1Sub">Bis zur letzten dokumentierten Wahl 1914</p>
+            <h4>Historische Oberschützenmeister</h4>
+            <p class="sub">Bis zur letzten dokumentierten Wahl 1914</p>
             <ul>
               <li>Johann Anton Keßler</li>
               <li>Johann Kaspar Keßler</li>
@@ -4019,30 +3860,30 @@
           </div>
 
           <div class="credits-col">
-            <h4 data-i18n="creditsCol2Title">Gründungsvorstand</h4>
-            <p class="sub" data-i18n="creditsCol2Sub">Generalversammlung 15. Dezember 2001</p>
+            <h4>Gründungsvorstand</h4>
+            <p class="sub">Generalversammlung 15. Dezember 2001</p>
             <ul>
-              <li data-i18n-html="creditsCol2Li1Html"><strong>Obmann, Oberschützenmeister, Hauptmann und Schriftführer:</strong> Konrad Kofler</li>
-              <li data-i18n-html="creditsCol2Li2Html"><strong>Obmann-Stellvertreter:</strong> Albert Scheier</li>
-              <li data-i18n-html="creditsCol2Li3Html"><strong>Weitere Vorstandsmitglieder:</strong></li>
+              <li><strong>Obmann, Oberschützenmeister, Hauptmann und Schriftführer:</strong> Konrad Kofler</li>
+              <li><strong>Obmann-Stellvertreter:</strong> Albert Scheier</li>
+              <li><strong>Weitere Vorstandsmitglieder:</strong></li>
               <li>Bernhart Wittwer</li>
-              <li data-i18n="creditsCol2Li4">Gerd Spratler (Chronist)</li>
-              <li data-i18n="creditsCol2Li5">Dietmar Schweighofer (Fähnrich)</li>
-              <li data-i18n="creditsCol2Li6">Werner Wachter (Kassier)</li>
+              <li>Gerd Spratler (Chronist)</li>
+              <li>Dietmar Schweighofer (Fähnrich)</li>
+              <li>Werner Wachter (Kassier)</li>
               <li>Frank Sandrell</li>
               <li>Andreas Barbisch</li>
             </ul>
           </div>
 
           <div class="credits-col">
-            <h4 data-i18n="creditsCol3Title">Besonderer Dank an die Helfer des Umbaus</h4>
-            <p class="sub" data-i18n="creditsCol3Sub">Stellvertretend für 3.660 ehrenamtliche Arbeitsstunden</p>
+            <h4>Besonderer Dank an die Helfer des Umbaus</h4>
+            <p class="sub">Stellvertretend für 3.660 ehrenamtliche Arbeitsstunden</p>
             <ul>
-              <li data-i18n-html="creditsCol3Li1Html"><strong>Arnold Wachter</strong> (Elektroinstallationen)</li>
-              <li data-i18n-html="creditsCol3Li2Html"><strong>Bernhart Hammerer</strong> (Sanitäranlagen)</li>
-              <li data-i18n-html="creditsCol3Li3Html"><strong>Lothar und Ingrid Dona</strong> (Verpflegung)</li>
+              <li><strong>Arnold Wachter</strong> (Elektroinstallationen)</li>
+              <li><strong>Bernhart Hammerer</strong> (Sanitäranlagen)</li>
+              <li><strong>Lothar und Ingrid Dona</strong> (Verpflegung)</li>
             </ul>
-            <p class="sub" style="margin-top:12px;line-height:1.5" data-i18n="creditsCol3Note">
+            <p class="sub" style="margin-top:12px;line-height:1.5">
               Sowie alle freiwilligen Helfer, Spender und Unterstützer.
             </p>
           </div>
@@ -4053,25 +3894,25 @@
       <details class="card memorial-details" id="gedenktafeln-gaschurn">
         <summary class="memorial-summary">
           <div class="memorial-summary-main">
-            <span class="memorial-summary-title" data-i18n="memorialTitle">🕯️ Gefallenengedenken – Gedenktafeln Gaschurn (1914–1918 &amp; 1939–1945)</span>
-            <span class="memorial-summary-sub" data-i18n="memorialSummarySub">Friedhofskapelle Gaschurn · 79 Namen (Abschrift vom 10.07.2005)</span>
+            <span class="memorial-summary-title">🕯️ Gefallenengedenken – Gedenktafeln Gaschurn (1914–1918 &amp; 1939–1945)</span>
+            <span class="memorial-summary-sub">Friedhofskapelle Gaschurn · 79 Namen (Abschrift vom 10.07.2005)</span>
           </div>
           <div class="memorial-summary-right">
-            <span data-i18n="memorialToggleHint">Gedenktafeln öffnen</span>
+            <span>Gedenktafeln öffnen</span>
             <span class="chevron" aria-hidden="true">▾</span>
           </div>
         </summary>
 
         <div class="memorial-body">
-          <p class="memorial-intro" data-i18n="memorialIntro">
+          <p class="memorial-intro">
             Zur ehrenden Erinnerung an die Gefallenen und Vermissten der Gemeinde Gaschurn-Partenen. Inschrift der Gedenktafeln außen an der Friedhofskapelle Gaschurn (Abschrift vom 10.07.2005).
           </p>
 
           <div class="memorial-controls">
             <div class="memorial-tabs" role="tablist" aria-label="Filter Weltkrieg">
-              <button type="button" class="memorial-tab active" data-memorial-filter="all" role="tab" aria-selected="true" data-i18n="memorialTabAll">Alle (79)</button>
-              <button type="button" class="memorial-tab" data-memorial-filter="ww1" role="tab" aria-selected="false" data-i18n="memorialTabWw1">1. Weltkrieg (30)</button>
-              <button type="button" class="memorial-tab" data-memorial-filter="ww2" role="tab" aria-selected="false" data-i18n="memorialTabWw2">2. Weltkrieg (49)</button>
+              <button type="button" class="memorial-tab active" data-memorial-filter="all" role="tab" aria-selected="true">Alle (79)</button>
+              <button type="button" class="memorial-tab" data-memorial-filter="ww1" role="tab" aria-selected="false">1. Weltkrieg (30)</button>
+              <button type="button" class="memorial-tab" data-memorial-filter="ww2" role="tab" aria-selected="false">2. Weltkrieg (49)</button>
             </div>
 
             <div class="memorial-search-wrap">
@@ -4082,7 +3923,6 @@
                 class="memorial-search"
                 value=""
                 placeholder="🔍 Nach Nachnamen oder Vornamen suchen..."
-                data-i18n-placeholder="memorialSearchPlaceholder"
                 aria-label="Nach Nachnamen oder Vornamen suchen"
                 autocomplete="off"
                 autocorrect="off"
@@ -4098,24 +3938,24 @@
 
           <div class="memorial-meta">
             <span id="memorial-count">79 von 79 Einträgen</span>
-            <span data-i18n="memorialScrollHint">Tabelle seitlich und vertikal scrollbar</span>
+            <span>Tabelle seitlich und vertikal scrollbar</span>
           </div>
 
           <div class="memorial-table-wrap">
             <table class="memorial-table" aria-label="Gedenktafeln Friedhofskapelle Gaschurn">
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="memColRank">Dienstrang</th>
-                  <th scope="col" data-i18n="memColSurname">Name</th>
-                  <th scope="col" data-i18n="memColFirstName">Vorname</th>
-                  <th scope="col" data-i18n="memColDate">Todesdatum</th>
-                  <th scope="col" data-i18n="memColPlace">Todesort</th>
-                  <th scope="col" data-i18n="memColNote">Bemerkung</th>
+                  <th scope="col">Dienstrang</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Vorname</th>
+                  <th scope="col">Todesdatum</th>
+                  <th scope="col">Todesort</th>
+                  <th scope="col">Bemerkung</th>
                 </tr>
               </thead>
               <tbody id="memorial-tbody"></tbody>
             </table>
-            <div id="memorial-empty" class="memorial-empty" style="display:none" data-i18n="memorialEmpty">
+            <div id="memorial-empty" class="memorial-empty" style="display:none">
               Keine Einträge für diese Suche gefunden.
             </div>
           </div>
@@ -4126,21 +3966,21 @@
     <!-- TAB 4: SCHÜTZENHAUS & ANFRAGEN -->
     <section class="tab-panel" id="panel-kontakt" role="tabpanel">
       <div class="tab-header">
-        <p class="kicker" data-i18n="contactTabKicker">Besuch, Feiern &amp; Mitmachen</p>
-        <h2 class="section-title" data-i18n="contactTabTitle">Schützenhaus &amp; Anfragen</h2>
-        <p class="section-sub" data-i18n="contactTabSub">
+        <p class="kicker">Besuch, Feiern &amp; Mitmachen</p>
+        <h2 class="section-title">Schützenhaus &amp; Anfragen</h2>
+        <p class="section-sub">
           Standort &amp; Gästeschießen, Termin-Anfragen für Feiern, Mitgliedschaft sowie unsere Dachverbände auf einen Blick.
         </p>
       </div>
 
       <nav class="kontakt-jump-nav" aria-label="Schnellauswahl Schützenhaus">
-        <button type="button" class="kontakt-jump-btn" data-scroll-target="standort-gaesteschiessen" data-i18n="contactJump1">
+        <button type="button" class="kontakt-jump-btn" data-scroll-target="standort-gaesteschiessen">
           📍 Standort &amp; Gästeschießen
         </button>
-        <button type="button" class="kontakt-jump-btn" data-scroll-target="schuetzenhaus-anfrage" data-i18n="contactJump2">
+        <button type="button" class="kontakt-jump-btn" data-scroll-target="schuetzenhaus-anfrage">
           🎉 Feier anfragen (max. 30 Pers.)
         </button>
-        <button type="button" class="kontakt-jump-btn" data-scroll-target="mitglied-werden" data-i18n="contactJump3">
+        <button type="button" class="kontakt-jump-btn" data-scroll-target="mitglied-werden">
           🤝 Mitglied werden
         </button>
       </nav>
@@ -4152,15 +3992,15 @@
             <div class="kontakt-card-head-main">
               <div class="kontakt-round-badge" aria-hidden="true">📍</div>
               <div>
-                <h3 data-i18n="kontaktCard1Title">Standort &amp; Gästeschießen</h3>
-                <p class="kontakt-card-sub" data-i18n="kontaktCard1Sub">Offen für Gäste, Vereine &amp; gemütliches Beisammensein</p>
+                <h3>Standort &amp; Gästeschießen</h3>
+                <p class="kontakt-card-sub">Offen für Gäste, Vereine &amp; gemütliches Beisammensein</p>
               </div>
             </div>
           </div>
 
-          <p class="kontakt-address-line" data-i18n="kontaktAddrCompact">📍 Schützenhaus Partenen · Rütler 43b, 6794 Partenen</p>
+          <p class="kontakt-address-line">📍 Schützenhaus Partenen · Rütler 43b, 6794 Partenen</p>
 
-          <p class="hub-lead" data-i18n="clubBannerDesc">
+          <p class="hub-lead">
             Kommt gerne auf ein gemütliches Beisammensein in unserer Schützenstube oder zum Gästeschießen vorbei!
             Leihgewehre und eine ruhige Einweisung durch unsere Aufsicht stehen bereit – Vorkenntnisse sind nicht nötig.
           </p>
@@ -4171,14 +4011,12 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-brass btn-lg btn-wrap"
-              data-i18n="routeBtnShort"
             >
               📍 Route in Google Maps
             </a>
             <a
               href="mailto:schutzenvereingaschurn@gmail.com"
               class="btn btn-petrol btn-lg btn-wrap"
-              data-i18n="mailClubBtn"
             >
               ✉️ E-Mail an Verein
             </a>
@@ -4186,11 +4024,11 @@
 
           <div class="hub-sub-contact">
             <div>
-              <p class="kicker" data-i18n="contactKicker">Direktkontakt Vorstand</p>
-              <h4 data-i18n="contactTitle">Obmann Simon Schweighofer</h4>
+              <p class="kicker">Direktkontakt Vorstand</p>
+              <h4>Obmann Simon Schweighofer</h4>
               <p>
                 Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen ·
-                <span class="tabular" data-i18n="contactZvr">ZVR 624291509</span> · Rütler 43b, 6794 Partenen<br />
+                <span class="tabular">ZVR 624291509</span> · Rütler 43b, 6794 Partenen<br />
                 <a href="mailto:schutzenvereingaschurn@gmail.com" style="color:var(--petrol);font-weight:600">schutzenvereingaschurn@gmail.com</a>
               </p>
             </div>
@@ -4198,13 +4036,13 @@
           </div>
 
           <div class="kontakt-transit" id="anreise-oeffis">
-            <h4 class="kontakt-transit-title" data-i18n="transitTitle">🚌 Anreise mit Bus &amp; Bahn:</h4>
-            <p class="kontakt-transit-text" data-i18n="transitDesc">
+            <h4 class="kontakt-transit-title">🚌 Anreise mit Bus &amp; Bahn:</h4>
+            <p class="kontakt-transit-text">
               Mit der Montafonerbahn (S4) bis Bahnhof Schruns und weiter mit dem Landbus Linie 650 bis Haltestelle Partenen Zentrum oder Partenen Tirolerhof (nur wenige Gehminuten zum Schützenhaus, Rütler 43b).
             </p>
             <div class="kontakt-transit-night">
-              <p class="kontakt-transit-night-title" data-i18n="transitNightTitle">🌙 Perfekt für den Schützenhaus-Abend (Freitag):</p>
-              <p class="tabular" data-i18n-html="transitNightHtml">
+              <p class="kontakt-transit-night-title">🌙 Perfekt für den Schützenhaus-Abend (Freitag):</p>
+              <p class="tabular">
                 <strong>Hinfahrt (Linie 650):</strong> z.&nbsp;B. ab Schruns Bahnhof 18:05 Uhr (an Partenen Zentrum 18:40 Uhr) oder 18:35 Uhr (an Partenen Zentrum 19:10 Uhr).<br />
                 <strong>Heimfahrt (Nachtexpress N6 – Nacht auf Sa/So):</strong> ab Partenen Zentrum um 21:22 Uhr, 22:27 Uhr, 23:35 Uhr, 0:35 Uhr, 1:57 Uhr &amp; 3:25 Uhr Richtung Gaschurn – Schruns (sowie Anruf-Sammeltaxi go&amp;ko unter <a href="tel:+43555677500">+43 5556 77500</a>).
               </p>
@@ -4215,34 +4053,33 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-outline btn-wrap"
-                data-i18n="transitBtn"
               >🚌 Fahrplan prüfen (Landbus / mbs)</a>
             </div>
           </div>
 
           <div class="kontakt-faq" id="faq-standort">
-            <h4 class="kontakt-faq-title" data-i18n="faqTitle">❓ Häufige Fragen (FAQ)</h4>
+            <h4 class="kontakt-faq-title">❓ Häufige Fragen (FAQ)</h4>
             <div class="kontakt-faq-list">
               <details class="kontakt-faq-item">
                 <summary>
-                  <span data-i18n="faq1Q">Muss ich mich für einen regulären Öffnungsabend anmelden?</span>
+                  <span>Muss ich mich für einen regulären Öffnungsabend anmelden?</span>
                   <span class="faq-chevron" aria-hidden="true">▾</span>
                 </summary>
-                <p class="kontakt-faq-answer" data-i18n="faq1A">Nein, kommt jeden 2. Freitag von 19:00 bis 21:00 Uhr einfach spontan im Schützenhaus Partenen (Rütler 43b) vorbei.</p>
+                <p class="kontakt-faq-answer">Nein, kommt jeden 2. Freitag von 19:00 bis 21:00 Uhr einfach spontan im Schützenhaus Partenen (Rütler 43b) vorbei.</p>
               </details>
               <details class="kontakt-faq-item">
                 <summary>
-                  <span data-i18n="faq2Q">Brauche ich ein eigenes Gewehr oder Vorkenntnisse?</span>
+                  <span>Brauche ich ein eigenes Gewehr oder Vorkenntnisse?</span>
                   <span class="faq-chevron" aria-hidden="true">▾</span>
                 </summary>
-                <p class="kontakt-faq-answer" data-i18n="faq2A">Nein, Vereins-Luftgewehre und persönliche Einweisung stehen vor Ort kostenlos bereit.</p>
+                <p class="kontakt-faq-answer">Nein, Vereins-Luftgewehre und persönliche Einweisung stehen vor Ort kostenlos bereit.</p>
               </details>
               <details class="kontakt-faq-item">
                 <summary>
-                  <span data-i18n="faq3Q">Kann man das Schützenhaus auch für private Feiern reservieren?</span>
+                  <span>Kann man das Schützenhaus auch für private Feiern reservieren?</span>
                   <span class="faq-chevron" aria-hidden="true">▾</span>
                 </summary>
-                <p class="kontakt-faq-answer" data-i18n="faq3A">Ja, über unser Anfrage-Formular für Geburtstage und Feiern bis maximal 30 Personen.</p>
+                <p class="kontakt-faq-answer">Ja, über unser Anfrage-Formular für Geburtstage und Feiern bis maximal 30 Personen.</p>
               </details>
             </div>
           </div>
@@ -4254,84 +4091,84 @@
             <div class="kontakt-card-head-main">
               <div class="kontakt-round-badge" aria-hidden="true">🎉</div>
               <div>
-                <h3 data-i18n="partyTitle">Schützenhaus für Feiern &amp; Geburtstage anfragen (bis max. 30 Personen)</h3>
-                <p class="kontakt-card-sub" data-i18n-html="partyIntroHtml">
+                <h3>Schützenhaus für Feiern &amp; Geburtstage anfragen (bis max. 30 Personen)</h3>
+                <p class="kontakt-card-sub">
                   Ihr plant einen Geburtstag, eine Familienfeier, ein Vereins- oder Firmentreffen in gemütlicher Runde?
                   Unser Schützenhaus in Partenen (Rütler 43b) bietet Platz für <strong>maximal 30 Personen</strong>.
                   Sendet uns einfach eure unverbindliche Termin-Anfrage!
                 </p>
               </div>
             </div>
-            <span class="party-cap-tag tabular" data-i18n="partyCapTag">👥 max. 30 Personen</span>
+            <span class="party-cap-tag tabular">👥 max. 30 Personen</span>
           </div>
 
           <form class="party-form" id="party-form" novalidate>
             <div class="kontakt-party-grid">
               <!-- Zeile 1: Name + Telefon/E-Mail -->
               <div class="editor-field">
-                <label for="party-name" data-i18n="partyNameLabel">Name / Ansprechpartner *</label>
-                <input type="text" id="party-name" required maxlength="120" placeholder="Vor- und Nachname" data-i18n-placeholder="partyNamePlaceholder" autocomplete="name" />
+                <label for="party-name">Name / Ansprechpartner *</label>
+                <input type="text" id="party-name" required maxlength="120" placeholder="Vor- und Nachname" autocomplete="name" />
               </div>
 
               <div class="kontakt-pair-sub">
                 <div class="editor-field">
-                  <label for="party-phone" data-i18n="partyPhoneLabel">Telefonnummer</label>
-                  <input type="tel" id="party-phone" maxlength="40" placeholder="z. B. +43 664 ..." data-i18n-placeholder="partyPhonePlaceholder" autocomplete="tel" />
+                  <label for="party-phone">Telefonnummer</label>
+                  <input type="tel" id="party-phone" maxlength="40" placeholder="z. B. +43 664 ..." autocomplete="tel" />
                 </div>
                 <div class="editor-field">
-                  <label for="party-email" data-i18n="partyEmailLabel">E-Mail (für Rückmeldung)</label>
-                  <input type="email" id="party-email" maxlength="120" placeholder="name@beispiel.at" data-i18n-placeholder="partyEmailPlaceholder" autocomplete="email" />
+                  <label for="party-email">E-Mail (für Rückmeldung)</label>
+                  <input type="email" id="party-email" maxlength="120" placeholder="name@beispiel.at" autocomplete="email" />
                 </div>
               </div>
 
               <!-- Zeile 2: Wunschdatum/Uhrzeit + Art der Feier -->
               <div class="kontakt-pair-sub">
                 <div class="editor-field">
-                  <label for="party-date" data-i18n="partyDateLabel">Wunschdatum *</label>
+                  <label for="party-date">Wunschdatum *</label>
                   <input type="date" id="party-date" required />
                 </div>
                 <div class="editor-field">
-                  <label for="party-time" data-i18n="partyTimeLabel">Uhrzeit</label>
-                  <input type="text" id="party-time" maxlength="50" value="19:00 Uhr" placeholder="z. B. ab 18:00 Uhr" data-i18n-placeholder="partyTimePlaceholder" />
+                  <label for="party-time">Uhrzeit</label>
+                  <input type="text" id="party-time" maxlength="50" value="19:00 Uhr" placeholder="z. B. ab 18:00 Uhr" />
                 </div>
               </div>
 
               <div class="editor-field">
-                <label for="party-type" data-i18n="partyTypeLabel">Art der Feier / Veranstaltung</label>
+                <label for="party-type">Art der Feier / Veranstaltung</label>
                 <select id="party-type">
-                  <option value="Geburtstagsfeier" data-i18n="partyTypeOpt1">Geburtstagsfeier</option>
-                  <option value="Familienfeier" data-i18n="partyTypeOpt2">Familienfeier</option>
-                  <option value="Vereins- / Firmenabend" data-i18n="partyTypeOpt3">Vereins- / Firmenabend</option>
-                  <option value="Sonstige Feier" data-i18n="partyTypeOpt4">Sonstige Feier</option>
+                  <option value="Geburtstagsfeier">Geburtstagsfeier</option>
+                  <option value="Familienfeier">Familienfeier</option>
+                  <option value="Vereins- / Firmenabend">Vereins- / Firmenabend</option>
+                  <option value="Sonstige Feier">Sonstige Feier</option>
                 </select>
               </div>
 
               <!-- Zeile 3: Personenanzahl 1–30 + Bemerkungen -->
               <div class="editor-field">
-                <label for="party-guests" data-i18n="partyGuestsLabel">Anzahl Personen (max. 30) *</label>
+                <label for="party-guests">Anzahl Personen (max. 30) *</label>
                 <input type="number" id="party-guests" class="tabular" min="1" max="30" value="15" required inputmode="numeric" />
-                <div class="party-guests-warn" id="party-guests-warn" role="alert" style="display:none" data-i18n="partyGuestsWarn">
+                <div class="party-guests-warn" id="party-guests-warn" role="alert" style="display:none">
                   Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.
                 </div>
               </div>
 
               <div class="editor-field">
-                <label for="party-notes" data-i18n-html="partyNotesLabelHtml">Bemerkungen / Wünsche <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-                <textarea id="party-notes" maxlength="1200" placeholder="z. B. Bewirtung / Luftgewehrschießen gewünscht, besondere Wünsche …" data-i18n-placeholder="partyNotesPlaceholder"></textarea>
+                <label for="party-notes">Bemerkungen / Wünsche <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+                <textarea id="party-notes" maxlength="1200" placeholder="z. B. Bewirtung / Luftgewehrschießen gewünscht, besondere Wünsche …"></textarea>
               </div>
             </div>
 
             <div id="party-form-msg" style="display:none" role="status" aria-live="polite"></div>
 
             <div class="party-actions">
-              <button type="submit" class="btn btn-petrol btn-lg btn-wrap" id="party-submit-btn" data-i18n="partySubmitBtn">
+              <button type="submit" class="btn btn-petrol btn-lg btn-wrap" id="party-submit-btn">
                 📩 Unverbindliche Termin-Anfrage per E-Mail senden
               </button>
               <div class="party-copy-row">
                 <button type="button" class="btn btn-outline btn-wrap" id="party-copy-btn">
                   📋 Anfrage-Text kopieren
                 </button>
-                <span class="party-copy-hint" data-i18n="partyCopyHint">Kein E-Mail-Programm eingerichtet? Einfach Text kopieren &amp; im Webmail einfügen.</span>
+                <span class="party-copy-hint">Kein E-Mail-Programm eingerichtet? Einfach Text kopieren &amp; im Webmail einfügen.</span>
               </div>
             </div>
           </form>
@@ -4343,8 +4180,8 @@
             <div class="kontakt-card-head-main">
               <div class="kontakt-round-badge" aria-hidden="true">🤝</div>
               <div>
-                <h3 data-i18n="joinTitle">Mitglied oder Marketenderin werden</h3>
-                <p class="kontakt-card-sub" data-i18n="joinDesc">
+                <h3>Mitglied oder Marketenderin werden</h3>
+                <p class="kontakt-card-sub">
                   Ob als aktiver Sportschütze, in der Traditionsschützenkompanie, als Marketenderin in Montafoner Tracht
                   oder als förderndes Mitglied – wir freuen uns über jede Verstärkung und interessierte Jungschützen.
                 </p>
@@ -4354,20 +4191,20 @@
 
           <div class="kontakt-member-grid">
             <div class="member-role-item">
-              <h4 data-i18n="memberRole1Title">🎯 Aktive Schützen &amp; Sportschützen</h4>
-              <p data-i18n="memberRole1Desc">Sportliches Luftgewehr- und Luftpistoleschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.</p>
+              <h4>🎯 Aktive Schützen &amp; Sportschützen</h4>
+              <p>Sportliches Luftgewehr- und Luftpistoleschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.</p>
             </div>
             <div class="member-role-item">
-              <h4 data-i18n="memberRole2Title">🌱 Jungschützen &amp; Einsteiger</h4>
-              <p data-i18n="memberRole2Desc">Unverbindlich schnuppern, Leihgewehre testen und unter ruhiger Anleitung den Schießsport kennenlernen.</p>
+              <h4>🌱 Jungschützen &amp; Einsteiger</h4>
+              <p>Unverbindlich schnuppern, Leihgewehre testen und unter ruhiger Anleitung den Schießsport kennenlernen.</p>
             </div>
             <div class="member-role-item">
-              <h4 data-i18n="memberRole3Title">🎖️ Marketenderinnen &amp; Tradition</h4>
-              <p data-i18n="memberRole3Desc">Feierliche Ausrückungen in unserer Traditionsschützenkompanie und als Marketenderin in Montafoner Tracht.</p>
+              <h4>🎖️ Marketenderinnen &amp; Tradition</h4>
+              <p>Feierliche Ausrückungen in unserer Traditionsschützenkompanie und als Marketenderin in Montafoner Tracht.</p>
             </div>
             <div class="member-role-item">
-              <h4 data-i18n="memberRole4Title">🤝 Unterstützende Mitglieder</h4>
-              <p data-i18n="memberRole4Desc">Verbundenheit zeigen, Kameradschaft pflegen und unsere Vereinsarbeit in Gaschurn-Partenen unterstützen.</p>
+              <h4>🤝 Unterstützende Mitglieder</h4>
+              <p>Verbundenheit zeigen, Kameradschaft pflegen und unsere Vereinsarbeit in Gaschurn-Partenen unterstützen.</p>
             </div>
           </div>
 
@@ -4376,12 +4213,11 @@
               id="join-mailto-link"
               href="mailto:schutzenvereingaschurn@gmail.com?subject=Anfrage%3A%20Mitglied%20%2F%20Marketenderin%20werden&body=Gr%C3%BC%C3%9F%20Gott%20lieber%20Vorstand%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20Mitgliedschaft%20bzw.%20einen%20Schnupperabend%20beim%20Kameradschaftsbund%20%26%20Sch%C3%BCtzenverein%20Gaschurn-Partenen.%0A%0AMein%20Name%3A%20%0ATelefon%20%2F%20Kontakt%3A%20%0A"
               class="btn btn-petrol btn-lg btn-wrap"
-              data-i18n="joinBtn"
             >
               🤝 Mitglied / Marketenderin werden
             </a>
             <p class="member-mail-note">
-              <span data-i18n="memberMailHint">Schnellanfrage direkt per E-Mail an:</span><br />
+              <span>Schnellanfrage direkt per E-Mail an:</span><br />
               <a href="mailto:schutzenvereingaschurn@gmail.com">schutzenvereingaschurn@gmail.com</a>
             </p>
           </div>
@@ -4393,8 +4229,8 @@
             <div class="kontakt-card-head-main">
               <div class="kontakt-round-badge" aria-hidden="true">🔗</div>
               <div>
-                <h3 data-i18n="partnersTitle">Unsere Dachverbände &amp; Gemeinde</h3>
-                <p class="kontakt-card-sub" data-i18n="partnersSub">Offizielle Partner, Verbände &amp; unsere Heimatgemeinde</p>
+                <h3>Unsere Dachverbände &amp; Gemeinde</h3>
+                <p class="kontakt-card-sub">Offizielle Partner, Verbände &amp; unsere Heimatgemeinde</p>
               </div>
             </div>
           </div>
@@ -4410,10 +4246,10 @@
             </a>
             <a class="kontakt-partner-pill" href="https://www.vkb.at/" target="_blank" rel="noopener noreferrer">
               <strong>Vorarlberger Traditionsschützenregiment</strong>
-              <span data-i18n="partnerVkbPortal">vkb.at (VKB-Portal) ↗</span>
+              <span>vkb.at (VKB-Portal) ↗</span>
             </a>
             <a class="kontakt-partner-pill" href="https://www.gaschurn-partenen.at/" target="_blank" rel="noopener noreferrer">
-              <strong data-i18n="partnerMunicipality">Gemeinde Gaschurn-Partenen</strong>
+              <strong>Gemeinde Gaschurn-Partenen</strong>
               <span>gaschurn-partenen.at ↗</span>
             </a>
           </div>
@@ -4429,29 +4265,29 @@
       <div class="footer-grid">
         <div>
           <p class="footer-brand">KB Schützenverein Gaschurn-Partenen</p>
-          <p class="footer-desc" data-i18n-html="footerDescHtml">
+          <p class="footer-desc">
             Kameradschaftsbund und Schützenverein Gaschurn - Partenen (KB-SV-GP) · ZVR-Zahl <span class="tabular" style="color:var(--brass)">624291509</span> ·
             Zustelladresse: Valschavielstraße 160, 6793 Gaschurn · Schützenhaus: Rütler 43b, 6794 Partenen, Vorarlberg, Österreich.
           </p>
         </div>
         <div>
-          <p class="footer-heading" data-i18n="footerContactHeading">Kontakt &amp; Besuch</p>
+          <p class="footer-heading">Kontakt &amp; Besuch</p>
           <ul class="footer-links">
-            <li data-i18n="footerHoursLine">Jeden 2. Freitag von 19:00 bis 21:00 Uhr</li>
+            <li>Jeden 2. Freitag von 19:00 bis 21:00 Uhr</li>
             <li><a href="tel:+436503049466">+43 650 3049466</a></li>
             <li><a href="mailto:schutzenvereingaschurn@gmail.com">schutzenvereingaschurn@gmail.com</a></li>
             <li>
-              <a href="https://www.google.com/maps/search/?api=1&query=R%C3%BCtler+43b+6794+Partenen" target="_blank" rel="noopener noreferrer" data-i18n="footerMapsLink">
+              <a href="https://www.google.com/maps/search/?api=1&query=R%C3%BCtler+43b+6794+Partenen" target="_blank" rel="noopener noreferrer">
                 Google Maps Route
               </a>
             </li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading" data-i18n="footerLegalHeading">Pflichtangaben</p>
+          <p class="footer-heading">Pflichtangaben</p>
           <ul class="footer-links">
-            <li><button type="button" data-legal="impressum" data-i18n="footerImprintBtn">Impressum (§ 5 ECG / § 25 MedienG)</button></li>
-            <li><button type="button" data-legal="datenschutz" data-i18n="footerPrivacyBtn">Datenschutzerklärung</button></li>
+            <li><button type="button" data-legal="impressum">Impressum (§ 5 ECG / § 25 MedienG)</button></li>
+            <li><button type="button" data-legal="datenschutz">Datenschutzerklärung</button></li>
           </ul>
         </div>
       </div>
@@ -4466,19 +4302,19 @@
   <nav class="mobile-nav" aria-label="Mobile Navigation">
     <button type="button" class="mobile-tab active" data-tab="aktuelles" aria-selected="true">
       <span class="ico" aria-hidden="true">🏠</span>
-      <span data-i18n="mobHome">Aktuelles</span>
+      <span>Aktuelles</span>
     </button>
     <button type="button" class="mobile-tab" data-tab="termine" aria-selected="false">
       <span class="ico" aria-hidden="true">📅</span>
-      <span data-i18n="mobEvents">Termine</span>
+      <span>Termine</span>
     </button>
     <button type="button" class="mobile-tab" data-tab="chronik" aria-selected="false">
       <span class="ico" aria-hidden="true">📜</span>
-      <span data-i18n="mobChronicle">Chronik</span>
+      <span>Chronik</span>
     </button>
     <button type="button" class="mobile-tab" data-tab="kontakt" aria-selected="false">
       <span class="ico" aria-hidden="true">🎯</span>
-      <span data-i18n="mobContact">Schützenhaus</span>
+      <span>Schützenhaus</span>
     </button>
   </nav>
 
@@ -4491,7 +4327,7 @@
       </div>
       <div class="modal-body" id="modal-body"></div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-petrol" id="modal-ok" data-i18n="modalClose">Schließen</button>
+        <button type="button" class="btn btn-petrol" id="modal-ok">Schließen</button>
       </div>
     </div>
   </div>
@@ -4500,11 +4336,11 @@
   <div class="modal-backdrop" id="qr-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-title">
     <div class="modal-dialog" style="max-width:390px">
       <div class="modal-head">
-        <h2 id="qr-title" style="font-size:23px" data-i18n="qrModalTitle">QR-Code zur Vereinsseite</h2>
+        <h2 id="qr-title" style="font-size:23px">QR-Code zur Vereinsseite</h2>
         <button type="button" class="modal-close" id="qr-close" aria-label="Schließen">×</button>
       </div>
       <div class="modal-body qr-modal-body">
-        <p style="font-size:13.5px;color:var(--ink-body);line-height:1.5" data-i18n="qrModalDesc">
+        <p style="font-size:13.5px;color:var(--ink-body);line-height:1.5">
           Einfach mit der Handy-Kamera abfotografieren oder scannen, um die öffentliche Vereinsseite direkt zu öffnen:
         </p>
         <div class="qr-frame">
@@ -4522,7 +4358,7 @@
         </p>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-petrol" id="qr-ok" data-i18n="modalClose">Schließen</button>
+        <button type="button" class="btn btn-petrol" id="qr-ok">Schließen</button>
       </div>
     </div>
   </div>
@@ -4615,15 +4451,6 @@
       var auth = null;
       var isAdmin = false;
 
-      // ============================================================
-      // MEHRSPRACHIGKEIT (DE / EN) – gespeichert in localStorage
-      // ============================================================
-      var LANG_STORAGE_KEY = "sv_gaschurn_lang";
-      var currentLang = "de";
-      try {
-        var savedLang = localStorage.getItem(LANG_STORAGE_KEY);
-        if (savedLang === "en" || savedLang === "de") currentLang = savedLang;
-      } catch (e) {}
       var publicTextsData = {};
       var DE_DEFAULT_TEXTS = {
         welcome: "Grüß Gott beim Kameradschaftsbund & Schützenverein Gaschurn-Partenen! Ob Einheimische, Urlauber oder neue Gesichter in der Gemeinde: Bei uns treffen gelebte Tradition, ehrliche Kameradschaft und sportliches Schießen in entspannter Atmosphäre zusammen.",
@@ -4632,532 +4459,6 @@
         homeHoursAddress: "Rütler 43b, 6794 Partenen",
         closingRule: "Haben wir ab 21:00 Uhr keine Gäste mehr, schließen wir. Bei gemütlichem Beisammensein bleibt das Schützenhaus selbstverständlich länger geöffnet!"
       };
-      var EN_DEFAULT_TEXTS = {
-        welcome: "Welcome to the Comradeship Association & Shooting Club Gaschurn-Partenen! Whether you are a local resident, a holiday guest, or a new face in our valley: here, living tradition, genuine camaraderie, and sport shooting come together in a relaxed atmosphere.",
-        hoursTitle: "Every 2nd Friday from 7:00 PM to 9:00 PM",
-        hoursAddress: "Clubhouse Partenen, Rütler 43b, 6794 Partenen",
-        homeHoursAddress: "Rütler 43b, 6794 Partenen",
-        closingRule: "If there are no guests left from 9:00 PM onwards, we close. For convivial gatherings, the clubhouse naturally stays open longer!"
-      };
-
-      var STATIC_I18N = {
-        de: {
-          heroKicker: "ZVR 624291509 · Montafon, Vorarlberg",
-          heroTitle: "KAMERADSCHAFTSBUND & SCHÜTZENVEREIN",
-          heroMotto: "Tradition · Kameradschaft · Heimat",
-          heroRouteBtn: "🎯 Schützenhaus & Route",
-          navHome: "🏠 Aktuelles",
-          navEvents: "📅 Termine",
-          navChronicle: "📜 Chronik",
-          navContact: "🎯 Schützenhaus & Anfragen",
-          mobHome: "Aktuelles",
-          mobEvents: "Termine",
-          mobChronicle: "Chronik",
-          mobContact: "Schützenhaus",
-          homeRouteBtn: "📍 Route zum Schützenhaus (Rütler 43b)",
-          contactTabKicker: "Besuch, Feiern & Mitmachen",
-          contactTabTitle: "Schützenhaus & Anfragen",
-          contactTabSub: "Standort & Gästeschießen, Termin-Anfragen für Feiern, Mitgliedschaft sowie unsere Dachverbände auf einen Blick.",
-          qrBtn: "📱 QR-Code",
-          qrModalTitle: "QR-Code zur Vereinsseite",
-          qrModalDesc: "Einfach mit der Handy-Kamera abfotografieren oder scannen, um die öffentliche Vereinsseite direkt zu öffnen:",
-          faqTitle: "❓ Häufige Fragen (FAQ)",
-          faq1Q: "Muss ich mich für einen regulären Öffnungsabend anmelden?",
-          faq1A: "Nein, kommt jeden 2. Freitag von 19:00 bis 21:00 Uhr einfach spontan im Schützenhaus Partenen (Rütler 43b) vorbei.",
-          faq2Q: "Brauche ich ein eigenes Gewehr oder Vorkenntnisse?",
-          faq2A: "Nein, Vereins-Luftgewehre und persönliche Einweisung stehen vor Ort kostenlos bereit.",
-          faq3Q: "Kann man das Schützenhaus auch für private Feiern reservieren?",
-          faq3A: "Ja, über unser Anfrage-Formular für Geburtstage und Feiern bis maximal 30 Personen.",
-          transitTitle: "🚌 Anreise mit Bus & Bahn:",
-          transitDesc: "Mit der Montafonerbahn (S4) bis Bahnhof Schruns und weiter mit dem Landbus Linie 650 bis Haltestelle Partenen Zentrum oder Partenen Tirolerhof (nur wenige Gehminuten zum Schützenhaus, Rütler 43b).",
-          transitNightTitle: "🌙 Perfekt für den Schützenhaus-Abend (Freitag):",
-          transitNightHtml: "<strong>Hinfahrt (Linie 650):</strong> z. B. ab Schruns Bahnhof 18:05 Uhr (an Partenen Zentrum 18:40 Uhr) oder 18:35 Uhr (an Partenen Zentrum 19:10 Uhr).<br /><strong>Heimfahrt (Nachtexpress N6 – Nacht auf Sa/So):</strong> ab Partenen Zentrum um 21:22 Uhr, 22:27 Uhr, 23:35 Uhr, 0:35 Uhr, 1:57 Uhr &amp; 3:25 Uhr Richtung Gaschurn – Schruns (sowie Anruf-Sammeltaxi go&amp;ko unter <a href=\"tel:+43555677500\">+43 5556 77500</a>).",
-          transitBtn: "🚌 Fahrplan prüfen (Landbus / mbs)",
-          contactJump1: "📍 Standort & Gästeschießen",
-          contactJump2: "🎉 Feier anfragen (max. 30 Pers.)",
-          contactJump3: "🤝 Mitglied werden",
-          kontaktCard1Title: "Standort & Gästeschießen",
-          kontaktCard1Sub: "Offen für Gäste, Vereine & gemütliches Beisammensein",
-          kontaktAddrCompact: "📍 Schützenhaus Partenen · Rütler 43b, 6794 Partenen",
-          routeBtnShort: "📍 Route in Google Maps",
-          mailClubBtn: "✉️ E-Mail an Verein",
-          partnersSub: "Offizielle Partner, Verbände & unsere Heimatgemeinde",
-          welcomeKicker: "Herzlich willkommen im hinteren Montafon",
-          aboutTitle: "Über unseren Verein",
-          hoursCardLabel: "🕒 Öffnungszeiten Schützenhaus Partenen",
-          closingCardLabel: "🔒 Schließregelung",
-          nextOpenLabel: "📅 Nächster Öffnungstag",
-          pillarsKicker: "Unser Fundament",
-          pillarsTitle: "Die drei Säulen des Vereins",
-          pillar1Title: "Kameradschaftsbund",
-          pillar1Desc: "Kameradschafts- und Traditionspflege, respektvolles Gedenken an Gefallene und Veteranen sowie starker Zusammenhalt im Dorf.",
-          pillar2Title: "Sportschützen",
-          pillar2Desc: "Sportliches Luftgewehr- und Luftpistoleschießen im Schützenhaus Partenen – offen auch für Gäste.",
-          pillar3Title: "Traditionsschützenkompanie",
-          pillar3Desc: "Feierliche Ausrückungen mit Karabiner K98 sowie unsere Marketenderinnen in Uniform und Montafoner Tracht.",
-          newsKicker: "Öffentliche Meldungen",
-          newsTitle: "Aktuelles aus dem Vereinsleben",
-          newsEmptyPlaceholder: "Aktuell sind keine weiteren Sondermeldungen hinterlegt – besucht uns gerne an unseren regulären Öffnungstagen!",
-          eventsKicker: "Öffentliche Veranstaltungen",
-          eventsTitle: "Termine & Feste",
-          eventsSubHtml: "Marktstände, Platzkonzerte, Ausrückungen und offene Schießabende in Gaschurn-Partenen. Mit einem Klick speichert ihr jeden Termin direkt in eurem Kalender (<code>.ics</code>).",
-          eventsLoading: "Aktuell werden öffentliche Termine geladen …",
-          eventsFooterNote: "Es werden ausschließlich öffentliche Termine angezeigt. Regulärer Öffnungstag im Schützenhaus Partenen: jeden 2. Freitag von 19:00 bis 21:00 Uhr.",
-          terminePostsKicker: "Berichte & Fotogalerie",
-          terminePostsTitle: "🎉 Feste & Veranstaltungen",
-          chronKicker: "Vereinsgeschichte seit 1846",
-          chronTitle: "Chronik (1846 bis heute)",
-          chronSub: "Über ein Jahrhundert gelebte Kameradschaft, Brauchtumspflege und Schießsport in Gaschurn-Partenen.",
-          chronFallbackTitle: "Schützenkompanie & Marketenderinnen",
-          chronCaption: "Ausrückung unserer Schützenkompanie und Marketenderinnen in Uniform und Montafoner Tracht",
-          tl1Year: "1846 & 1868",
-          tl1Title: "Die Anfänge des Schützenwesens",
-          tl1Desc: "Erste urkundliche Erwähnung eines Gaschurner Schützen im Landesoberstschützenmeisteramt Bregenz (1846). Erste bekannte Standliste aus dem Jahr 1868 mit 48 eingetragenen Schützen unter Oberschützenmeister Johann Anton Keßler.",
-          tl2Year: "11. Juni 1900",
-          tl2Title: "Brand & Wiederaufbau / Militär- und Veteranenverein",
-          tl2Desc: "Vollständige Zerstörung des Schießstandes bei der Mühle in Gaschurn durch einen Brand; rascher Wiederaufbau (Distanzen 150 und 200 Schritte) sowie Gründung des Militär- und Veteranenvereins Gaschurn (1914 rund 45 Mitglieder).",
-          tl3Year: "1938–1944",
-          tl3Title: "Schützenhaus Partenen",
-          tl3Desc: "Errichtung des Schützenhauses in Partenen mit fünf Kleinkaliberständen (50 m und 150 m), das über Jahrzehnte den Mittelpunkt des Schießsports in der Gemeinde bildete.",
-          tl4Year: "1970 & 1999",
-          tl4Title: "Gründung & Ruhendmeldung",
-          tl4Desc: "Gründung des Kameradschaftsbundes Gaschurn-Partenen (1970, ca. 35 Mitglieder) zur Kameradschafts- und Traditionspflege; 1999 altersbedingte Ruhendmeldung.",
-          tl5Year: "4. Nov. 2001 & Jänner 2002",
-          tl5Title: "Rettung & Neugründung",
-          tl5DescHtml: "Rettungstreffen nach der Gefallenengedenkfeier am 4. November 2001 im Kiosk in Gaschurn (Initiative von Frank Sandrell und Konrad Kofler). Überarbeitung der Statuten am 20. November 2001, Generalversammlung am 15. Dezember 2001 und behördliche Genehmigung im Jänner 2002 als <em>Kameradschaftsbund und Schützenverein Gaschurn-Partenen</em>.",
-          tl5Highlight: "Seit 2003 Mitglied bei VKB, ASVÖ Österreichischer Sportschützenverband, Vorarlberger Traditionsschützenregiment und VTM.",
-          tl6Year: "2003–2008",
-          tl6Title: "Umbau & Sanierung Schützenhaus Partenen",
-          tl6Desc: "Planung mit Landesschützenmeister Sigfried Caser (Bauverhandlung Dez. 2003, Baubeginn Jän. 2004, Umbau des Untergeschosses zum Zimmergewehrstand, Fertigstellung Juli 2008, feierliche Eröffnung September 2008 mit Pfarrer Joe Egle unter Bauleiter Oberschützenmeister Hauptmann Konrad Kofler).",
-          tl6Highlight: "Kosten ca. 45.000 Euro (davon ca. 24.000 Euro Spenden) · 3.660 ehrenamtliche Arbeitsstunden",
-          tl7Year: "2010",
-          tl7Title: "Starke Gemeinschaft",
-          tl7Desc: "Im Jahr 2010 zählte der Verein 47 Mitglieder (26 aktive Mitglieder in Uniform, 3 Ehrenmitglieder, 4 Marketenderinnen in Uniform und Montafoner Tracht sowie 3 Marketenderinnen in Montafoner Tracht).",
-          tl8Year: "2023",
-          tl8Title: "Stabsübergabe und Kontinuität",
-          tl8Desc: "Nach 22 Jahren unermüdlichen Einsatzes – von der Neugründung 2001 über den Bau des Schützenhauses bis zur Festigung der Traditionsschützen – übergab Konrad Kofler die Vereinsführung in jüngere Hände. Als neuer Obmann und Oberschützenmeister wurde Simon Schweighofer gewählt, der den Verein mit Respekt vor der Geschichte in die nächste Ära führt.",
-          tl9Year: "2026",
-          tl9Title: "Aktueller Mitgliederstand",
-          tl9Desc: "Heute zählt der Verein 20 Mitglieder: 10 aktive Mitglieder in Uniform, 4 Ehrenmitglieder, 2 Marketenderinnen in Uniform sowie 4 Marketenderinnen in Tracht – als lebendiger Bewahrer von Tradition, Kameradschaft, Sport und Heimatverbundenheit.",
-          chronPostsKicker: "Aus dem Vereinsarchiv",
-          chronPostsTitle: "📜 Chronik & Vereinsgeschichte",
-          creditsSummary: "📋 Historische Oberschützenmeister, Gründungsvorstand 2001 & Helfer-Dank",
-          creditsCol1Title: "Historische Oberschützenmeister",
-          creditsCol1Sub: "Bis zur letzten dokumentierten Wahl 1914",
-          creditsCol2Title: "Gründungsvorstand",
-          creditsCol2Sub: "Generalversammlung 15. Dezember 2001",
-          creditsCol2Li1Html: "<strong>Obmann, Oberschützenmeister, Hauptmann und Schriftführer:</strong> Konrad Kofler",
-          creditsCol2Li2Html: "<strong>Obmann-Stellvertreter:</strong> Albert Scheier",
-          creditsCol2Li3Html: "<strong>Weitere Vorstandsmitglieder:</strong>",
-          creditsCol2Li4: "Gerd Spratler (Chronist)",
-          creditsCol2Li5: "Dietmar Schweighofer (Fähnrich)",
-          creditsCol2Li6: "Werner Wachter (Kassier)",
-          creditsCol3Title: "Besonderer Dank an die Helfer des Umbaus",
-          creditsCol3Sub: "Stellvertretend für 3.660 ehrenamtliche Arbeitsstunden",
-          creditsCol3Li1Html: "<strong>Arnold Wachter</strong> (Elektroinstallationen)",
-          creditsCol3Li2Html: "<strong>Bernhart Hammerer</strong> (Sanitäranlagen)",
-          creditsCol3Li3Html: "<strong>Lothar und Ingrid Dona</strong> (Verpflegung)",
-          creditsCol3Note: "Sowie alle freiwilligen Helfer, Spender und Unterstützer.",
-          memorialTitle: "🕯️ Gefallenengedenken – Gedenktafeln Gaschurn (1914–1918 & 1939–1945)",
-          memorialSummarySub: "Friedhofskapelle Gaschurn · 79 Namen (Abschrift vom 10.07.2005)",
-          memorialToggleHint: "Gedenktafeln öffnen",
-          memorialIntro: "Zur ehrenden Erinnerung an die Gefallenen und Vermissten der Gemeinde Gaschurn-Partenen. Inschrift der Gedenktafeln außen an der Friedhofskapelle Gaschurn (Abschrift vom 10.07.2005).",
-          memorialTabAll: "Alle (79)",
-          memorialTabWw1: "1. Weltkrieg (30)",
-          memorialTabWw2: "2. Weltkrieg (49)",
-          memorialSearchPlaceholder: "🔍 Nach Nachnamen oder Vornamen suchen...",
-          memorialScrollHint: "Tabelle seitlich und vertikal scrollbar",
-          memColRank: "Dienstrang",
-          memColSurname: "Name",
-          memColFirstName: "Vorname",
-          memColDate: "Todesdatum",
-          memColPlace: "Todesort",
-          memColNote: "Bemerkung",
-          memorialEmpty: "Keine Einträge für diese Suche gefunden.",
-          clubBannerKicker: "Schützenhaus Partenen",
-          clubBannerTitle: "Besuch & Gästeschießen im Schützenhaus Partenen",
-          clubBannerDesc: "Kommt gerne auf ein gemütliches Beisammensein in unserer Schützenstube oder zum Gästeschießen vorbei! Leihgewehre und eine ruhige Einweisung durch unsere Aufsicht stehen bereit – Vorkenntnisse sind nicht nötig.",
-          routeBtn: "📍 Route zum Schützenhaus (Google Maps)",
-          clubBannerAddr: "Rütler 43b, 6794 Partenen, Vorarlberg",
-          seasonKicker: "Saison 2026/2027",
-          seasonTableTitle: "📅 Öffnungstage Saison 2026/2027",
-          thDate: "Datum",
-          thStatus: "Status",
-          thHours: "Öffnungszeit",
-          seasonInviteText: "Wir freuen uns auf euren Besuch im Schützenhaus!",
-          seasonRouteBtn: "📍 Route planen: Rütler 43b, 6794 Partenen",
-          joinKicker: "Mitmachen",
-          joinTitle: "Mitglied oder Marketenderin werden",
-          joinDesc: "Ob als aktiver Sportschütze, in der Traditionsschützenkompanie, als Marketenderin in Montafoner Tracht oder als förderndes Mitglied – wir freuen uns über jede Verstärkung und interessierte Jungschützen.",
-          joinBtn: "🤝 Mitglied / Marketenderin werden",
-          memberRole1Title: "🎯 Aktive Schützen & Sportschützen",
-          memberRole1Desc: "Sportliches Luftgewehr- und Luftpistoleschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.",
-          memberRole2Title: "🌱 Jungschützen & Einsteiger",
-          memberRole2Desc: "Unverbindlich schnuppern, Leihgewehre testen und unter ruhiger Anleitung den Schießsport kennenlernen.",
-          memberRole3Title: "🎖️ Marketenderinnen & Tradition",
-          memberRole3Desc: "Feierliche Ausrückungen in unserer Traditionsschützenkompanie und als Marketenderin in Montafoner Tracht.",
-          memberRole4Title: "🤝 Unterstützende Mitglieder",
-          memberRole4Desc: "Verbundenheit zeigen, Kameradschaft pflegen und unsere Vereinsarbeit in Gaschurn-Partenen unterstützen.",
-          memberMailHint: "Schnellanfrage direkt per E-Mail an:",
-          contactKicker: "Direktkontakt Vorstand",
-          contactTitle: "Obmann Simon Schweighofer",
-          guestShootKicker: "Gästeschießen & Schießbetrieb",
-          guestShootTitle: "🎯 Gästeschießen & gemütlicher Treffpunkt",
-          guestShootDesc: "Keine eigene Ausrüstung und keine Vorkenntnisse nötig! Vereins-Luftgewehre und fachkundige Betreuung stehen vor Ort bereit – und auch wer einfach nur auf ein Getränk und gute Gesellschaft vorbeischauen möchte, ist jederzeit herzlich willkommen.",
-          partyKicker: "Räumlichkeiten mieten & feiern",
-          partyTitle: "Schützenhaus für Feiern & Geburtstage anfragen (bis max. 30 Personen)",
-          partyIntroHtml: "Ihr plant einen Geburtstag, eine Familienfeier, ein Vereins- oder Firmentreffen in gemütlicher Runde? Unser Schützenhaus in Partenen (Rütler 43b) bietet Platz für <strong>maximal 30 Personen</strong>. Sendet uns einfach eure unverbindliche Termin-Anfrage!",
-          partyCapTag: "👥 max. 30 Personen",
-          partyNameLabel: "Name / Ansprechpartner *",
-          partyPhoneLabel: "Telefonnummer",
-          partyEmailLabel: "E-Mail (für Rückmeldung)",
-          partyDateLabel: "Wunschdatum *",
-          partyTimeLabel: "Uhrzeit",
-          partyTypeLabel: "Art der Feier / Veranstaltung",
-          partyTypeOpt1: "Geburtstagsfeier",
-          partyTypeOpt2: "Familienfeier",
-          partyTypeOpt3: "Vereins- / Firmenabend",
-          partyTypeOpt4: "Sonstige Feier",
-          partyGuestsLabel: "Anzahl Personen (max. 30) *",
-          partyGuestsWarn: "Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.",
-          partyNotesLabelHtml: "Bemerkungen / Wünsche <span style=\"font-weight:400;color:var(--muted)\">(optional)</span>",
-          partySubmitBtn: "📩 Unverbindliche Termin-Anfrage per E-Mail senden",
-          partyCopyHint: "Kein E-Mail-Programm eingerichtet? Einfach Text kopieren & im Webmail einfügen.",
-          partnersKicker: "Verbundenheit & Dachverbände",
-          partnersTitle: "Unsere Dachverbände & Gemeinde",
-          partnerVkbPortal: "vkb.at (VKB-Portal) ↗",
-          partnerMunicipality: "Gemeinde Gaschurn-Partenen",
-          footerDescHtml: "Kameradschaftsbund und Schützenverein Gaschurn - Partenen (KB-SV-GP) · ZVR-Zahl <span class=\"tabular\" style=\"color:var(--brass)\">624291509</span> · Zustelladresse: Valschavielstraße 160, 6793 Gaschurn · Schützenhaus: Rütler 43b, 6794 Partenen, Vorarlberg, Österreich.",
-          footerContactHeading: "Kontakt & Besuch",
-          footerHoursLine: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr",
-          footerMapsLink: "Google Maps Route",
-          footerLegalHeading: "Pflichtangaben",
-          footerImprintBtn: "Impressum (§ 5 ECG / § 25 MedienG)",
-          footerPrivacyBtn: "Datenschutzerklärung",
-          contactZvr: "ZVR 624291509",
-          partyNamePlaceholder: "Vor- und Nachname",
-          partyPhonePlaceholder: "z. B. +43 664 ...",
-          partyEmailPlaceholder: "name@beispiel.at",
-          partyTimePlaceholder: "z. B. ab 18:00 Uhr",
-          partyNotesPlaceholder: "z. B. Bewirtung / Luftgewehrschießen gewünscht, besondere Wünsche …",
-          modalClose: "Schließen"
-        },
-        en: {
-          heroKicker: "Association ID (ZVR) 624291509 · Montafon, Vorarlberg",
-          heroTitle: "COMRADESHIP & RIFLE ASSOCIATION",
-          heroMotto: "Tradition · Comradeship · Homeland",
-          heroRouteBtn: "🎯 Clubhouse & Route",
-          navHome: "🏠 News & Info",
-          navEvents: "📅 Events & Hours",
-          navChronicle: "📜 Chronicle",
-          navContact: "🎯 Clubhouse & Inquiries",
-          mobHome: "News",
-          mobEvents: "Events",
-          mobChronicle: "Chronicle",
-          mobContact: "Clubhouse",
-          homeRouteBtn: "📍 Route to Clubhouse (Rütler 43b)",
-          contactTabKicker: "Visit, Celebrations & Join Us",
-          contactTabTitle: "Clubhouse & Inquiries",
-          contactTabSub: "Location & guest shooting, celebration inquiries, membership options, and our partner associations at a glance.",
-          qrBtn: "📱 QR Code",
-          qrModalTitle: "QR Code for Club Website",
-          qrModalDesc: "Simply point your phone camera at this code to open our public club page directly:",
-          faqTitle: "❓ Frequently Asked Questions (FAQ)",
-          faq1Q: "Do I need to register for a regular opening evening?",
-          faq1A: "No, just drop by spontaneously every 2nd Friday from 7:00 PM to 9:00 PM at the Partenen clubhouse (Rütler 43b).",
-          faq2Q: "Do I need my own rifle or prior experience?",
-          faq2A: "No, club air rifles and personal guidance are provided free of charge on site.",
-          faq3Q: "Can the clubhouse be reserved for private celebrations?",
-          faq3A: "Yes, via our inquiry form for birthdays and celebrations for up to 30 guests.",
-          transitTitle: "🚌 Arrival by Public Transport:",
-          transitDesc: "Take the Montafonerbahn train (S4) to Schruns station and continue with Landbus Line 650 to Partenen Zentrum or Partenen Tirolerhof (just a short walk to the clubhouse, Rütler 43b).",
-          transitNightTitle: "🌙 Ideal for Friday Clubhouse Evenings:",
-          transitNightHtml: "<strong>Outbound (Line 650):</strong> e.g., dep. Schruns station 6:05 PM (arr. Partenen Zentrum 6:40 PM) or 6:35 PM (arr. Partenen Zentrum 7:10 PM).<br /><strong>Return (Night Express N6 – Fri/Sat nights):</strong> dep. Partenen Zentrum at 9:22 PM, 10:27 PM, 11:35 PM, 12:35 AM, 1:57 AM &amp; 3:25 AM towards Gaschurn – Schruns (plus shared call taxi go&amp;ko at <a href=\"tel:+43555677500\">+43 5556 77500</a>).",
-          transitBtn: "🚌 Check Bus Timetable (Landbus / mbs)",
-          contactJump1: "📍 Location & Guest Shooting",
-          contactJump2: "🎉 Book Celebration (max. 30)",
-          contactJump3: "🤝 Become a Member",
-          kontaktCard1Title: "Location & Guest Shooting",
-          kontaktCard1Sub: "Open to guests, clubs & convivial gatherings",
-          kontaktAddrCompact: "📍 Clubhouse Partenen · Rütler 43b, 6794 Partenen",
-          routeBtnShort: "📍 Route in Google Maps",
-          mailClubBtn: "✉️ Email the Club",
-          partnersSub: "Official partners, umbrella associations & our home municipality",
-          welcomeKicker: "Welcome to the Upper Montafon",
-          aboutTitle: "About Our Club",
-          hoursCardLabel: "🕒 Opening Hours Clubhouse Partenen",
-          closingCardLabel: "🔒 Closing rule",
-          nextOpenLabel: "📅 Next Opening Day",
-          pillarsKicker: "Our Foundation",
-          pillarsTitle: "The Three Pillars of Our Club",
-          pillar1Title: "Comradeship Association",
-          pillar1Desc: "Preserving camaraderie and tradition, honoring fallen soldiers and veterans with respect, and fostering strong community spirit in our village.",
-          pillar2Title: "Sport Shooters",
-          pillar2Desc: "Sport air rifle and air pistol shooting at the Partenen clubhouse – also open to guests.",
-          pillar3Title: "Traditional Rifle Company & Traditional Sutlers",
-          pillar3Desc: "Ceremonial parades with K98 rifles alongside our Traditional Sutlers (Vivandières) in uniform and traditional Montafon dress.",
-          newsKicker: "Public Announcements",
-          newsTitle: "Latest Club News",
-          newsEmptyPlaceholder: "Currently no additional special announcements – feel free to visit us on our regular opening days!",
-          eventsKicker: "Public Events",
-          eventsTitle: "Opening Hours & Events",
-          eventsSubHtml: "Market stalls, band concerts, ceremonial parades, and open shooting evenings in Gaschurn-Partenen. Save any event straight to your calendar (<code>.ics</code>) with one click.",
-          eventsLoading: "Loading public events …",
-          eventsFooterNote: "Only public events are displayed. Regular opening day at Clubhouse Partenen: every 2nd Friday from 7:00 PM to 9:00 PM.",
-          terminePostsKicker: "Reports & Photo Gallery",
-          terminePostsTitle: "🎉 Festivals & Events",
-          chronKicker: "Club History since 1846",
-          chronTitle: "Chronicle (1846 to today)",
-          chronSub: "Over a century of lived camaraderie, local heritage, and sport shooting in Gaschurn-Partenen.",
-          chronFallbackTitle: "Traditional Rifle Company & Traditional Sutlers",
-          chronCaption: "Parade of our rifle company and Traditional Sutlers (Vivandières) in uniform and Montafon traditional dress",
-          tl1Year: "1846 & 1868",
-          tl1Title: "The Beginnings of Shooting",
-          tl1Desc: "First documented mention of a Gaschurn marksman in the regional shooting office in Bregenz (1846). First known roster from 1868 listing 48 registered shooters under Chief Marksman Johann Anton Keßler.",
-          tl2Year: "June 11, 1900",
-          tl2Title: "Fire & Reconstruction / Military & Veterans Association",
-          tl2Desc: "Complete destruction of the shooting range near the mill in Gaschurn by fire; swift reconstruction (distances of 150 and 200 paces) and founding of the Gaschurn Military & Veterans Association (approx. 45 members in 1914).",
-          tl3Year: "1938–1944",
-          tl3Title: "Clubhouse Partenen",
-          tl3Desc: "Construction of the clubhouse in Partenen featuring five small-bore shooting lanes (50 m and 150 m), serving as the center of sport shooting in the municipality for decades.",
-          tl4Year: "1970 & 1999",
-          tl4Title: "Foundation & Suspension",
-          tl4Desc: "Founding of the Comradeship Association Gaschurn-Partenen (1970, approx. 35 members) to preserve camaraderie and tradition; temporary age-related suspension in 1999.",
-          tl5Year: "Nov 4, 2001 & Jan 2002",
-          tl5Title: "Rescue & Re-foundation",
-          tl5DescHtml: "Rescue meeting after the memorial service for the fallen on November 4, 2001 at the kiosk in Gaschurn (initiative by Frank Sandrell and Konrad Kofler). Revision of the bylaws on November 20, 2001, general assembly on December 15, 2001, and official approval in January 2002 as <em>Kameradschaftsbund und Schützenverein Gaschurn-Partenen</em>.",
-          tl5Highlight: "Member since 2003 of VKB, ASVÖ Austrian Sport Shooting Federation, Vorarlberg Traditional Rifle Regiment, and VTM.",
-          tl6Year: "2003–2008",
-          tl6Title: "Renovation & Refurbishment of Clubhouse Partenen",
-          tl6Desc: "Planning with regional chief marksman Sigfried Caser (building hearing Dec 2003, construction start Jan 2004, conversion of the basement into an indoor air rifle range, completion July 2008, festive opening September 2008 with Father Joe Egle under construction lead Chief Marksman Captain Konrad Kofler).",
-          tl6Highlight: "Approx. €45,000 costs (incl. approx. €24,000 donations) · 3,660 volunteer hours",
-          tl7Year: "2010",
-          tl7Title: "Strong Community",
-          tl7Desc: "In 2010, the club counted 47 members (26 active members in uniform, 3 honorary members, 4 Traditional Sutlers (Vivandières) in uniform and Montafon traditional dress, as well as 3 Traditional Sutlers (Vivandières) in Montafon traditional dress).",
-          tl8Year: "2023",
-          tl8Title: "Leadership Handover & Continuity",
-          tl8Desc: "After 22 years of tireless dedication – from the re-foundation in 2001 and the renovation of the clubhouse to strengthening the traditional rifle company – Konrad Kofler passed the leadership of the club into younger hands. Simon Schweighofer was elected as the new chairman and chief marksman, guiding the club into the next era with respect for its history.",
-          tl9Year: "2026",
-          tl9Title: "Current Membership",
-          tl9Desc: "Today, the club counts 20 members: 10 active members in uniform, 4 honorary members, 2 Traditional Sutlers (Vivandières) in uniform, and 4 Traditional Sutlers (Vivandières) in traditional dress – a living guardian of tradition, camaraderie, sport, and connection to home.",
-          chronPostsKicker: "From the Club Archive",
-          chronPostsTitle: "📜 Chronicle & Club History",
-          creditsSummary: "📋 Historical Chief Rifle Masters, Founding Board 2001 & Special Thanks to Our Helpers",
-          creditsCol1Title: "Historical Chief Rifle Masters",
-          creditsCol1Sub: "Up to the last documented election in 1914",
-          creditsCol2Title: "Founding Board",
-          creditsCol2Sub: "General Assembly December 15, 2001",
-          creditsCol2Li1Html: "<strong>Chairman, Chief Marksman, Captain &amp; Secretary:</strong> Konrad Kofler",
-          creditsCol2Li2Html: "<strong>Deputy Chairman:</strong> Albert Scheier",
-          creditsCol2Li3Html: "<strong>Additional Board Members:</strong>",
-          creditsCol2Li4: "Gerd Spratler (Chronicler)",
-          creditsCol2Li5: "Dietmar Schweighofer (Standard-bearer)",
-          creditsCol2Li6: "Werner Wachter (Treasurer)",
-          creditsCol3Title: "Special Thanks to Our Helpers",
-          creditsCol3Sub: "Representing 3,660 volunteer working hours",
-          creditsCol3Li1Html: "<strong>Arnold Wachter</strong> (Electrical installations)",
-          creditsCol3Li2Html: "<strong>Bernhart Hammerer</strong> (Plumbing &amp; sanitation)",
-          creditsCol3Li3Html: "<strong>Lothar and Ingrid Dona</strong> (Catering)",
-          creditsCol3Note: "As well as all volunteer helpers, donors, and supporters.",
-          memorialTitle: "🕯️ Memorial Plaques Gaschurn Cemetery Chapel (1914–1918 & 1939–1945)",
-          memorialSummarySub: "Gaschurn Cemetery Chapel · 79 names (Transcript of July 10, 2005)",
-          memorialToggleHint: "Open memorial plaques",
-          memorialIntro: "In honored remembrance of the fallen and missing of the municipality of Gaschurn-Partenen. Inscription from the memorial plaques on the exterior of the Gaschurn cemetery chapel (transcript dated July 10, 2005).",
-          memorialTabAll: "All (79)",
-          memorialTabWw1: "1st World War (30)",
-          memorialTabWw2: "2nd World War (49)",
-          memorialSearchPlaceholder: "🔍 Search by last name or first name...",
-          memorialScrollHint: "Table scrolls horizontally and vertically",
-          memColRank: "Rank",
-          memColSurname: "Last Name",
-          memColFirstName: "First Name",
-          memColDate: "Date of Death",
-          memColPlace: "Place of Death",
-          memColNote: "Notes",
-          memorialEmpty: "No entries found for this search.",
-          clubBannerKicker: "Clubhouse Partenen",
-          clubBannerTitle: "Visit & Guest Shooting at Clubhouse Partenen",
-          clubBannerDesc: "Drop by for a cozy evening in our clubhouse or try guest shooting! Loaner rifles and a calm safety briefing by our range supervisors are ready – no prior experience needed.",
-          routeBtn: "📍 Route to Clubhouse (Google Maps)",
-          clubBannerAddr: "Rütler 43b, 6794 Partenen, Vorarlberg, Austria",
-          seasonKicker: "Season 2026/2027",
-          seasonTableTitle: "📅 Opening Days Season 2026/2027",
-          thDate: "Date",
-          thStatus: "Status",
-          thHours: "Opening Hours",
-          seasonInviteText: "We look forward to welcoming you at the clubhouse!",
-          seasonRouteBtn: "📍 Plan Route: Rütler 43b, 6794 Partenen",
-          joinKicker: "Join Us",
-          joinTitle: "Become a Member / Traditional Sutler",
-          joinDesc: "Whether as an active sport shooter, in the traditional rifle company, as a Traditional Sutler in Montafon traditional dress, or as a supporting member – we warmly welcome newcomers and junior shooters.",
-          joinBtn: "🤝 Become a Member / Traditional Sutler",
-          memberRole1Title: "🎯 Active & Sport Shooters",
-          memberRole1Desc: "Sport air rifle and air pistol shooting as well as convivial club evenings at the Partenen clubhouse.",
-          memberRole2Title: "🌱 Junior Shooters & Beginners",
-          memberRole2Desc: "Drop by for a trial evening, test our loaner rifles, and learn sport shooting with calm guidance.",
-          memberRole3Title: "🎖️ Traditional Sutlers & Tradition",
-          memberRole3Desc: "Ceremonial parades in our traditional rifle company and as a Traditional Sutler in traditional Montafon dress.",
-          memberRole4Title: "🤝 Supporting Members",
-          memberRole4Desc: "Show your connection, enjoy genuine comradeship, and support our club life in Gaschurn-Partenen.",
-          memberMailHint: "Quick inquiry directly by email to:",
-          contactKicker: "Direct Board Contact",
-          contactTitle: "Chairman Simon Schweighofer",
-          guestShootKicker: "Guest Shooting & Range Operation",
-          guestShootTitle: "🎯 Guest Shooting & Social Gathering",
-          guestShootDesc: "No own equipment or prior experience required! Club air rifles and friendly guidance are provided on site – and anyone simply dropping by for a drink and good company is always warmly welcome.",
-          partyKicker: "Rent & Celebrate",
-          partyTitle: "Book Clubhouse for Celebrations & Birthdays (max. 30 guests)",
-          partyIntroHtml: "Planning a birthday, family gathering, club night, or company evening in a cozy alpine setting? Our clubhouse in Partenen (Rütler 43b) accommodates <strong>a maximum of 30 guests</strong>. Send us your non-binding date inquiry!",
-          partyCapTag: "👥 max. 30 guests",
-          partyNameLabel: "Name / Contact Person *",
-          partyPhoneLabel: "Phone Number",
-          partyEmailLabel: "Email (for reply)",
-          partyDateLabel: "Preferred Date *",
-          partyTimeLabel: "Time",
-          partyTypeLabel: "Type of Celebration / Event",
-          partyTypeOpt1: "Birthday Party",
-          partyTypeOpt2: "Family Celebration",
-          partyTypeOpt3: "Club / Company Evening",
-          partyTypeOpt4: "Other Celebration",
-          partyGuestsLabel: "Number of Guests (max. 30) *",
-          partyGuestsWarn: "Note: Our clubhouse accommodates a maximum of 30 guests.",
-          partyNotesLabelHtml: "Notes / Special Requests <span style=\"font-weight:400;color:var(--muted)\">(optional)</span>",
-          partySubmitBtn: "📩 Send non-binding booking inquiry by email",
-          partyCopyHint: "No email app set up? Simply copy the inquiry text and paste it into your webmail.",
-          partnersKicker: "Umbrella Organizations & Community",
-          partnersTitle: "Partner Associations & Municipality",
-          partnerVkbPortal: "vkb.at (VKB Portal) ↗",
-          partnerMunicipality: "Municipality of Gaschurn-Partenen",
-          footerDescHtml: "Kameradschaftsbund und Schützenverein Gaschurn - Partenen (KB-SV-GP) · Association ID (ZVR) <span class=\"tabular\" style=\"color:var(--brass)\">624291509</span> · Mailing address: Valschavielstraße 160, 6793 Gaschurn · Clubhouse: Rütler 43b, 6794 Partenen, Vorarlberg, Austria.",
-          footerContactHeading: "Contact & Visit",
-          footerHoursLine: "Every 2nd Friday from 7:00 PM to 9:00 PM",
-          footerMapsLink: "Google Maps Route",
-          footerLegalHeading: "Legal Information",
-          footerImprintBtn: "Imprint / Legal Notice",
-          footerPrivacyBtn: "Privacy Policy",
-          contactZvr: "Association ID (ZVR) 624291509",
-          partyNamePlaceholder: "First and last name",
-          partyPhonePlaceholder: "e.g. +43 664 ...",
-          partyEmailPlaceholder: "name@example.com",
-          partyTimePlaceholder: "e.g. from 6:00 PM",
-          partyNotesPlaceholder: "e.g. refreshments / air rifle shooting requested, special wishes …",
-          modalClose: "Close"
-        }
-      };
-
-      var POST_CATEGORIES_EN = {
-        aktuelles: "🏠 Club Life & News",
-        gemeinde: "🏛️ Community & Thanks",
-        jugend: "🎯 Youth & Beginners",
-        feste: "🎉 Festivals & Events",
-        tradition: "🎖️ Parades & Tradition",
-        chronik: "📜 Chronicle & Club History"
-      };
-
-      var EVENT_CATEGORIES_EN = {
-        schiesssport: "Sport Shooting",
-        brauchtum: "Parades & Tradition",
-        fest: "Festivals & Concerts",
-        vereinsleben: "Club Life"
-      };
-
-      function t(deStr, enStr) {
-        return currentLang === "en" ? enStr : deStr;
-      }
-
-      function formatTime24To12(hhStr, mmStr) {
-        var h = Number(hhStr);
-        var m = mmStr;
-        var suffix = h >= 12 ? "PM" : "AM";
-        var h12 = h % 12;
-        if (h12 === 0) h12 = 12;
-        return h12 + ":" + m + " " + suffix;
-      }
-
-      function formatTimeForLang(rawTime) {
-        var s = String(rawTime || "").trim();
-        if (currentLang !== "en") return s;
-        if (!s) return "7:00 PM – 9:00 PM";
-        if (/^geschlossen$/i.test(s)) return "Closed";
-        var out = s
-          .replace(/\bab\s+/gi, "from ")
-          .replace(/\s*Uhr\b/gi, "")
-          .replace(/(\d{1,2}):(\d{2})/g, function (_, hh, mm) {
-            return formatTime24To12(hh, mm);
-          });
-        return out.trim();
-      }
-
-      function getPostCatLabel(key, fallbackDe) {
-        if (currentLang === "en" && POST_CATEGORIES_EN[key]) return POST_CATEGORIES_EN[key];
-        return fallbackDe || POST_CATEGORIES[key] || POST_CATEGORIES.aktuelles;
-      }
-
-      function getEventCatLabel(key, fallbackDe) {
-        if (currentLang === "en" && EVENT_CATEGORIES_EN[key]) return EVENT_CATEGORIES_EN[key];
-        return fallbackDe || EVENT_CATEGORIES[key] || (currentLang === "en" ? "Public Event" : "Öffentlicher Termin");
-      }
-
-      function buildGoogleTranslateUrl(title, bodyText) {
-        var raw = ((title ? title + "\n\n" : "") + (bodyText || "")).trim();
-        if (raw.length > 2200) raw = raw.slice(0, 2200) + " …";
-        return "https://translate.google.com/?sl=de&tl=en&op=translate&text=" + encodeURIComponent(raw);
-      }
-
-      function createTranslateLinkEl(title, bodyText) {
-        var a = document.createElement("a");
-        a.className = "post-translate-link";
-        a.href = buildGoogleTranslateUrl(title, bodyText);
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "🌐 Translate to English (Google Translate)";
-        a.addEventListener("click", function (e) {
-          e.stopPropagation();
-        });
-        return a;
-      }
-
-      // ============================================================
-      // ABSTURZSICHERE ZWEISPRACHIGKEIT (METHODE 2: translations + manuelle EN-Felder)
-      // Keine Hintergrund-API-Schleifen oder fetch-Warteschlangen.
-      // ============================================================
-      var translations = STATIC_I18N;
-      window.translations = translations;
-      var postTrShowEn = {};
-      var eventTrShowEn = {};
-
-      function getManualPostTranslation(item) {
-        if (!item) return null;
-        var titleEn = typeof item.title_en === "string" ? item.title_en.trim() : "";
-        var textEn = typeof item.text_en === "string" ? item.text_en.trim() : "";
-        if (!titleEn && !textEn) return null;
-        var finalTitle = titleEn || item.title || "";
-        var finalBody = textEn || item.body || item.excerpt || "";
-        return {
-          title: finalTitle,
-          body: finalBody,
-          excerpt: textEn
-            ? (textEn.length > 180 ? textEn.slice(0, 177) + "…" : textEn)
-            : (item.excerpt || ""),
-          manual: true
-        };
-      }
-
-      function getManualEventTranslation(ev) {
-        if (!ev) return null;
-        var titleEn = typeof ev.title_en === "string" ? ev.title_en.trim() : "";
-        var descEn = typeof ev.description_en === "string"
-          ? ev.description_en.trim()
-          : (typeof ev.text_en === "string" ? ev.text_en.trim() : "");
-        var locEn = typeof ev.location_en === "string" ? ev.location_en.trim() : "";
-        if (!titleEn && !descEn && !locEn) return null;
-        return {
-          title: titleEn || ev.title || "",
-          description: descEn || ev.description || "",
-          location: locEn || ev.location || "",
-          manual: true
-        };
-      }
 
       if (typeof firebase !== "undefined") {
         try {
@@ -5436,76 +4737,53 @@
         }
 
         if (homeGotoSeasonBtn) {
-          homeGotoSeasonBtn.textContent = currentLang === "en"
-            ? ("View all " + SEASON_DAYS.length + " opening days →")
-            : ("Alle " + SEASON_DAYS.length + " Öffnungstage ansehen →");
+          homeGotoSeasonBtn.textContent = "Alle " + SEASON_DAYS.length + " Öffnungstage ansehen →";
         }
 
         if (badgeCard) badgeCard.classList.remove("closed");
         if (nextOpen) {
-          var openTimeDe = nextOpen.time && nextOpen.time !== "Geschlossen" && nextOpen.time !== "ab 19:00 Uhr"
+          var openTimeDisplay = nextOpen.time && nextOpen.time !== "Geschlossen" && nextOpen.time !== "ab 19:00 Uhr"
             ? nextOpen.time
             : "19:00 – 21:00 Uhr";
-          var openTimeDisplay = formatTimeForLang(openTimeDe);
           if (nextOpen.iso === todayIso) {
             if (badgeText) {
-              badgeText.textContent = currentLang === "en"
-                ? ("🟢 Open Today: Friday, " + nextOpen.label + " · " + openTimeDisplay)
-                : ("🟢 Heute geöffnet: Freitag, " + nextOpen.label + " · " + openTimeDisplay);
+              badgeText.textContent = "🟢 Heute geöffnet: Freitag, " + nextOpen.label + " · " + openTimeDisplay;
             }
             if (homeNextOpen) {
-              homeNextOpen.textContent = currentLang === "en"
-                ? ("Today: Friday, " + nextOpen.label + " · " + openTimeDisplay)
-                : ("Heute: Freitag, " + nextOpen.label + " · " + openTimeDisplay);
+              homeNextOpen.textContent = "Heute: Freitag, " + nextOpen.label + " · " + openTimeDisplay;
             }
           } else {
             if (badgeText) {
-              badgeText.textContent = currentLang === "en"
-                ? ("🟢 Next Opening Day: Friday, " + nextOpen.label + " · " + openTimeDisplay)
-                : ("🟢 Nächster Öffnungstag: Freitag, " + nextOpen.label + " · " + openTimeDisplay);
+              badgeText.textContent = "🟢 Nächster Öffnungstag: Freitag, " + nextOpen.label + " · " + openTimeDisplay;
             }
             if (homeNextOpen) {
-              homeNextOpen.textContent = currentLang === "en"
-                ? ("Friday, " + nextOpen.label + " · " + openTimeDisplay)
-                : ("Freitag, " + nextOpen.label + " · " + openTimeDisplay);
+              homeNextOpen.textContent = "Freitag, " + nextOpen.label + " · " + openTimeDisplay;
             }
           }
           if (nextClosedBeforeOpen) {
             if (badgeSub) {
-              badgeSub.textContent = currentLang === "en"
-                ? ("Note: Friday, " + nextClosedBeforeOpen.label + " closed · Rütler 43b, 6794 Partenen")
-                : ("Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen · Rütler 43b, 6794 Partenen");
+              badgeSub.textContent = "Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen · Rütler 43b, 6794 Partenen";
             }
             if (homeNextOpenSub) {
-              homeNextOpenSub.textContent = currentLang === "en"
-                ? ("Note: Friday, " + nextClosedBeforeOpen.label + " closed")
-                : ("Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen");
+              homeNextOpenSub.textContent = "Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen";
             }
           } else {
             if (badgeSub) {
-              badgeSub.textContent = currentLang === "en"
-                ? "Clubhouse Partenen · Rütler 43b, 6794 Partenen"
-                : "Schützenhaus Partenen · Rütler 43b, 6794 Partenen";
+              badgeSub.textContent = "Schützenhaus Partenen · Rütler 43b, 6794 Partenen";
             }
             if (homeNextOpenSub) {
-              homeNextOpenSub.textContent = currentLang === "en"
-                ? "Clubhouse Partenen · Rütler 43b"
-                : "Schützenhaus Partenen · Rütler 43b";
+              homeNextOpenSub.textContent = "Schützenhaus Partenen · Rütler 43b";
             }
           }
         } else {
           if (badgeText) {
-            badgeText.textContent = currentLang === "en"
-              ? "🟢 Clubhouse Partenen: Regular every 2nd Friday from 7:00 PM to 9:00 PM"
-              : "🟢 Schützenhaus Partenen: Regulär jeden 2. Freitag von 19:00 bis 21:00 Uhr";
+            badgeText.textContent = "🟢 Schützenhaus Partenen: Regulär jeden 2. Freitag von 19:00 bis 21:00 Uhr";
           }
           if (badgeSub) {
-            badgeSub.textContent = currentLang === "en"
-              ? "Season 2026/2027 finished · Rütler 43b, 6794 Partenen"
-              : "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
+            badgeSub.textContent = "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
           }
-          if (homeNextOpen) homeNextOpen.textContent = currentLang === "en" ? "Every 2nd Friday · 7:00 PM – 9:00 PM" : "Jeden 2. Freitag · 19:00 – 21:00 Uhr";
-          if (homeNextOpenSub) homeNextOpenSub.textContent = currentLang === "en" ? "Season 2026/2027 finished · Rütler 43b, 6794 Partenen" : "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
+          if (homeNextOpen) homeNextOpen.textContent = "Jeden 2. Freitag · 19:00 – 21:00 Uhr";
+          if (homeNextOpenSub) homeNextOpenSub.textContent = "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
         }
       }
 
@@ -5568,10 +4846,7 @@
           recordPublicShare();
           var shareData = {
             title: CLUB,
-            text: t(
-              "Öffentliche Vereins- und Gäste-App des Kameradschaftsbund & Schützenverein Gaschurn-Partenen",
-              "Public club and guest app of Kameradschaftsbund & Schützenverein Gaschurn-Partenen"
-            ),
+            text: "Öffentliche Vereins- und Gäste-App des Kameradschaftsbund & Schützenverein Gaschurn-Partenen",
             url: QR_PAGE_URL
           };
           if (navigator.share) {
@@ -5580,8 +4855,8 @@
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(QR_PAGE_URL).then(function () {
-              shareBtn.textContent = t("✓ Link kopiert", "✓ Link copied");
-              setTimeout(function () { shareBtn.textContent = t("📲 Seite teilen", "📲 Share Page"); }, 2500);
+              shareBtn.textContent = "✓ Link kopiert";
+              setTimeout(function () { shareBtn.textContent = "📲 Seite teilen"; }, 2500);
             }).catch(function () {});
           }
         });
@@ -5627,8 +4902,8 @@
         copyBtn.addEventListener("click", function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(EMAIL).then(function () {
-              copyBtn.textContent = t("✓ Kopiert", "✓ Copied");
-              setTimeout(function () { copyBtn.textContent = t("E-Mail kopieren", "Copy email"); }, 2400);
+              copyBtn.textContent = "✓ Kopiert";
+              setTimeout(function () { copyBtn.textContent = "E-Mail kopieren"; }, 2400);
             }).catch(function () {});
           }
         });
@@ -5650,10 +4925,7 @@
       var modalTitle = document.getElementById("modal-title");
       var modalBody = document.getElementById("modal-body");
 
-      var activeLegalKey = null;
-
       function openModalText(title, paragraphs, metaLine) {
-        activeLegalKey = null;
         modalTitle.textContent = title;
         modalBody.innerHTML = "";
         if (metaLine) {
@@ -5681,7 +4953,6 @@
       }
 
       function closeModal() {
-        activeLegalKey = null;
         modalBackdrop.classList.remove("open");
         document.body.style.overflow = "";
       }
@@ -5743,53 +5014,11 @@
         }
       };
 
-      var LEGAL_CONTENT_EN = {
-        impressum: {
-          title: "Imprint / Legal Notice",
-          html: "<p style='font-size:12.5px;color:var(--brass-ink);font-weight:600;margin-bottom:12px'>Convenience translation – the German legal notice is legally binding.</p>" +
-                "<h3>Information pursuant to § 5 Austrian ECG, § 25 Media Act &amp; Associations Act 2002</h3>" +
-                "<p><strong>Media Owner &amp; Publisher (§ 1 para. 1 Statutes):</strong><br />" +
-                "KB Schützenverein Gaschurn-Partenen<br />" +
-                "<em>(Kameradschaftsbund und Schützenverein Gaschurn - Partenen, KB-SV-GP)</em></p>" +
-                "<p><strong>ZVR Number (Association Register):</strong> <span class='tabular'>624291509</span><br />" +
-                "<strong>Competent Authority:</strong> Bezirkshauptmannschaft Bludenz<br />" +
-                "<strong>Registered Seat &amp; Mailing Address (§ 1 para. 2 Statutes):</strong> Valschavielstraße 160, 6793 Gaschurn, Vorarlberg, Austria<br />" +
-                "<strong>Clubhouse:</strong> Rütler 43b, 6794 Partenen, Vorarlberg, Austria</p>" +
-                "<h3>Authorized Representatives (§ 13 para. 2 Statutes)</h3>" +
-                "<p><strong>Chief Marksman (Chairman):</strong> Simon Schweighofer<br />" +
-                "<strong>Secretary:</strong> Sabrina Kinzl<br />" +
-                "<strong>Treasurer:</strong> Karin Stocker<br />" +
-                "<em>(Authorized to sign jointly for written documents with Secretary Sabrina Kinzl, or for financial matters jointly with Treasurer Karin Stocker)</em></p>" +
-                "<h3>Contact</h3>" +
-                "<p><strong>Phone (Chairman):</strong> <a href='tel:+436503049466'>+43 650 3049466</a><br />" +
-                "<strong>Email:</strong> <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a></p>" +
-                "<h3>Editorial Focus (§ 25 Austrian Media Act)</h3>" +
-                "<p>This public website informs guests, visitors, and local residents about our non-profit association, its history, public events, and clubhouse opening hours.</p>" +
-                "<h3>Liability &amp; Copyright</h3>" +
-                "<p>All content is maintained carefully. We assume no liability for external linked websites. Photos, the club crest, and texts are protected by copyright.</p>"
-        },
-        datenschutz: {
-          title: "Privacy Policy",
-          html: "<p style='font-size:12.5px;color:var(--brass-ink);font-weight:600;margin-bottom:12px'>Convenience translation – the German privacy policy is legally binding.</p>" +
-                "<h3>1. Controller</h3>" +
-                "<p>Responsible under the GDPR and Austrian TKG 2021: <strong>KB Schützenverein Gaschurn-Partenen</strong> (Kameradschaftsbund und Schützenverein Gaschurn - Partenen, KB-SV-GP), Chairman Simon Schweighofer, ZVR 624291509, Mailing address: Valschavielstraße 160, 6793 Gaschurn (Clubhouse: Rütler 43b, 6794 Partenen), Phone: <a href='tel:+436503049466'>+43 650 3049466</a>, Email: <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a>.</p>" +
-                "<h3>2. Hosting via GitHub Pages</h3>" +
-                "<p>This site is hosted via <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). Technically necessary server log data (e.g., IP address, timestamp, browser type) may be processed to deliver and secure the website.</p>" +
-                "<h3>3. Public Content via Google Firebase</h3>" +
-                "<p>To display public posts, photos, opening days, and page texts, this site uses its own public Firebase project (Google Ireland Limited). No personal user accounts are created for visitors, no tracking cookies are set, and no analytics tools are used.</p>" +
-                "<h3>4. Google Maps, Translate &amp; Calendar Export</h3>" +
-                "<p>External links such as Google Maps or Google Translate open only after your active click; no external maps or frames are embedded automatically. The calendar export (.ics) generates files entirely locally in your browser.</p>" +
-                "<h3>5. Contact &amp; Your Rights</h3>" +
-                "<p>Inquiry buttons open your own email client (<code>mailto:</code>). Under the GDPR you have the right to access, rectification, erasure, restriction, and to lodge a complaint with the Austrian Data Protection Authority (Barichgasse 40–42, 1030 Vienna, dsb.gv.at).</p>"
-        }
-      };
-
       document.querySelectorAll("[data-legal]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var key = btn.getAttribute("data-legal");
-          var item = (currentLang === "en" ? LEGAL_CONTENT_EN : LEGAL_CONTENT)[key];
+          var item = LEGAL_CONTENT[key];
           if (item) {
-            activeLegalKey = key;
             openModalHtml(item.title, item.html);
           }
         });
@@ -5857,7 +5086,7 @@
       function openOrDownloadPdf(pdfSrc, rawName, fallbackTitle, triggerBtn) {
         if (!isSafePdfSrc(pdfSrc)) {
           if (typeof showToast === "function") {
-            showToast(t("PDF-Dokument ist ungültig.", "PDF document is invalid."));
+            showToast("PDF-Dokument ist ungültig.");
           }
           return;
         }
@@ -5891,7 +5120,7 @@
           })
           .catch(function () {
             if (typeof showToast === "function") {
-              showToast(t("PDF konnte nicht geöffnet werden.", "Could not open PDF."));
+              showToast("PDF konnte nicht geöffnet werden.");
             }
           })
           .then(function () {
@@ -5909,8 +5138,8 @@
         pdfBtn.style.padding = "7px 13px";
         pdfBtn.style.fontSize = "0.86rem";
         pdfBtn.title = safeName;
-        pdfBtn.setAttribute("aria-label", t("PDF-Dokument herunterladen / ansehen: ", "Download / View PDF: ") + safeName);
-        pdfBtn.textContent = t("📄 PDF-Dokument herunterladen / ansehen", "📄 Download / View PDF");
+        pdfBtn.setAttribute("aria-label", "PDF-Dokument herunterladen / ansehen: " + safeName);
+        pdfBtn.textContent = "📄 PDF-Dokument herunterladen / ansehen";
         pdfBtn.addEventListener("click", function (e) {
           e.stopPropagation();
           openOrDownloadPdf(pdfSrc, pdfName, fallbackTitle, pdfBtn);
@@ -6034,9 +5263,7 @@
         if (valid.length > 1) {
           var countBadge = document.createElement("span");
           countBadge.className = "gallery-count-badge tabular";
-          countBadge.textContent = currentLang === "en"
-            ? ("📷 " + valid.length + " Photos")
-            : ("📷 " + valid.length + " Fotos");
+          countBadge.textContent = "📷 " + valid.length + " Fotos";
           mainWrap.appendChild(countBadge);
         }
         wrap.appendChild(mainWrap);
@@ -6049,15 +5276,15 @@
               var tBtn = document.createElement("button");
               tBtn.type = "button";
               tBtn.className = "news-gallery-thumb-btn";
-              tBtn.setAttribute("aria-label", t("Foto " + (idx + 1) + " von " + valid.length + " vergrößern", "Enlarge photo " + (idx + 1) + " of " + valid.length));
+              tBtn.setAttribute("aria-label", "Foto " + (idx + 1) + " von " + valid.length + " vergrößern");
               var tImg = document.createElement("img");
               tImg.src = valid[idx];
-              tImg.alt = (titleText || t("Vereinsbeitrag", "Club post")) + t(" – Foto ", " – Photo ") + (idx + 1);
+              tImg.alt = (titleText || "Vereinsbeitrag") + " – Foto " + (idx + 1);
               tImg.loading = "lazy";
               tBtn.appendChild(tImg);
               tBtn.addEventListener("click", function (e) {
                 e.stopPropagation();
-                openLightbox(valid, idx, titleText || t("Vereinsbeitrag", "Club post"));
+                openLightbox(valid, idx, titleText || "Vereinsbeitrag");
               });
               thumbs.appendChild(tBtn);
             })(i);
@@ -6070,28 +5297,10 @@
 
       // MODAL MIT OPTIONALER BILDERGALERIE (XSS-frei via textContent)
       function openModalPost(title, bodyText, metaLine, imagesOrSrc, pdfInfo, itemObj) {
-        activeLegalKey = null;
-        var trWrap = null;
-        var bodyParasWrap = document.createElement("div");
-
-        function renderModalBodyText(textStr) {
-          bodyParasWrap.innerHTML = "";
-          var paras = String(textStr || "").split(/\n\s*\n/).filter(Boolean);
-          (paras.length ? paras : [String(textStr || "")]).forEach(function (txt, idx) {
-            var p = document.createElement("p");
-            if (idx === 0 && (metaLine || galleryEl)) p.style.marginTop = "12px";
-            else if (idx > 0) p.style.marginTop = "12px";
-            p.textContent = txt;
-            bodyParasWrap.appendChild(p);
-          });
-        }
-
         var origTitle = itemObj ? (itemObj.title || title) : title;
         var origBody = itemObj ? (itemObj.body || itemObj.excerpt || bodyText) : bodyText;
-        var manualTr = (currentLang === "en" && itemObj) ? getManualPostTranslation(itemObj) : null;
-        var showingEn = !!(currentLang === "en" && itemObj && manualTr && postTrShowEn[itemObj.id] !== false);
 
-        modalTitle.textContent = showingEn ? manualTr.title : origTitle;
+        modalTitle.textContent = origTitle;
         modalBody.innerHTML = "";
         if (metaLine) {
           var meta = document.createElement("p");
@@ -6100,46 +5309,24 @@
           modalBody.appendChild(meta);
         }
 
-        if (currentLang === "en" && itemObj) {
-          trWrap = document.createElement("div");
-          trWrap.style.marginTop = "10px";
-          trWrap.style.display = "flex";
-          trWrap.style.flexWrap = "wrap";
-          trWrap.style.gap = "8px";
-
-          if (manualTr) {
-            var trBtn = document.createElement("button");
-            trBtn.type = "button";
-            function syncModalManualBtn(isEnNow) {
-              trBtn.className = "post-translate-link" + (isEnNow ? " is-translated" : "");
-              trBtn.textContent = isEnNow ? "🇩🇪 Show German original" : "🇬🇧 Show English translation";
-            }
-            syncModalManualBtn(showingEn);
-            trBtn.addEventListener("click", function () {
-              var nextEn = postTrShowEn[itemObj.id] === false;
-              postTrShowEn[itemObj.id] = nextEn;
-              modalTitle.textContent = nextEn ? manualTr.title : origTitle;
-              renderModalBodyText(nextEn ? manualTr.body : origBody);
-              syncModalManualBtn(nextEn);
-              refreshNewsView();
-            });
-            trWrap.appendChild(trBtn);
-          } else {
-            trWrap.appendChild(createTranslateLinkEl(origTitle, origBody));
-          }
-          modalBody.appendChild(trWrap);
-        }
-
         var imgs = Array.isArray(imagesOrSrc)
           ? imagesOrSrc.filter(isSafeImageSrc)
           : (isSafeImageSrc(imagesOrSrc) ? [imagesOrSrc] : []);
-        var galleryEl = buildGalleryElement(imgs, showingEn ? manualTr.title : origTitle, true);
+        var galleryEl = buildGalleryElement(imgs, origTitle, true);
         if (galleryEl) {
           if (metaLine) galleryEl.style.marginTop = "12px";
           modalBody.appendChild(galleryEl);
         }
 
-        renderModalBodyText(showingEn ? manualTr.body : origBody);
+        var bodyParasWrap = document.createElement("div");
+        var paras = String(origBody || "").split(/\n\s*\n/).filter(Boolean);
+        (paras.length ? paras : [String(origBody || "")]).forEach(function (txt, idx) {
+          var p = document.createElement("p");
+          if (idx === 0 && (metaLine || galleryEl)) p.style.marginTop = "12px";
+          else if (idx > 0) p.style.marginTop = "12px";
+          p.textContent = txt;
+          bodyParasWrap.appendChild(p);
+        });
         modalBody.appendChild(bodyParasWrap);
 
         if (pdfInfo && isSafePdfSrc(pdfInfo.pdfData)) {
@@ -6239,12 +5426,12 @@
 
         var catBadge = document.createElement("span");
         catBadge.className = "post-cat-badge";
-        var displayCatLabel = getPostCatLabel(catInfo.key, catInfo.label);
+        var displayCatLabel = catInfo.label || POST_CATEGORIES[catInfo.key] || POST_CATEGORIES.aktuelles;
         catBadge.textContent = displayCatLabel;
         top.appendChild(catBadge);
 
         var postImages = extractPostImages(item);
-        var galleryEl = buildGalleryElement(postImages, item.title || t("Vereinsbeitrag", "Club post"), false);
+        var galleryEl = buildGalleryElement(postImages, item.title || "Vereinsbeitrag", false);
         if (galleryEl) {
           top.appendChild(galleryEl);
         }
@@ -6259,24 +5446,19 @@
           top.appendChild(meta);
         }
 
-        var manualTr = currentLang === "en" ? getManualPostTranslation(item) : null;
-        if (currentLang === "en" && manualTr && postTrShowEn[item.id] === undefined) {
-          postTrShowEn[item.id] = true;
-        }
-        var showingEn = !!(currentLang === "en" && manualTr && postTrShowEn[item.id] !== false);
-        var origTitle = item.title || t("Vereinsmeldung", "Club announcement");
+        var origTitle = item.title || "Vereinsmeldung";
         var origExcerpt = item.excerpt || "";
         var origBody = item.body || item.excerpt || "";
 
         var h3 = document.createElement("h3");
-        h3.textContent = showingEn ? manualTr.title : origTitle;
+        h3.textContent = origTitle;
 
         var excerpt = document.createElement("p");
         excerpt.className = "excerpt";
-        excerpt.textContent = showingEn ? manualTr.excerpt : origExcerpt;
+        excerpt.textContent = origExcerpt;
 
         top.appendChild(h3);
-        if (origExcerpt || (showingEn && manualTr.excerpt)) top.appendChild(excerpt);
+        if (origExcerpt) top.appendChild(excerpt);
 
         var cardPdfBtn = createPdfButtonEl(item.pdfData, item.pdfName, item.title);
         if (cardPdfBtn) {
@@ -6293,7 +5475,7 @@
         btn.type = "button";
         btn.className = "text-link-btn";
         btn.style.marginTop = "0";
-        btn.textContent = t("Beitrag lesen →", "Read post →");
+        btn.textContent = "Beitrag lesen →";
         btn.addEventListener("click", function () {
           openModalPost(
             origTitle,
@@ -6305,38 +5487,6 @@
           );
         });
         linkGroup.appendChild(btn);
-
-        if (currentLang === "en") {
-          if (manualTr) {
-            var trBtn = document.createElement("button");
-            trBtn.type = "button";
-
-            function applyCardDisplay(isEnNow) {
-              if (isEnNow) {
-                h3.textContent = manualTr.title;
-                excerpt.textContent = manualTr.excerpt;
-                trBtn.className = "post-translate-link is-translated";
-                trBtn.textContent = "🇩🇪 Show German original";
-              } else {
-                h3.textContent = origTitle;
-                excerpt.textContent = origExcerpt;
-                trBtn.className = "post-translate-link";
-                trBtn.textContent = "🇬🇧 Show English translation";
-              }
-            }
-
-            applyCardDisplay(showingEn);
-            trBtn.addEventListener("click", function (e) {
-              e.stopPropagation();
-              var nextEn = postTrShowEn[item.id] === false;
-              postTrShowEn[item.id] = nextEn;
-              applyCardDisplay(nextEn);
-            });
-            linkGroup.appendChild(trBtn);
-          } else {
-            linkGroup.appendChild(createTranslateLinkEl(origTitle, origBody));
-          }
-        }
         actionRow.appendChild(linkGroup);
 
         var adminBtns = document.createElement("div");
@@ -6375,10 +5525,7 @@
           var empty = document.createElement("div");
           empty.className = "card empty-state";
           empty.style.gridColumn = "1 / -1";
-          empty.textContent = t(
-            "Aktuell sind keine weiteren Sondermeldungen hinterlegt – besucht uns gerne an unseren regulären Öffnungstagen!",
-            "Currently no additional special announcements – feel free to visit us on our regular opening days!"
-          );
+          empty.textContent = "Aktuell sind keine weiteren Sondermeldungen hinterlegt – besucht uns gerne an unseren regulären Öffnungstagen!";
           newsContainer.appendChild(empty);
           return;
         }
@@ -6436,20 +5583,9 @@
         var monthsShortDe = ["JÄN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"];
         var monthsLongDe = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
         var weekdaysDe = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-        var monthsShortEn = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-        var monthsLongEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        var weekdaysEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         var m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (!m) return { month: currentLang === "en" ? "DATE" : "TERM", day: "—", text: String(isoDate || ""), yyyymmdd: "" };
+        if (!m) return { month: "TERM", day: "—", text: String(isoDate || ""), yyyymmdd: "" };
         var dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-        if (currentLang === "en") {
-          return {
-            month: monthsShortEn[dt.getMonth()],
-            day: String(dt.getDate()).padStart(2, "0"),
-            text: weekdaysEn[dt.getDay()] + ", " + monthsLongEn[dt.getMonth()] + " " + dt.getDate() + ", " + dt.getFullYear(),
-            yyyymmdd: m[1] + m[2] + m[3]
-          };
-        }
         return {
           month: monthsShortDe[dt.getMonth()],
           day: String(dt.getDate()).padStart(2, "0"),
@@ -6506,10 +5642,7 @@
         if (!list.length) {
           var empty = document.createElement("div");
           empty.className = "empty-state";
-          empty.textContent = t(
-            "Aktuell sind keine öffentlichen Termine eingetragen.",
-            "No public events are currently scheduled."
-          );
+          empty.textContent = "Aktuell sind keine öffentlichen Termine eingetragen.";
           eventsContainer.appendChild(empty);
           return;
         }
@@ -6537,7 +5670,7 @@
           meta.className = "meta-line";
           var catSpan = document.createElement("span");
           catSpan.className = "cat";
-          catSpan.textContent = getEventCatLabel(ev.category, ev.categoryLabel);
+          catSpan.textContent = ev.categoryLabel || EVENT_CATEGORIES[ev.category] || "Öffentlicher Termin";
           var dot = document.createElement("span");
           dot.className = "dot";
           dot.setAttribute("aria-hidden", "true");
@@ -6549,34 +5682,28 @@
           meta.appendChild(dot);
           meta.appendChild(dtSpan);
 
-          var manualEvTr = currentLang === "en" ? getManualEventTranslation(ev) : null;
-          if (currentLang === "en" && manualEvTr && eventTrShowEn[ev.id] === undefined) {
-            eventTrShowEn[ev.id] = true;
-          }
-          var showingEvEn = !!(currentLang === "en" && manualEvTr && eventTrShowEn[ev.id] !== false);
-          var origEvTitle = ev.title || t("Veranstaltung", "Event");
+          var origEvTitle = ev.title || "Veranstaltung";
           var origEvDesc = ev.description || "";
           var origEvLoc = ev.location || "";
 
           var h3 = document.createElement("h3");
-          h3.textContent = showingEvEn ? manualEvTr.title : origEvTitle;
+          h3.textContent = origEvTitle;
 
           var summary = document.createElement("p");
           summary.className = "summary";
-          summary.textContent = showingEvEn ? manualEvTr.description : origEvDesc;
+          summary.textContent = origEvDesc;
 
           var info = document.createElement("div");
           info.className = "event-meta";
           if (ev.time) {
             var tSpan = document.createElement("span");
             tSpan.className = "tabular";
-            tSpan.textContent = "🕒 " + formatTimeForLang(ev.time);
+            tSpan.textContent = "🕒 " + String(ev.time).trim();
             info.appendChild(tSpan);
           }
-          var lSpan = null;
           if (origEvLoc) {
-            lSpan = document.createElement("span");
-            lSpan.textContent = "📍 " + (showingEvEn ? (manualEvTr.location || origEvLoc) : origEvLoc);
+            var lSpan = document.createElement("span");
+            lSpan.textContent = "📍 " + origEvLoc;
             info.appendChild(lSpan);
           }
 
@@ -6585,60 +5712,20 @@
           if (origEvDesc) body.appendChild(summary);
           body.appendChild(info);
 
-          if (currentLang === "en") {
-            var evTrWrap = document.createElement("div");
-            evTrWrap.className = "post-card-links";
-            evTrWrap.style.marginTop = "8px";
-
-            if (manualEvTr) {
-              var evTrBtn = document.createElement("button");
-              evTrBtn.type = "button";
-
-              function applyEventDisplay(isEnNow) {
-                if (isEnNow) {
-                  h3.textContent = manualEvTr.title;
-                  summary.textContent = manualEvTr.description;
-                  if (lSpan) lSpan.textContent = "📍 " + manualEvTr.location;
-                  evTrBtn.className = "post-translate-link is-translated";
-                  evTrBtn.textContent = "🇩🇪 Show German original";
-                } else {
-                  h3.textContent = origEvTitle;
-                  summary.textContent = origEvDesc;
-                  if (lSpan) lSpan.textContent = "📍 " + origEvLoc;
-                  evTrBtn.className = "post-translate-link";
-                  evTrBtn.textContent = "🇬🇧 Show English translation";
-                }
-              }
-
-              applyEventDisplay(showingEvEn);
-              evTrBtn.addEventListener("click", function (e) {
-                e.stopPropagation();
-                var nextEn = eventTrShowEn[ev.id] === false;
-                eventTrShowEn[ev.id] = nextEn;
-                applyEventDisplay(nextEn);
-              });
-              evTrWrap.appendChild(evTrBtn);
-            } else {
-              evTrWrap.appendChild(createTranslateLinkEl(origEvTitle, origEvDesc));
-            }
-            body.appendChild(evTrWrap);
-          }
-
           var actionWrap = document.createElement("div");
           actionWrap.className = "event-actions";
 
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn btn-outline";
-          var icsDefaultLabel = t("📅 In Kalender speichern (.ics)", "📅 Save to Calendar (.ics)");
-          btn.textContent = icsDefaultLabel;
+          btn.textContent = "📅 In Kalender speichern (.ics)";
           btn.addEventListener("click", function () {
             downloadEventIcs(ev);
             btn.classList.add("saved");
-            btn.textContent = t("✓ Kalenderdatei gespeichert", "✓ Calendar file saved");
+            btn.textContent = "✓ Kalenderdatei gespeichert";
             setTimeout(function () {
               btn.classList.remove("saved");
-              btn.textContent = t("📅 In Kalender speichern (.ics)", "📅 Save to Calendar (.ics)");
+              btn.textContent = "📅 In Kalender speichern (.ics)";
             }, 3000);
           });
           actionWrap.appendChild(btn);
@@ -6721,14 +5808,12 @@
           if (isNext) {
             var tag = document.createElement("span");
             tag.className = "season-next-tag";
-            tag.textContent = t("Nächster Öffnungstag", "Next Opening Day");
+            tag.textContent = "Nächster Öffnungstag";
             tdDate.appendChild(tag);
           }
 
           var tdStatus = document.createElement("td");
-          var statusText = day.closed
-            ? t("✖ Geschlossen", "✖ Closed")
-            : t("✔ Geöffnet", "✔ Open");
+          var statusText = day.closed ? "✖ Geschlossen" : "✔ Geöffnet";
           if (isAdmin && db) {
             var toggleBtn = document.createElement("button");
             toggleBtn.type = "button";
@@ -6756,8 +5841,8 @@
           var tdTime = document.createElement("td");
           tdTime.className = "season-time-cell";
           tdTime.textContent = day.closed
-            ? t("Geschlossen", "Closed")
-            : formatTimeForLang(day.time || "19:00 – 21:00 Uhr");
+            ? "Geschlossen"
+            : String(day.time || "19:00 – 21:00 Uhr").trim();
 
           var tdAction = document.createElement("td");
           tdAction.className = "editor-only";
@@ -6781,9 +5866,7 @@
 
         var meta = document.getElementById("season-meta");
         if (meta) {
-          meta.textContent = currentLang === "en"
-            ? (SEASON_DAYS.length + " dates · " + openCount + " open, " + closedCount + " closed")
-            : (SEASON_DAYS.length + " Termine · " + openCount + " geöffnet, " + closedCount + " geschlossen");
+          meta.textContent = SEASON_DAYS.length + " Termine · " + openCount + " geöffnet, " + closedCount + " geschlossen";
         }
       }
 
@@ -6858,21 +5941,14 @@
         var hHtEl = document.getElementById("home-hours-title");
         var hHaEl = document.getElementById("home-hours-address");
         var hCrEl = document.getElementById("home-closing-rule");
-        if (currentLang === "en") {
-          if (wEl) wEl.textContent = EN_DEFAULT_TEXTS.welcome;
-          if (hHtEl) hHtEl.textContent = EN_DEFAULT_TEXTS.hoursTitle;
-          if (hHaEl) hHaEl.textContent = EN_DEFAULT_TEXTS.homeHoursAddress;
-          if (hCrEl) hCrEl.textContent = EN_DEFAULT_TEXTS.closingRule;
-        } else {
-          var nextW = publicTextsData.welcome || DE_DEFAULT_TEXTS.welcome;
-          var nextHt = publicTextsData.hoursTitle || DE_DEFAULT_TEXTS.hoursTitle;
-          var nextHomeHa = publicTextsData.hoursAddress || DE_DEFAULT_TEXTS.homeHoursAddress;
-          var nextCr = publicTextsData.closingRule || DE_DEFAULT_TEXTS.closingRule;
-          if (wEl) wEl.textContent = nextW;
-          if (hHtEl) hHtEl.textContent = nextHt;
-          if (hHaEl) hHaEl.textContent = nextHomeHa;
-          if (hCrEl) hCrEl.textContent = nextCr;
-        }
+        var nextW = publicTextsData.welcome || DE_DEFAULT_TEXTS.welcome;
+        var nextHt = publicTextsData.hoursTitle || DE_DEFAULT_TEXTS.hoursTitle;
+        var nextHomeHa = publicTextsData.hoursAddress || DE_DEFAULT_TEXTS.homeHoursAddress;
+        var nextCr = publicTextsData.closingRule || DE_DEFAULT_TEXTS.closingRule;
+        if (wEl) wEl.textContent = nextW;
+        if (hHtEl) hHtEl.textContent = nextHt;
+        if (hHaEl) hHaEl.textContent = nextHomeHa;
+        if (hCrEl) hCrEl.textContent = nextCr;
       }
 
       function loadPublicTexts() {
@@ -6987,9 +6063,7 @@
                 images: imgs,
                 imageData: imgs[0] || "",
                 pdfData: isSafePdfSrc(d.pdfData) ? d.pdfData.trim() : "",
-                pdfName: typeof d.pdfName === "string" ? d.pdfName.trim() : "",
-                title_en: typeof d.title_en === "string" ? d.title_en.trim() : "",
-                text_en: typeof d.text_en === "string" ? d.text_en.trim() : ""
+                pdfName: typeof d.pdfName === "string" ? d.pdfName.trim() : ""
               });
             });
             loaded.sort(function (a, b) {
@@ -7092,11 +6166,7 @@
                 isoDate: d.isoDate || "",
                 time: d.time || "19:00 – 21:00 Uhr",
                 location: d.location || "Schützenhaus Partenen",
-                description: d.description || "",
-                title_en: typeof d.title_en === "string" ? d.title_en.trim() : "",
-                description_en: typeof d.description_en === "string" ? d.description_en.trim() : "",
-                text_en: typeof d.text_en === "string" ? d.text_en.trim() : "",
-                location_en: typeof d.location_en === "string" ? d.location_en.trim() : ""
+                description: d.description || ""
               });
             });
             liveEvents = loaded;
@@ -7135,11 +6205,7 @@
                   isoDate: d.isoDate || "",
                   time: d.time || "19:00 – 21:00 Uhr",
                   location: d.location || "Schützenhaus Partenen",
-                  description: d.description || "",
-                  title_en: typeof d.title_en === "string" ? d.title_en.trim() : "",
-                  description_en: typeof d.description_en === "string" ? d.description_en.trim() : "",
-                  text_en: typeof d.text_en === "string" ? d.text_en.trim() : "",
-                  location_en: typeof d.location_en === "string" ? d.location_en.trim() : ""
+                  description: d.description || ""
                 });
               } else {
                 var iso = String(d.isoDate || doc.id.replace(/^open_/, "")).slice(0, 10);
@@ -7567,9 +6633,6 @@
       var postDateInput = document.getElementById("post-date");
       var postCategorySelect = document.getElementById("post-category");
       var postBodyInput = document.getElementById("post-body");
-      var postTitleEnInput = document.getElementById("post-title-en");
-      var postTextEnInput = document.getElementById("post-text-en");
-      var postEnDetails = document.getElementById("post-en-details");
       var postPhotoInput = document.getElementById("post-photo");
       var postPhotoInfo = document.getElementById("post-photo-info");
       var postPhotoPreview = document.getElementById("post-photo-preview");
@@ -7660,9 +6723,6 @@
         postForm.reset();
         if (postCategorySelect) postCategorySelect.value = "aktuelles";
         if (postDateInput) postDateInput.value = getTodayIsoLocal();
-        if (postTitleEnInput) postTitleEnInput.value = "";
-        if (postTextEnInput) postTextEnInput.value = "";
-        if (postEnDetails) postEnDetails.open = false;
         selectedPostImages = [];
         postPhotoInput.value = "";
         renderPostPhotoPreviews("");
@@ -7690,9 +6750,6 @@
         postDateInput.value = /^\d{4}-\d{2}-\d{2}$/.test(item.isoDate || "") ? item.isoDate : getTodayIsoLocal();
         if (postCategorySelect) postCategorySelect.value = catInfo.key;
         postBodyInput.value = item.body || item.excerpt || "";
-        if (postTitleEnInput) postTitleEnInput.value = item.title_en || "";
-        if (postTextEnInput) postTextEnInput.value = item.text_en || "";
-        if (postEnDetails) postEnDetails.open = !!(item.title_en || item.text_en);
         postPhotoInput.value = "";
 
         selectedPostImages = extractPostImages(item);
@@ -7822,8 +6879,6 @@
         var category = catInfo.key;
         var categoryLabel = catInfo.label;
         var body = postBodyInput.value.trim();
-        var titleEnVal = postTitleEnInput ? postTitleEnInput.value.trim() : "";
-        var textEnVal = postTextEnInput ? postTextEnInput.value.trim() : "";
         if (!title || !body) return;
 
         var isEditing = !!editingPostId;
@@ -7851,8 +6906,6 @@
           categoryLabel: categoryLabel,
           body: body,
           excerpt: body.length > 180 ? body.slice(0, 177) + "…" : body,
-          title_en: titleEnVal,
-          text_en: textEnVal,
           featured: keepFeatured,
           images: finalImages,
           imageData: finalImages[0] || "",
@@ -7893,14 +6946,11 @@
               featured: payload.featured,
               excerpt: payload.excerpt,
               body: payload.body,
-              title_en: payload.title_en,
-              text_en: payload.text_en,
               images: payload.images.slice(),
               imageData: payload.imageData,
               pdfData: isEditing ? editingPostPdfData : "",
               pdfName: isEditing ? editingPostPdfName : ""
             };
-            delete postTrShowEn[savedId];
             var foundIdx = -1;
             for (var i = 0; i < livePosts.length; i++) {
               if (livePosts[i].id === savedId) { foundIdx = i; break; }
@@ -8265,7 +7315,7 @@
         var iso = partyDateInput ? String(partyDateInput.value || "").trim() : "";
         var selectedTypeLabel = partyTypeSelect && partyTypeSelect.selectedIndex >= 0
           ? partyTypeSelect.options[partyTypeSelect.selectedIndex].textContent.trim()
-          : t("Geburtstagsfeier", "Birthday Party");
+          : "Geburtstagsfeier";
         return {
           name: partyNameInput ? partyNameInput.value.trim() : "",
           phone: partyPhoneInput ? partyPhoneInput.value.trim() : "",
@@ -8282,35 +7332,23 @@
 
       function validatePartyForm(data) {
         if (!data.name) {
-          showPartyMsg(t(
-            "Bitte gebt euren Namen / Ansprechpartner an.",
-            "Please enter your name / contact person."
-          ), true);
+          showPartyMsg("Bitte gebt euren Namen / Ansprechpartner an.", true);
           if (partyNameInput) partyNameInput.focus();
           return false;
         }
         if (!data.dateIso) {
-          showPartyMsg(t(
-            "Bitte wählt ein Wunschdatum aus.",
-            "Please select a preferred date."
-          ), true);
+          showPartyMsg("Bitte wählt ein Wunschdatum aus.", true);
           if (partyDateInput) partyDateInput.focus();
           return false;
         }
         if (!data.guestsRaw || isNaN(data.guests) || data.guests < 1) {
-          showPartyMsg(t(
-            "Bitte gebt eine gültige Personenanzahl zwischen 1 und 30 ein.",
-            "Please enter a valid number of guests between 1 and 30."
-          ), true);
+          showPartyMsg("Bitte gebt eine gültige Personenanzahl zwischen 1 und 30 ein.", true);
           if (partyGuestsInput) partyGuestsInput.focus();
           return false;
         }
         if (data.guests > 30) {
           if (partyGuestsWarn) partyGuestsWarn.style.display = "block";
-          showPartyMsg(t(
-            "Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.",
-            "Note: Our clubhouse accommodates a maximum of 30 guests."
-          ), true);
+          showPartyMsg("Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.", true);
           if (partyGuestsInput) partyGuestsInput.focus();
           return false;
         }
@@ -8319,27 +7357,6 @@
       }
 
       function buildPartyInquiryText(data) {
-        if (currentLang === "en") {
-          var enSubject = "Clubhouse Booking Inquiry: " + data.type + " on " + (data.dateText || "preferred date") + " (" + (data.guestsRaw || "?") + " guests)";
-          var enLines = [
-            "Dear Board,",
-            "",
-            "I would like to make a non-binding inquiry about booking the Clubhouse Partenen (Rütler 43b) for the following event:",
-            "",
-            "• Type of celebration: " + data.type,
-            "• Preferred date: " + (data.dateText || "(please add)"),
-            "• Time: " + (data.time || "(to be confirmed)"),
-            "• Number of guests: " + (data.guestsRaw || "(please add)") + " (max. 30)",
-            "• Name / Contact person: " + (data.name || "(please add)"),
-            "• Phone number: " + (data.phone || "–"),
-            "• Email for reply: " + (data.email || "–")
-          ];
-          if (data.notes) {
-            enLines.push("", "Notes / Special requests:", data.notes);
-          }
-          enLines.push("", "Thank you very much in advance for your reply!", "Kind regards,", data.name || "");
-          return { subject: enSubject, body: enLines.join("\n") };
-        }
         var subject = "Termin-Anfrage Schützenhaus: " + data.type + " am " + (data.dateText || "Wunschdatum") + " (" + (data.guestsRaw || "?") + " Personen)";
         var lines = [
           "Grüß Gott lieber Vorstand,",
@@ -8408,10 +7425,7 @@
           var mailtoUrl = "mailto:" + EMAIL +
             "?subject=" + encodeURIComponent(mail.subject) +
             "&body=" + encodeURIComponent(mail.body);
-          showPartyMsg(t(
-            "Euer E-Mail-Programm wird mit der ausgefüllten Termin-Anfrage geöffnet. Falls sich nichts öffnet, nutzt bitte „Anfrage-Text kopieren“.",
-            "Your email app will open with the pre-filled inquiry. If nothing opens, please use “Copy inquiry text”."
-          ), false);
+          showPartyMsg("Euer E-Mail-Programm wird mit der ausgefüllten Termin-Anfrage geöffnet. Falls sich nichts öffnet, nutzt bitte „Anfrage-Text kopieren“.", false);
           window.location.href = mailtoUrl;
         });
       }
@@ -8420,152 +7434,25 @@
         partyCopyBtn.addEventListener("click", function () {
           var data = readPartyFormData();
           if (!checkPartyGuestsLimit()) {
-            showPartyMsg(t(
-              "Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.",
-              "Note: Our clubhouse accommodates a maximum of 30 guests."
-            ), true);
+            showPartyMsg("Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.", true);
             return;
           }
           var mail = buildPartyInquiryText(data);
-          var fullText = currentLang === "en"
-            ? ("To: " + EMAIL + "\nSubject: " + mail.subject + "\n\n" + mail.body)
-            : ("Empfänger: " + EMAIL + "\nBetreff: " + mail.subject + "\n\n" + mail.body);
+          var fullText = "Empfänger: " + EMAIL + "\nBetreff: " + mail.subject + "\n\n" + mail.body;
           copyTextFallback(fullText)
             .then(function () {
-              partyCopyBtn.textContent = t("✓ Anfrage-Text kopiert", "✓ Inquiry text copied");
-              showToast(t("Anfrage-Text kopiert", "Inquiry text copied"));
-              showPartyMsg(t(
-                "Anfrage-Text wurde in die Zwischenablage kopiert. Einfach im Webmail an " + EMAIL + " einfügen.",
-                "Inquiry text copied to clipboard. Simply paste it into your webmail and send to " + EMAIL + "."
-              ), false);
+              partyCopyBtn.textContent = "✓ Anfrage-Text kopiert";
+              showToast("Anfrage-Text kopiert");
+              showPartyMsg("Anfrage-Text wurde in die Zwischenablage kopiert. Einfach im Webmail an " + EMAIL + " einfügen.", false);
               setTimeout(function () {
-                partyCopyBtn.textContent = t("📋 Anfrage-Text kopieren", "📋 Copy inquiry text");
+                partyCopyBtn.textContent = "📋 Anfrage-Text kopieren";
               }, 2600);
             })
             .catch(function () {
-              showPartyMsg(t(
-                "Kopieren nicht möglich. Bitte sendet eure Anfrage direkt an " + EMAIL + ".",
-                "Unable to copy. Please send your inquiry directly to " + EMAIL + "."
-              ), true);
+              showPartyMsg("Kopieren nicht möglich. Bitte sendet eure Anfrage direkt an " + EMAIL + ".", true);
             });
         });
       }
-
-      // ============================================================
-      // SPRACH-UMSCHALTUNG ANWENDEN (DE / EN) – rein lokal via [data-i18n]
-      // ============================================================
-      function setLanguage(lang, skipSave) {
-        currentLang = lang === "en" ? "en" : "de";
-        if (!skipSave) {
-          try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
-        }
-        document.documentElement.lang = currentLang;
-
-        var langBtns = document.querySelectorAll("[data-set-lang]");
-        for (var lb = 0; lb < langBtns.length; lb++) {
-          var langBtn = langBtns[lb];
-          var active = langBtn.getAttribute("data-set-lang") === currentLang;
-          langBtn.classList.toggle("active", active);
-          langBtn.setAttribute("aria-pressed", active ? "true" : "false");
-        }
-
-        var dict = (translations && translations[currentLang]) || (STATIC_I18N && STATIC_I18N[currentLang]) || STATIC_I18N.de;
-        if (dict) {
-          var i18nEls = document.querySelectorAll("[data-i18n]");
-          for (var i1 = 0; i1 < i18nEls.length; i1++) {
-            var k1 = i18nEls[i1].getAttribute("data-i18n");
-            if (dict[k1] !== undefined) i18nEls[i1].textContent = dict[k1];
-          }
-          var i18nHtmlEls = document.querySelectorAll("[data-i18n-html]");
-          for (var i2 = 0; i2 < i18nHtmlEls.length; i2++) {
-            var k2 = i18nHtmlEls[i2].getAttribute("data-i18n-html");
-            if (dict[k2] !== undefined) i18nHtmlEls[i2].innerHTML = dict[k2];
-          }
-          var i18nPhEls = document.querySelectorAll("[data-i18n-placeholder]");
-          for (var i3 = 0; i3 < i18nPhEls.length; i3++) {
-            var k3 = i18nPhEls[i3].getAttribute("data-i18n-placeholder");
-            if (dict[k3] !== undefined) {
-              i18nPhEls[i3].setAttribute("placeholder", dict[k3]);
-              if ("placeholder" in i18nPhEls[i3]) i18nPhEls[i3].placeholder = dict[k3];
-            }
-          }
-        }
-
-        document.title = t(
-          "Kameradschaftsbund & Schützenverein Gaschurn – Partenen",
-          "Comradeship & Rifle Association Gaschurn – Partenen"
-        );
-        var mainNavEl = document.getElementById("content-top");
-        if (mainNavEl) mainNavEl.setAttribute("aria-label", t("Hauptnavigation", "Main navigation"));
-        var mobileNavEl = document.querySelector(".mobile-nav");
-        if (mobileNavEl) mobileNavEl.setAttribute("aria-label", t("Mobile Navigation", "Mobile navigation"));
-        var homeHoursCardEl = document.getElementById("home-hours-card");
-        if (homeHoursCardEl) homeHoursCardEl.setAttribute("aria-label", t("Öffnungszeiten Schützenhaus Partenen", "Opening Hours Clubhouse Partenen"));
-        var seasonTableEl = document.querySelector(".season-table");
-        if (seasonTableEl) seasonTableEl.setAttribute("aria-label", t("Öffnungstage Saison 2026/2027", "Opening Days Season 2026/2027"));
-        var memorialTabsEl = document.querySelector(".memorial-tabs");
-        if (memorialTabsEl) memorialTabsEl.setAttribute("aria-label", t("Filter Weltkrieg", "Filter World War"));
-        var memorialTableEl = document.querySelector(".memorial-table");
-        if (memorialTableEl) memorialTableEl.setAttribute("aria-label", t("Gedenktafeln Friedhofskapelle Gaschurn", "Memorial Plaques Gaschurn Cemetery Chapel"));
-        var kontaktJumpNavEl = document.querySelector(".kontakt-jump-nav");
-        if (kontaktJumpNavEl) kontaktJumpNavEl.setAttribute("aria-label", t("Schnellauswahl Schützenhaus", "Quick navigation clubhouse"));
-        if (lightboxBackdrop) lightboxBackdrop.setAttribute("aria-label", t("Foto-Vollbildansicht", "Fullscreen photo view"));
-        if (lightboxClose) lightboxClose.setAttribute("aria-label", t("Schließen", "Close"));
-        if (lightboxPrev) lightboxPrev.setAttribute("aria-label", t("Vorheriges Foto", "Previous photo"));
-        if (lightboxNext) lightboxNext.setAttribute("aria-label", t("Nächstes Foto", "Next photo"));
-
-        if (shareBtn) shareBtn.textContent = t("📲 Seite teilen", "📲 Share Page");
-        if (copyBtn) copyBtn.textContent = t("E-Mail kopieren", "Copy email");
-        if (partyCopyBtn) partyCopyBtn.textContent = t("📋 Anfrage-Text kopieren", "📋 Copy inquiry text");
-
-        if (partyTimeInput) {
-          if (currentLang === "en" && partyTimeInput.value.trim() === "19:00 Uhr") {
-            partyTimeInput.value = "7:00 PM";
-          } else if (currentLang === "de" && partyTimeInput.value.trim() === "7:00 PM") {
-            partyTimeInput.value = "19:00 Uhr";
-          }
-        }
-        if (partyFormMsg) partyFormMsg.style.display = "none";
-
-        var joinLink = document.getElementById("join-mailto-link");
-        if (joinLink) {
-          joinLink.href = currentLang === "en"
-            ? ("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Inquiry: Become a Member / Traditional Sutler") + "&body=" + encodeURIComponent("Dear Board,\n\nI am interested in becoming a member or joining a trial evening at Kameradschaftsbund & Schützenverein Gaschurn-Partenen.\n\nMy name: \nPhone / Contact: \n"))
-            : ("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Anfrage: Mitglied / Marketenderin werden") + "&body=" + encodeURIComponent("Grüß Gott lieber Vorstand,\n\nich interessiere mich für eine Mitgliedschaft bzw. einen Schnupperabend beim Kameradschaftsbund & Schützenverein Gaschurn-Partenen.\n\nMein Name: \nTelefon / Kontakt: \n"));
-        }
-
-        var modalCloseBtn = document.getElementById("modal-close");
-        if (modalCloseBtn) modalCloseBtn.setAttribute("aria-label", t("Schließen", "Close"));
-        if (qrCloseBtn) qrCloseBtn.setAttribute("aria-label", t("Schließen", "Close"));
-        if (qrImg) qrImg.alt = t("QR-Code zur öffentlichen Vereinsseite", "QR code for the public club website");
-
-        try { if (typeof applyTexts === "function") applyTexts(null); } catch (e1) {}
-        try { if (typeof updateOpeningBadge === "function") updateOpeningBadge(); } catch (e2) {}
-        try { if (typeof refreshNewsView === "function") refreshNewsView(); } catch (e3) {}
-        try { if (typeof renderEvents === "function") renderEvents(); } catch (e4) {}
-        try { if (typeof renderSeasonTable === "function") renderSeasonTable(); } catch (e5) {}
-        try { if (typeof updateMemorialLabels === "function") updateMemorialLabels(); } catch (e6) {}
-        try { if (typeof renderMemorialTable === "function") renderMemorialTable(); } catch (e7) {}
-        try {
-          if (activeLegalKey && modalBackdrop && modalBackdrop.classList.contains("open")) {
-            var legalItem = (currentLang === "en" ? LEGAL_CONTENT_EN : LEGAL_CONTENT)[activeLegalKey];
-            if (legalItem) openModalHtml(legalItem.title, legalItem.html);
-          }
-        } catch (e8) {}
-      }
-
-      window.setLanguage = setLanguage;
-
-      document.addEventListener("click", function (ev) {
-        var node = ev.target;
-        while (node && node !== document) {
-          if (node.getAttribute && node.getAttribute("data-set-lang")) {
-            setLanguage(node.getAttribute("data-set-lang"), false);
-            return;
-          }
-          node = node.parentNode;
-        }
-      });
 
       // ============================================================
       // GEDENKTAFELN FRIEDHOFSKAPELLE GASCHURN (1914–1918 & 1939–1945)
@@ -8679,17 +7566,6 @@
         memorialSearch.value = "";
       }
 
-      function updateMemorialLabels() {
-        if (memorialSearch) {
-          var ph = t("🔍 Nach Nachnamen oder Vornamen suchen...", "🔍 Search by last name or first name...");
-          memorialSearch.placeholder = ph;
-          memorialSearch.setAttribute("aria-label", t("Nach Nachnamen oder Vornamen suchen", "Search by last name or first name"));
-        }
-        if (memorialClear) {
-          memorialClear.setAttribute("aria-label", t("Suche leeren", "Clear search"));
-        }
-      }
-
       function appendMemorialGroupRow(label) {
         var tr = document.createElement("tr");
         tr.className = "memorial-group-row";
@@ -8700,89 +7576,11 @@
         memorialTbody.appendChild(tr);
       }
 
-      var MEMORIAL_PLACES_EN = {
-        "Albanien": "Albania",
-        "Belgien": "Belgium",
-        "Böhmen": "Bohemia",
-        "Deutschland": "Germany",
-        "Eismeerfront": "Arctic Front",
-        "Elsaß": "Alsace",
-        "Estland": "Estonia",
-        "Frankreich": "France",
-        "Galizien": "Galicia",
-        "Gaschurn": "Gaschurn",
-        "Holland": "Netherlands",
-        "Italien": "Italy",
-        "Jugoslawien": "Yugoslavia",
-        "Kaukasus": "Caucasus",
-        "Krim": "Crimea",
-        "Litauen": "Lithuania",
-        "Mähren": "Moravia",
-        "Narv., Estland": "Narva, Estonia",
-        "Norwegen": "Norway",
-        "Polen": "Poland",
-        "Res. Laz. Valduna": "Reserve Hospital Valduna",
-        "Rumänien": "Romania",
-        "Rußland": "Russia",
-        "Rußland-Eismeer": "Russia (Arctic)",
-        "Serbien": "Serbia",
-        "Slowakei": "Slovakia",
-        "Ungarn": "Hungary",
-        "Wien": "Vienna",
-        "um Wien": "near Vienna"
-      };
-
-      var MEMORIAL_RANKS_EN = {
-        "Feldw.": "Sergeant Major (Feldwebel)",
-        "Funker": "Radio Operator (Funker)",
-        "Gefr.": "Corporal / Private First Class (Gefreiter)",
-        "Jäger": "Light Infantry Rifleman (Jäger)",
-        "Kan.": "Gunner / Cannoneer (Kanonier)",
-        "Kjg.Uj.": "Imperial Rifleman Junior Officer (Kaiserjäger-Unterjäger)",
-        "Kjäg.": "Imperial Rifleman (Kaiserjäger)",
-        "Kjäg.Ptf.": "Imperial Rifleman Lance Corporal (Kaiserjäger-Patrouilleführer)",
-        "Ksch.": "Imperial Mountain Rifleman (Kaiserschütze)",
-        "L.Sch.": "Regional Militia Rifleman (Landesschütze)",
-        "L.St.": "Territorial Militia Soldier (Landsturm)",
-        "Ob.Gefr.": "Senior Corporal (Obergefreiter)",
-        "Ob.Sch.": "Senior Rifleman (Oberschütze)",
-        "Obgren.": "Senior Grenadier (Obergrenadier)",
-        "Obltnt.": "First Lieutenant (Oberleutnant)",
-        "Off.D.": "Officer's Orderly (Offiziersdiener)",
-        "SS.Stm.": "Stormtrooper (Sturmmann)",
-        "San.S.": "Medical Orderly / Corpsman (Sanitätssoldat)",
-        "Schütze": "Rifleman (Schütze)",
-        "Soldat": "Soldier (Soldat)",
-        "Uffz.": "Sergeant / NCO (Unteroffizier)"
-      };
-
-      function getMemorialPlaceDisplay(place) {
-        if (currentLang === "en" && MEMORIAL_PLACES_EN[place]) return MEMORIAL_PLACES_EN[place];
-        return place || "";
-      }
-
-      function getMemorialNoteDisplay(note) {
-        if (note === "vermisst") return t("vermisst", "missing");
-        if (note === "(lt. Tafelabschrift)") return t("(lt. Tafelabschrift)", "(per plaque transcript)");
-        if (note === "lt. Tafelabschrift") return t("lt. Tafelabschrift", "per plaque transcript");
-        return note || "—";
-      }
-
       function appendMemorialRow(item) {
         var tr = document.createElement("tr");
         var tdRank = document.createElement("td");
         tdRank.className = "memorial-rank";
-        var rankEnDesc = MEMORIAL_RANKS_EN[item.rank];
-        if (currentLang === "en" && rankEnDesc) {
-          var abbr = document.createElement("abbr");
-          abbr.className = "memorial-rank-abbr";
-          abbr.title = rankEnDesc;
-          abbr.setAttribute("aria-label", item.rank + " – " + rankEnDesc);
-          abbr.textContent = item.rank;
-          tdRank.appendChild(abbr);
-        } else {
-          tdRank.textContent = item.rank;
-        }
+        tdRank.textContent = item.rank;
 
         var tdSurname = document.createElement("td");
         tdSurname.className = "memorial-surname";
@@ -8796,7 +7594,7 @@
         tdDate.textContent = item.date;
 
         var tdPlace = document.createElement("td");
-        tdPlace.textContent = getMemorialPlaceDisplay(item.place);
+        tdPlace.textContent = item.place || "";
 
         var tdNote = document.createElement("td");
         if (item.note === "vermisst") {
@@ -8804,7 +7602,7 @@
         } else if (item.note === "(lt. Tafelabschrift)") {
           tdNote.className = "memorial-note-transcript";
         }
-        tdNote.textContent = getMemorialNoteDisplay(item.note);
+        tdNote.textContent = item.note || "—";
 
         tr.appendChild(tdRank);
         tr.appendChild(tdSurname);
@@ -8825,14 +7623,11 @@
           if (!q) return true;
           var haystack = (
             item.rank + " " +
-            (MEMORIAL_RANKS_EN[item.rank] || "") + " " +
             item.surname + " " +
             item.firstName + " " +
             item.date + " " +
             item.place + " " +
-            (MEMORIAL_PLACES_EN[item.place] || "") + " " +
-            item.note + " " +
-            getMemorialNoteDisplay(item.note)
+            item.note
           ).toLowerCase();
           return haystack.indexOf(q) !== -1;
         });
@@ -8849,8 +7644,8 @@
               lastWar = item.war;
               appendMemorialGroupRow(
                 item.war === "ww1"
-                  ? t("1. Weltkrieg (1914–1918)", "1st World War (1914–1918)")
-                  : t("2. Weltkrieg (1939–1945)", "2nd World War (1939–1945)")
+                  ? "1. Weltkrieg (1914–1918)"
+                  : "2. Weltkrieg (1939–1945)"
               );
             }
             appendMemorialRow(item);
@@ -8859,9 +7654,7 @@
 
         if (memorialCount) {
           var poolTotal = memorialFilter === "ww1" ? 30 : (memorialFilter === "ww2" ? 49 : 79);
-          memorialCount.textContent = currentLang === "en"
-            ? ("Showing " + filtered.length + " of " + poolTotal + " entries")
-            : (filtered.length + " von " + poolTotal + " Einträgen");
+          memorialCount.textContent = filtered.length + " von " + poolTotal + " Einträgen";
         }
       }
 
@@ -8929,8 +7722,7 @@
         resetMemorialView();
       });
 
-      // Gespeicherte Sprache direkt beim Start anwenden und Gedenktafeln sofort leer/vollständig rendern
-      setLanguage(currentLang, true);
+      // Gedenktafeln direkt beim Start leer und vollständig rendern (alle 79 Einträge sofort sichtbar)
       if (memorialSearch) memorialSearch.value = "";
       resetMemorialView();
 
