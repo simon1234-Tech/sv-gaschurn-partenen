@@ -3427,13 +3427,13 @@
     <div class="hero-scrim" aria-hidden="true"></div>
 
     <!-- SPRACH-UMSCHALTER (DE / EN) -->
-    <nav class="lang-switch-bar" aria-label="Sprache wählen / Choose language">
+    <div class="lang-switch-bar" role="group" aria-label="Sprache wählen / Choose language">
       <div class="lang-pill">
-        <a href="./index.html" class="lang-pill-btn active" aria-current="page">🇩🇪 DE</a>
+        <button type="button" class="lang-pill-btn active" data-set-lang="de" aria-pressed="true">🇩🇪 DE</button>
         <span class="lang-pill-sep" aria-hidden="true">|</span>
-        <a href="./en.html" class="lang-pill-btn">🇬🇧 EN</a>
+        <button type="button" class="lang-pill-btn" data-set-lang="en" aria-pressed="false">🇬🇧 EN</button>
       </div>
-    </nav>
+    </div>
 
     <div class="hero-inner">
       <div class="crest-wrap" id="hero-crest">
@@ -4616,9 +4616,14 @@
       var isAdmin = false;
 
       // ============================================================
-      // SPRACHE DER DEUTSCHEN VEREINSSEITE (fest auf DE; EN unter ./en.html)
+      // MEHRSPRACHIGKEIT (DE / EN) – gespeichert in localStorage
       // ============================================================
+      var LANG_STORAGE_KEY = "sv_gaschurn_lang";
       var currentLang = "de";
+      try {
+        var savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+        if (savedLang === "en" || savedLang === "de") currentLang = savedLang;
+      } catch (e) {}
       var publicTextsData = {};
       var DE_DEFAULT_TEXTS = {
         welcome: "Grüß Gott beim Kameradschaftsbund & Schützenverein Gaschurn-Partenen! Ob Einheimische, Urlauber oder neue Gesichter in der Gemeinde: Bei uns treffen gelebte Tradition, ehrliche Kameradschaft und sportliches Schießen in entspannter Atmosphäre zusammen.",
@@ -8447,6 +8452,122 @@
       }
 
       // ============================================================
+      // SPRACH-UMSCHALTUNG ANWENDEN (DE / EN) – rein lokal via [data-i18n]
+      // ============================================================
+      function setLanguage(lang, skipSave) {
+        currentLang = lang === "en" ? "en" : "de";
+        if (!skipSave) {
+          try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+        }
+        document.documentElement.lang = currentLang;
+
+        var langBtns = document.querySelectorAll("[data-set-lang]");
+        for (var lb = 0; lb < langBtns.length; lb++) {
+          var langBtn = langBtns[lb];
+          var active = langBtn.getAttribute("data-set-lang") === currentLang;
+          langBtn.classList.toggle("active", active);
+          langBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+
+        var dict = (translations && translations[currentLang]) || (STATIC_I18N && STATIC_I18N[currentLang]) || STATIC_I18N.de;
+        if (dict) {
+          var i18nEls = document.querySelectorAll("[data-i18n]");
+          for (var i1 = 0; i1 < i18nEls.length; i1++) {
+            var k1 = i18nEls[i1].getAttribute("data-i18n");
+            if (dict[k1] !== undefined) i18nEls[i1].textContent = dict[k1];
+          }
+          var i18nHtmlEls = document.querySelectorAll("[data-i18n-html]");
+          for (var i2 = 0; i2 < i18nHtmlEls.length; i2++) {
+            var k2 = i18nHtmlEls[i2].getAttribute("data-i18n-html");
+            if (dict[k2] !== undefined) i18nHtmlEls[i2].innerHTML = dict[k2];
+          }
+          var i18nPhEls = document.querySelectorAll("[data-i18n-placeholder]");
+          for (var i3 = 0; i3 < i18nPhEls.length; i3++) {
+            var k3 = i18nPhEls[i3].getAttribute("data-i18n-placeholder");
+            if (dict[k3] !== undefined) {
+              i18nPhEls[i3].setAttribute("placeholder", dict[k3]);
+              if ("placeholder" in i18nPhEls[i3]) i18nPhEls[i3].placeholder = dict[k3];
+            }
+          }
+        }
+
+        document.title = t(
+          "Kameradschaftsbund & Schützenverein Gaschurn – Partenen",
+          "Comradeship & Rifle Association Gaschurn – Partenen"
+        );
+        var mainNavEl = document.getElementById("content-top");
+        if (mainNavEl) mainNavEl.setAttribute("aria-label", t("Hauptnavigation", "Main navigation"));
+        var mobileNavEl = document.querySelector(".mobile-nav");
+        if (mobileNavEl) mobileNavEl.setAttribute("aria-label", t("Mobile Navigation", "Mobile navigation"));
+        var homeHoursCardEl = document.getElementById("home-hours-card");
+        if (homeHoursCardEl) homeHoursCardEl.setAttribute("aria-label", t("Öffnungszeiten Schützenhaus Partenen", "Opening Hours Clubhouse Partenen"));
+        var seasonTableEl = document.querySelector(".season-table");
+        if (seasonTableEl) seasonTableEl.setAttribute("aria-label", t("Öffnungstage Saison 2026/2027", "Opening Days Season 2026/2027"));
+        var memorialTabsEl = document.querySelector(".memorial-tabs");
+        if (memorialTabsEl) memorialTabsEl.setAttribute("aria-label", t("Filter Weltkrieg", "Filter World War"));
+        var memorialTableEl = document.querySelector(".memorial-table");
+        if (memorialTableEl) memorialTableEl.setAttribute("aria-label", t("Gedenktafeln Friedhofskapelle Gaschurn", "Memorial Plaques Gaschurn Cemetery Chapel"));
+        var kontaktJumpNavEl = document.querySelector(".kontakt-jump-nav");
+        if (kontaktJumpNavEl) kontaktJumpNavEl.setAttribute("aria-label", t("Schnellauswahl Schützenhaus", "Quick navigation clubhouse"));
+        if (lightboxBackdrop) lightboxBackdrop.setAttribute("aria-label", t("Foto-Vollbildansicht", "Fullscreen photo view"));
+        if (lightboxClose) lightboxClose.setAttribute("aria-label", t("Schließen", "Close"));
+        if (lightboxPrev) lightboxPrev.setAttribute("aria-label", t("Vorheriges Foto", "Previous photo"));
+        if (lightboxNext) lightboxNext.setAttribute("aria-label", t("Nächstes Foto", "Next photo"));
+
+        if (shareBtn) shareBtn.textContent = t("📲 Seite teilen", "📲 Share Page");
+        if (copyBtn) copyBtn.textContent = t("E-Mail kopieren", "Copy email");
+        if (partyCopyBtn) partyCopyBtn.textContent = t("📋 Anfrage-Text kopieren", "📋 Copy inquiry text");
+
+        if (partyTimeInput) {
+          if (currentLang === "en" && partyTimeInput.value.trim() === "19:00 Uhr") {
+            partyTimeInput.value = "7:00 PM";
+          } else if (currentLang === "de" && partyTimeInput.value.trim() === "7:00 PM") {
+            partyTimeInput.value = "19:00 Uhr";
+          }
+        }
+        if (partyFormMsg) partyFormMsg.style.display = "none";
+
+        var joinLink = document.getElementById("join-mailto-link");
+        if (joinLink) {
+          joinLink.href = currentLang === "en"
+            ? ("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Inquiry: Become a Member / Traditional Sutler") + "&body=" + encodeURIComponent("Dear Board,\n\nI am interested in becoming a member or joining a trial evening at Kameradschaftsbund & Schützenverein Gaschurn-Partenen.\n\nMy name: \nPhone / Contact: \n"))
+            : ("mailto:" + EMAIL + "?subject=" + encodeURIComponent("Anfrage: Mitglied / Marketenderin werden") + "&body=" + encodeURIComponent("Grüß Gott lieber Vorstand,\n\nich interessiere mich für eine Mitgliedschaft bzw. einen Schnupperabend beim Kameradschaftsbund & Schützenverein Gaschurn-Partenen.\n\nMein Name: \nTelefon / Kontakt: \n"));
+        }
+
+        var modalCloseBtn = document.getElementById("modal-close");
+        if (modalCloseBtn) modalCloseBtn.setAttribute("aria-label", t("Schließen", "Close"));
+        if (qrCloseBtn) qrCloseBtn.setAttribute("aria-label", t("Schließen", "Close"));
+        if (qrImg) qrImg.alt = t("QR-Code zur öffentlichen Vereinsseite", "QR code for the public club website");
+
+        try { if (typeof applyTexts === "function") applyTexts(null); } catch (e1) {}
+        try { if (typeof updateOpeningBadge === "function") updateOpeningBadge(); } catch (e2) {}
+        try { if (typeof refreshNewsView === "function") refreshNewsView(); } catch (e3) {}
+        try { if (typeof renderEvents === "function") renderEvents(); } catch (e4) {}
+        try { if (typeof renderSeasonTable === "function") renderSeasonTable(); } catch (e5) {}
+        try { if (typeof updateMemorialLabels === "function") updateMemorialLabels(); } catch (e6) {}
+        try { if (typeof renderMemorialTable === "function") renderMemorialTable(); } catch (e7) {}
+        try {
+          if (activeLegalKey && modalBackdrop && modalBackdrop.classList.contains("open")) {
+            var legalItem = (currentLang === "en" ? LEGAL_CONTENT_EN : LEGAL_CONTENT)[activeLegalKey];
+            if (legalItem) openModalHtml(legalItem.title, legalItem.html);
+          }
+        } catch (e8) {}
+      }
+
+      window.setLanguage = setLanguage;
+
+      document.addEventListener("click", function (ev) {
+        var node = ev.target;
+        while (node && node !== document) {
+          if (node.getAttribute && node.getAttribute("data-set-lang")) {
+            setLanguage(node.getAttribute("data-set-lang"), false);
+            return;
+          }
+          node = node.parentNode;
+        }
+      });
+
+      // ============================================================
       // GEDENKTAFELN FRIEDHOFSKAPELLE GASCHURN (1914–1918 & 1939–1945)
       // Abschrift vom 10.07.2005 – 30 Namen (1. WK) + 49 Namen (2. WK)
       // ============================================================
@@ -8808,7 +8929,8 @@
         resetMemorialView();
       });
 
-      // Gedenktafeln sofort mit leerem Suchfeld und allen 79 Einträgen rendern
+      // Gespeicherte Sprache direkt beim Start anwenden und Gedenktafeln sofort leer/vollständig rendern
+      setLanguage(currentLang, true);
       if (memorialSearch) memorialSearch.value = "";
       resetMemorialView();
 
