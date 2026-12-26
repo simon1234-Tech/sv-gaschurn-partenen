@@ -5109,7 +5109,7 @@
         a.href = buildGoogleTranslateUrl(title, bodyText);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = "🌐 Translate via Google (Fallback)";
+        a.textContent = "🌐 Translate to English (Google Translate)";
         a.addEventListener("click", function (e) {
           e.stopPropagation();
         });
@@ -5117,394 +5117,44 @@
       }
 
       // ============================================================
-      // DIREKTE BEITRAGS-ÜBERSETZUNG DE → EN (MyMemory API + localStorage-Cache)
+      // ABSTURZSICHERE ZWEISPRACHIGKEIT (METHODE 2: translations + manuelle EN-Felder)
+      // Keine Hintergrund-API-Schleifen oder fetch-Warteschlangen.
       // ============================================================
-      var postTrMemCache = {};
-      var postTrPending = {};
-      var postTrFailed = {};
+      var translations = STATIC_I18N;
       var postTrShowEn = {};
-      var postTrCallbacks = {};
-      var postTrQueue = [];
-      var postTrQueueBusy = false;
-      var postTrQueueTimer = null;
+      var eventTrShowEn = {};
 
-      function trHashStr(str) {
-        var s = String(str || "");
-        var h = 5381;
-        for (var i = 0; i < s.length; i++) {
-          h = ((h << 5) + h) + s.charCodeAt(i);
-          h = h & 0x7fffffff;
-        }
-        return h.toString(36) + "_" + s.length.toString(36);
-      }
-
-      function decodeBasicEntities(text) {
-        return String(text || "")
-          .replace(/&quot;/g, "\"")
-          .replace(/&#39;|&apos;/g, "'")
-          .replace(/&lt;/g, "<")
-          .replace(/&gt;/g, ">")
-          .replace(/&nbsp;/g, " ")
-          .replace(/&amp;/g, "&");
-      }
-
-      var activeModalPostId = null;
-      var activeModalPostUpdater = null;
-
-      function getPostTrLegacyCacheKey(item) {
-        var base = (item.title || "") + "\n" + (item.excerpt || "") + "\n" + (item.body || "") + "\n" + (item.title_en || "") + "\n" + (item.text_en || "");
-        return "sv_post_en_" + (item.id || "x") + "_" + trHashStr(base);
-      }
-
-      function getPostTrCacheKey(item) {
-        var base = (item.title || "") + "\n" + (item.excerpt || "") + "\n" + (item.body || "") + "\n" + (item.title_en || "") + "\n" + (item.text_en || "");
-        return "sv_en_post_" + (item.id || "x") + "_" + trHashStr(base);
-      }
-
-      function getCachedPostTranslation(item) {
+      function getManualPostTranslation(item) {
+        if (!item) return null;
         var titleEn = typeof item.title_en === "string" ? item.title_en.trim() : "";
         var textEn = typeof item.text_en === "string" ? item.text_en.trim() : "";
-        if (titleEn && textEn) {
-          return {
-            title: titleEn,
-            body: textEn,
-            excerpt: textEn.length > 180 ? textEn.slice(0, 177) + "…" : textEn,
-            manual: true
-          };
-        }
-        var key = getPostTrCacheKey(item);
-        if (postTrMemCache[key]) return postTrMemCache[key];
-        try {
-          var legacyKey = getPostTrLegacyCacheKey(item);
-          var raw = localStorage.getItem(key) || localStorage.getItem(legacyKey) || sessionStorage.getItem(key) || sessionStorage.getItem(legacyKey);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && (parsed.title || parsed.body || parsed.excerpt)) {
-              postTrMemCache[key] = parsed;
-              try { localStorage.setItem(key, raw); } catch (saveErr) {}
-              return parsed;
-            }
-          }
-        } catch (err) {}
-        return null;
+        if (!titleEn && !textEn) return null;
+        var finalTitle = titleEn || item.title || "";
+        var finalBody = textEn || item.body || item.excerpt || "";
+        return {
+          title: finalTitle,
+          body: finalBody,
+          excerpt: textEn
+            ? (textEn.length > 180 ? textEn.slice(0, 177) + "…" : textEn)
+            : (item.excerpt || ""),
+          manual: true
+        };
       }
 
-      function saveCachedPostTranslation(item, trObj) {
-        var key = getPostTrCacheKey(item);
-        postTrMemCache[key] = trObj;
-        try {
-          localStorage.setItem(key, JSON.stringify(trObj));
-        } catch (err) {
-          try { sessionStorage.setItem(key, JSON.stringify(trObj)); } catch (err2) {}
-        }
-      }
-
-      function splitTextForMyMemory(text, maxLen) {
-        var clean = String(text || "").trim();
-        if (!clean) return [];
-        if (clean.length <= maxLen) return [clean];
-        var chunks = [];
-        var paragraphs = clean.split(/\n{2,}/);
-        paragraphs.forEach(function (para, pIdx) {
-          var pText = para.trim();
-          if (!pText) return;
-          var sep = pIdx > 0 ? "\n\n" : "";
-          while (pText.length > maxLen) {
-            var cut = pText.lastIndexOf(". ", maxLen);
-            if (cut < Math.floor(maxLen * 0.45)) cut = pText.lastIndexOf(" ", maxLen);
-            if (cut < 1) cut = maxLen;
-            else if (pText.slice(cut, cut + 2) === ". ") cut += 1;
-            chunks.push(sep + pText.slice(0, cut).trim());
-            sep = " ";
-            pText = pText.slice(cut).trim();
-          }
-          if (pText) chunks.push(sep + pText);
-        });
-        return chunks;
-      }
-
-      function fetchMyMemoryChunk(chunk, attempt) {
-        var tries = typeof attempt === "number" ? attempt : 0;
-        var leadingMatch = String(chunk || "").match(/^(\s+)/);
-        var leading = leadingMatch ? leadingMatch[1] : "";
-        var trimmed = String(chunk || "").trim();
-        if (!trimmed) return Promise.resolve(chunk);
-        var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(trimmed) + "&langpair=de|en";
-        return fetch(url)
-          .then(function (resp) {
-            if (!resp.ok) throw new Error("HTTP " + resp.status);
-            return resp.json();
-          })
-          .then(function (data) {
-            if (!data || !data.responseData || typeof data.responseData.translatedText !== "string") {
-              throw new Error("Invalid translation payload");
-            }
-            if (Number(data.responseStatus) && Number(data.responseStatus) >= 400) {
-              throw new Error("API status " + data.responseStatus);
-            }
-            var tr = decodeBasicEntities(data.responseData.translatedText).trim();
-            if (!tr || /MYMEMORY WARNING/i.test(tr) || /PLEASE SELECT TWO DISTINCT LANGUAGES/i.test(tr)) {
-              throw new Error("MyMemory quota or warning");
-            }
-            return leading + tr;
-          })
-          .catch(function (err) {
-            if (tries < 1) {
-              return new Promise(function (resolve) {
-                setTimeout(resolve, 450);
-              }).then(function () {
-                return fetchMyMemoryChunk(chunk, tries + 1);
-              });
-            }
-            throw err;
-          });
-      }
-
-      function translateTextViaMyMemory(text) {
-        var chunks = splitTextForMyMemory(text, 420);
-        if (!chunks.length) return Promise.resolve("");
-        var chain = Promise.resolve("");
-        chunks.forEach(function (ch) {
-          chain = chain.then(function (acc) {
-            return fetchMyMemoryChunk(ch).then(function (res) {
-              return acc + res;
-            });
-          });
-        });
-        return chain.then(function (out) { return out.trim(); });
-      }
-
-      function translatePostItem(item) {
-        var existing = getCachedPostTranslation(item);
-        if (existing) return Promise.resolve(existing);
-
-        var key = getPostTrCacheKey(item);
-        if (postTrPending[key]) return postTrPending[key];
-
-        var titleEnManual = typeof item.title_en === "string" ? item.title_en.trim() : "";
-        var textEnManual = typeof item.text_en === "string" ? item.text_en.trim() : "";
-        var deTitle = String(item.title || "").trim();
-        var deBody = String(item.body || item.excerpt || "").trim();
-
-        var pTitle = titleEnManual ? Promise.resolve(titleEnManual) : (deTitle ? translateTextViaMyMemory(deTitle) : Promise.resolve(""));
-
-        var prom = pTitle
-          .then(function (trTitle) {
-            if (textEnManual) return [trTitle, textEnManual];
-            if (!deBody) return [trTitle, ""];
-            return new Promise(function (resolve) {
-              setTimeout(resolve, 120);
-            }).then(function () {
-              return translateTextViaMyMemory(deBody).then(function (trBody) {
-                return [trTitle, trBody];
-              });
-            });
-          })
-          .then(function (results) {
-            var finalTitle = (results[0] || deTitle).trim();
-            var finalBody = (results[1] || deBody).trim();
-            var trObj = {
-              title: finalTitle,
-              body: finalBody,
-              excerpt: finalBody.length > 180 ? finalBody.slice(0, 177) + "…" : finalBody,
-              manual: !!(titleEnManual && textEnManual)
-            };
-            saveCachedPostTranslation(item, trObj);
-            delete postTrFailed[key];
-            delete postTrPending[key];
-            return trObj;
-          })
-          .catch(function (err) {
-            delete postTrPending[key];
-            postTrFailed[key] = true;
-            throw err;
-          });
-
-        postTrPending[key] = prom;
-        return prom;
-      }
-
-      function flushPostTrCallbacks(key, trObj, err) {
-        var list = postTrCallbacks[key];
-        delete postTrCallbacks[key];
-        if (!Array.isArray(list)) return;
-        list.forEach(function (fn) {
-          if (typeof fn === "function") fn(trObj, err);
-        });
-      }
-
-      function pumpPostTrQueue() {
-        if (postTrQueueBusy || !postTrQueue.length) return;
-        if (currentLang !== "en") {
-          if (postTrQueueTimer) { clearTimeout(postTrQueueTimer); postTrQueueTimer = null; }
-          postTrQueue = [];
-          postTrCallbacks = {};
-          return;
-        }
-        var job = postTrQueue.shift();
-        postTrQueueBusy = true;
-        translatePostItem(job.item)
-          .then(function (trObj) {
-            postTrShowEn[job.item.id] = true;
-            flushPostTrCallbacks(job.key, trObj, null);
-            if (activeModalPostId === job.item.id && typeof activeModalPostUpdater === "function" && currentLang === "en") {
-              activeModalPostUpdater(trObj);
-            }
-          })
-          .catch(function (err) {
-            flushPostTrCallbacks(job.key, null, err);
-          })
-          .then(function () {
-            if (postTrQueueTimer) clearTimeout(postTrQueueTimer);
-            postTrQueueTimer = setTimeout(function () {
-              postTrQueueTimer = null;
-              postTrQueueBusy = false;
-              pumpPostTrQueue();
-            }, 350);
-          });
-      }
-
-      function enqueueAutoTranslateCard(item, onDone) {
-        if (currentLang !== "en" || !item || !item.id) return;
-        var key = getPostTrCacheKey(item);
-        if (postTrFailed[key] || postTrShowEn[item.id] === false) return;
-        if (getCachedPostTranslation(item)) return;
-        if (!postTrCallbacks[key]) postTrCallbacks[key] = [];
-        if (typeof onDone === "function" && postTrCallbacks[key].indexOf(onDone) === -1) {
-          postTrCallbacks[key].push(onDone);
-        }
-        if (postTrPending[key]) return;
-        for (var i = 0; i < postTrQueue.length; i++) {
-          if (postTrQueue[i].key === key) return;
-        }
-        postTrQueue.push({ key: key, item: item });
-        pumpPostTrQueue();
-      }
-
-      // ============================================================
-      // DIREKTE TERMIN-ÜBERSETZUNG DE → EN (MyMemory API + sessionStorage-Cache)
-      // ============================================================
-      var eventTrMemCache = {};
-      var eventTrPending = {};
-      var eventTrFailed = {};
-      var eventTrShowEn = {};
-      var eventTrQueue = [];
-      var eventTrQueueBusy = false;
-
-      function getEventTrCacheKey(ev) {
-        var base = (ev.title || "") + "\n" + (ev.description || "") + "\n" + (ev.location || "") + "\n" + (ev.title_en || "") + "\n" + (ev.text_en || ev.description_en || "");
-        return "sv_event_en_" + (ev.id || "x") + "_" + trHashStr(base);
-      }
-
-      function getCachedEventTranslation(ev) {
+      function getManualEventTranslation(ev) {
+        if (!ev) return null;
         var titleEn = typeof ev.title_en === "string" ? ev.title_en.trim() : "";
-        var descEn = typeof ev.description_en === "string" ? ev.description_en.trim() : (typeof ev.text_en === "string" ? ev.text_en.trim() : "");
-        if (titleEn && (descEn || !ev.description)) {
-          return {
-            title: titleEn,
-            description: descEn,
-            location: typeof ev.location_en === "string" && ev.location_en.trim() ? ev.location_en.trim() : (ev.location || ""),
-            manual: true
-          };
-        }
-        var key = getEventTrCacheKey(ev);
-        if (eventTrMemCache[key]) return eventTrMemCache[key];
-        try {
-          var raw = localStorage.getItem(key) || sessionStorage.getItem(key);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && (parsed.title || parsed.description)) {
-              eventTrMemCache[key] = parsed;
-              return parsed;
-            }
-          }
-        } catch (err) {}
-        return null;
-      }
-
-      function saveCachedEventTranslation(ev, trObj) {
-        var key = getEventTrCacheKey(ev);
-        eventTrMemCache[key] = trObj;
-        try {
-          localStorage.setItem(key, JSON.stringify(trObj));
-        } catch (err) {
-          try { sessionStorage.setItem(key, JSON.stringify(trObj)); } catch (err2) {}
-        }
-      }
-
-      function translateEventItem(ev) {
-        var existing = getCachedEventTranslation(ev);
-        if (existing) return Promise.resolve(existing);
-
-        var key = getEventTrCacheKey(ev);
-        if (eventTrPending[key]) return eventTrPending[key];
-
-        var titleEnManual = typeof ev.title_en === "string" ? ev.title_en.trim() : "";
-        var descEnManual = typeof ev.description_en === "string" ? ev.description_en.trim() : (typeof ev.text_en === "string" ? ev.text_en.trim() : "");
-        var locEnManual = typeof ev.location_en === "string" ? ev.location_en.trim() : "";
-        var deTitle = String(ev.title || "").trim();
-        var deDesc = String(ev.description || "").trim();
-        var deLoc = String(ev.location || "").trim();
-
-        var pTitle = titleEnManual ? Promise.resolve(titleEnManual) : (deTitle ? translateTextViaMyMemory(deTitle) : Promise.resolve(""));
-        var pDesc = descEnManual ? Promise.resolve(descEnManual) : (deDesc ? translateTextViaMyMemory(deDesc) : Promise.resolve(""));
-        var pLoc = locEnManual ? Promise.resolve(locEnManual) : Promise.resolve(deLoc);
-
-        var prom = Promise.all([pTitle, pDesc, pLoc])
-          .then(function (results) {
-            var trObj = {
-              title: (results[0] || deTitle).trim(),
-              description: (results[1] || deDesc).trim(),
-              location: (results[2] || deLoc).trim(),
-              manual: !!(titleEnManual && (descEnManual || !deDesc))
-            };
-            saveCachedEventTranslation(ev, trObj);
-            delete eventTrFailed[key];
-            delete eventTrPending[key];
-            return trObj;
-          })
-          .catch(function (err) {
-            delete eventTrPending[key];
-            eventTrFailed[key] = true;
-            throw err;
-          });
-
-        eventTrPending[key] = prom;
-        return prom;
-      }
-
-      function pumpEventTrQueue() {
-        if (eventTrQueueBusy || !eventTrQueue.length) return;
-        if (currentLang !== "en") {
-          eventTrQueue = [];
-          return;
-        }
-        var job = eventTrQueue.shift();
-        eventTrQueueBusy = true;
-        translateEventItem(job.ev)
-          .then(function (trObj) {
-            eventTrShowEn[job.ev.id] = true;
-            if (typeof job.onDone === "function") job.onDone(trObj, null);
-          })
-          .catch(function (err) {
-            if (typeof job.onDone === "function") job.onDone(null, err);
-          })
-          .then(function () {
-            eventTrQueueBusy = false;
-            pumpEventTrQueue();
-          });
-      }
-
-      function enqueueAutoTranslateEvent(ev, onDone) {
-        if (currentLang !== "en" || !ev || !ev.id) return;
-        var key = getEventTrCacheKey(ev);
-        if (eventTrFailed[key] || eventTrShowEn[ev.id] === false) return;
-        if (getCachedEventTranslation(ev)) return;
-        for (var i = 0; i < eventTrQueue.length; i++) {
-          if (eventTrQueue[i].key === key) return;
-        }
-        eventTrQueue.push({ key: key, ev: ev, onDone: onDone });
-        pumpEventTrQueue();
+        var descEn = typeof ev.description_en === "string"
+          ? ev.description_en.trim()
+          : (typeof ev.text_en === "string" ? ev.text_en.trim() : "");
+        var locEn = typeof ev.location_en === "string" ? ev.location_en.trim() : "";
+        if (!titleEn && !descEn && !locEn) return null;
+        return {
+          title: titleEn || ev.title || "",
+          description: descEn || ev.description || "",
+          location: locEn || ev.location || "",
+          manual: true
+        };
       }
 
       if (typeof firebase !== "undefined") {
@@ -6026,8 +5676,6 @@
       }
 
       function closeModal() {
-        activeModalPostId = null;
-        activeModalPostUpdater = null;
         modalBackdrop.classList.remove("open");
         document.body.style.overflow = "";
       }
@@ -6430,10 +6078,10 @@
 
         var origTitle = itemObj ? (itemObj.title || title) : title;
         var origBody = itemObj ? (itemObj.body || itemObj.excerpt || bodyText) : bodyText;
-        var cachedTr = (currentLang === "en" && itemObj) ? getCachedPostTranslation(itemObj) : null;
-        var showingEn = !!(currentLang === "en" && itemObj && cachedTr && postTrShowEn[itemObj.id] !== false);
+        var manualTr = (currentLang === "en" && itemObj) ? getManualPostTranslation(itemObj) : null;
+        var showingEn = !!(currentLang === "en" && itemObj && manualTr && postTrShowEn[itemObj.id] !== false);
 
-        modalTitle.textContent = showingEn ? cachedTr.title : origTitle;
+        modalTitle.textContent = showingEn ? manualTr.title : origTitle;
         modalBody.innerHTML = "";
         if (metaLine) {
           var meta = document.createElement("p");
@@ -6442,9 +6090,6 @@
           modalBody.appendChild(meta);
         }
 
-        activeModalPostId = (itemObj && itemObj.id) ? itemObj.id : null;
-        activeModalPostUpdater = null;
-
         if (currentLang === "en" && itemObj) {
           trWrap = document.createElement("div");
           trWrap.style.marginTop = "10px";
@@ -6452,91 +6097,39 @@
           trWrap.style.flexWrap = "wrap";
           trWrap.style.gap = "8px";
 
-          function updateModalTrControls(isEnNow, isBusy) {
-            trWrap.innerHTML = "";
+          if (manualTr) {
             var trBtn = document.createElement("button");
             trBtn.type = "button";
-            if (isBusy) {
-              trBtn.disabled = true;
-              trBtn.className = "post-translate-link";
-              trBtn.textContent = "⏳ Translating …";
-              trWrap.appendChild(trBtn);
-              return;
+            function syncModalManualBtn(isEnNow) {
+              trBtn.className = "post-translate-link" + (isEnNow ? " is-translated" : "");
+              trBtn.textContent = isEnNow ? "🇩🇪 Show German original" : "🇬🇧 Show English translation";
             }
-            trBtn.className = "post-translate-link" + (isEnNow ? " is-translated" : "");
-            trBtn.textContent = isEnNow ? "🇩🇪 Show German original" : "🇬🇧 Show English translation";
+            syncModalManualBtn(showingEn);
             trBtn.addEventListener("click", function () {
-              if (isEnNow) {
-                postTrShowEn[itemObj.id] = false;
-                modalTitle.textContent = origTitle;
-                renderModalBodyText(origBody);
-                updateModalTrControls(false, false);
-                refreshNewsView();
-                return;
-              }
-              var ready = getCachedPostTranslation(itemObj);
-              if (ready) {
-                postTrShowEn[itemObj.id] = true;
-                modalTitle.textContent = ready.title;
-                renderModalBodyText(ready.body);
-                updateModalTrControls(true, false);
-                refreshNewsView();
-                return;
-              }
-              updateModalTrControls(false, true);
-              translatePostItem(itemObj)
-                .then(function (res) {
-                  postTrShowEn[itemObj.id] = true;
-                  if (activeModalPostId === itemObj.id && modalBackdrop.classList.contains("open")) {
-                    modalTitle.textContent = res.title;
-                    renderModalBodyText(res.body);
-                    updateModalTrControls(true, false);
-                  }
-                  refreshNewsView();
-                })
-                .catch(function () {
-                  if (activeModalPostId === itemObj.id && modalBackdrop.classList.contains("open")) {
-                    updateModalTrControls(false, false);
-                  }
-                });
+              var nextEn = postTrShowEn[itemObj.id] === false;
+              postTrShowEn[itemObj.id] = nextEn;
+              modalTitle.textContent = nextEn ? manualTr.title : origTitle;
+              renderModalBodyText(nextEn ? manualTr.body : origBody);
+              syncModalManualBtn(nextEn);
+              refreshNewsView();
             });
             trWrap.appendChild(trBtn);
+          } else {
+            trWrap.appendChild(createTranslateLinkEl(origTitle, origBody));
           }
-
-          activeModalPostUpdater = function (trObj) {
-            if (!trObj || postTrShowEn[itemObj.id] === false || !modalBackdrop.classList.contains("open")) return;
-            modalTitle.textContent = trObj.title;
-            renderModalBodyText(trObj.body);
-            updateModalTrControls(true, false);
-          };
-
-          var needsAutoTrModal = !cachedTr && postTrShowEn[itemObj.id] !== false;
-          updateModalTrControls(showingEn, needsAutoTrModal);
           modalBody.appendChild(trWrap);
-          if (needsAutoTrModal) {
-            enqueueAutoTranslateCard(itemObj, function (trObj, err) {
-              if (activeModalPostId !== itemObj.id || !modalBackdrop.classList.contains("open") || currentLang !== "en") return;
-              if (err || !trObj) {
-                updateModalTrControls(false, false);
-              } else if (postTrShowEn[itemObj.id] !== false) {
-                modalTitle.textContent = trObj.title;
-                renderModalBodyText(trObj.body);
-                updateModalTrControls(true, false);
-              }
-            });
-          }
         }
 
         var imgs = Array.isArray(imagesOrSrc)
           ? imagesOrSrc.filter(isSafeImageSrc)
           : (isSafeImageSrc(imagesOrSrc) ? [imagesOrSrc] : []);
-        var galleryEl = buildGalleryElement(imgs, showingEn ? cachedTr.title : origTitle, true);
+        var galleryEl = buildGalleryElement(imgs, showingEn ? manualTr.title : origTitle, true);
         if (galleryEl) {
           if (metaLine) galleryEl.style.marginTop = "12px";
           modalBody.appendChild(galleryEl);
         }
 
-        renderModalBodyText(showingEn ? cachedTr.body : origBody);
+        renderModalBodyText(showingEn ? manualTr.body : origBody);
         modalBody.appendChild(bodyParasWrap);
 
         if (pdfInfo && isSafePdfSrc(pdfInfo.pdfData)) {
@@ -6656,25 +6249,24 @@
           top.appendChild(meta);
         }
 
-        var cachedTr = currentLang === "en" ? getCachedPostTranslation(item) : null;
-        var hasEnManual = !!((typeof item.title_en === "string" && item.title_en.trim()) || (typeof item.text_en === "string" && item.text_en.trim()));
-        if (currentLang === "en" && cachedTr && postTrShowEn[item.id] === undefined) {
+        var manualTr = currentLang === "en" ? getManualPostTranslation(item) : null;
+        if (currentLang === "en" && manualTr && postTrShowEn[item.id] === undefined) {
           postTrShowEn[item.id] = true;
         }
-        var showingEn = !!(currentLang === "en" && cachedTr && postTrShowEn[item.id] !== false);
+        var showingEn = !!(currentLang === "en" && manualTr && postTrShowEn[item.id] !== false);
         var origTitle = item.title || t("Vereinsmeldung", "Club announcement");
         var origExcerpt = item.excerpt || "";
         var origBody = item.body || item.excerpt || "";
 
         var h3 = document.createElement("h3");
-        h3.textContent = showingEn ? cachedTr.title : origTitle;
+        h3.textContent = showingEn ? manualTr.title : origTitle;
 
         var excerpt = document.createElement("p");
         excerpt.className = "excerpt";
-        excerpt.textContent = showingEn ? cachedTr.excerpt : origExcerpt;
+        excerpt.textContent = showingEn ? manualTr.excerpt : origExcerpt;
 
         top.appendChild(h3);
-        if (origExcerpt || (showingEn && cachedTr.excerpt)) top.appendChild(excerpt);
+        if (origExcerpt || (showingEn && manualTr.excerpt)) top.appendChild(excerpt);
 
         var cardPdfBtn = createPdfButtonEl(item.pdfData, item.pdfName, item.title);
         if (cardPdfBtn) {
@@ -6705,67 +6297,34 @@
         linkGroup.appendChild(btn);
 
         if (currentLang === "en") {
-          var trBtn = document.createElement("button");
-          trBtn.type = "button";
-          var trKey = getPostTrCacheKey(item);
+          if (manualTr) {
+            var trBtn = document.createElement("button");
+            trBtn.type = "button";
 
-          function applyCardDisplay(isEnNow, trObj) {
-            if (isEnNow && trObj) {
-              h3.textContent = trObj.title;
-              excerpt.textContent = trObj.excerpt;
-              trBtn.disabled = false;
-              trBtn.className = "post-translate-link is-translated";
-              trBtn.textContent = "🇩🇪 Show German original";
-            } else {
-              h3.textContent = origTitle;
-              excerpt.textContent = origExcerpt;
-              trBtn.disabled = false;
-              trBtn.className = "post-translate-link";
-              trBtn.textContent = "🇬🇧 Show English translation";
-            }
-          }
-
-          applyCardDisplay(showingEn, cachedTr);
-
-          trBtn.addEventListener("click", function (e) {
-            e.stopPropagation();
-            var currentlyEn = !!(postTrShowEn[item.id] === true && getCachedPostTranslation(item));
-            if (currentlyEn) {
-              postTrShowEn[item.id] = false;
-              applyCardDisplay(false, null);
-              return;
-            }
-            var ready = getCachedPostTranslation(item);
-            if (ready) {
-              postTrShowEn[item.id] = true;
-              applyCardDisplay(true, ready);
-              return;
-            }
-            trBtn.disabled = true;
-            trBtn.textContent = "⏳ Translating …";
-            translatePostItem(item)
-              .then(function (trObj) {
-                postTrShowEn[item.id] = true;
-                applyCardDisplay(true, trObj);
-              })
-              .catch(function () {
-                applyCardDisplay(false, null);
-              });
-          });
-
-          linkGroup.appendChild(trBtn);
-
-          if (!cachedTr && !postTrFailed[trKey] && postTrShowEn[item.id] !== false) {
-            trBtn.disabled = true;
-            trBtn.textContent = "⏳ Translating …";
-            enqueueAutoTranslateCard(item, function (trObj, err) {
-              if (!card.isConnected || currentLang !== "en") return;
-              if (err || !trObj) {
-                applyCardDisplay(false, null);
-              } else if (postTrShowEn[item.id] !== false) {
-                applyCardDisplay(true, trObj);
+            function applyCardDisplay(isEnNow) {
+              if (isEnNow) {
+                h3.textContent = manualTr.title;
+                excerpt.textContent = manualTr.excerpt;
+                trBtn.className = "post-translate-link is-translated";
+                trBtn.textContent = "🇩🇪 Show German original";
+              } else {
+                h3.textContent = origTitle;
+                excerpt.textContent = origExcerpt;
+                trBtn.className = "post-translate-link";
+                trBtn.textContent = "🇬🇧 Show English translation";
               }
+            }
+
+            applyCardDisplay(showingEn);
+            trBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              var nextEn = postTrShowEn[item.id] === false;
+              postTrShowEn[item.id] = nextEn;
+              applyCardDisplay(nextEn);
             });
+            linkGroup.appendChild(trBtn);
+          } else {
+            linkGroup.appendChild(createTranslateLinkEl(origTitle, origBody));
           }
         }
         actionRow.appendChild(linkGroup);
@@ -6980,22 +6539,21 @@
           meta.appendChild(dot);
           meta.appendChild(dtSpan);
 
-          var cachedEvTr = currentLang === "en" ? getCachedEventTranslation(ev) : null;
-          var hasEvEnManual = !!((typeof ev.title_en === "string" && ev.title_en.trim()) || (typeof ev.description_en === "string" && ev.description_en.trim()) || (typeof ev.text_en === "string" && ev.text_en.trim()));
-          if (currentLang === "en" && cachedEvTr && eventTrShowEn[ev.id] === undefined) {
+          var manualEvTr = currentLang === "en" ? getManualEventTranslation(ev) : null;
+          if (currentLang === "en" && manualEvTr && eventTrShowEn[ev.id] === undefined) {
             eventTrShowEn[ev.id] = true;
           }
-          var showingEvEn = !!(currentLang === "en" && cachedEvTr && eventTrShowEn[ev.id] !== false);
+          var showingEvEn = !!(currentLang === "en" && manualEvTr && eventTrShowEn[ev.id] !== false);
           var origEvTitle = ev.title || t("Veranstaltung", "Event");
           var origEvDesc = ev.description || "";
           var origEvLoc = ev.location || "";
 
           var h3 = document.createElement("h3");
-          h3.textContent = showingEvEn ? cachedEvTr.title : origEvTitle;
+          h3.textContent = showingEvEn ? manualEvTr.title : origEvTitle;
 
           var summary = document.createElement("p");
           summary.className = "summary";
-          summary.textContent = showingEvEn ? cachedEvTr.description : origEvDesc;
+          summary.textContent = showingEvEn ? manualEvTr.description : origEvDesc;
 
           var info = document.createElement("div");
           info.className = "event-meta";
@@ -7008,7 +6566,7 @@
           var lSpan = null;
           if (origEvLoc) {
             lSpan = document.createElement("span");
-            lSpan.textContent = "📍 " + (showingEvEn ? (cachedEvTr.location || origEvLoc) : origEvLoc);
+            lSpan.textContent = "📍 " + (showingEvEn ? (manualEvTr.location || origEvLoc) : origEvLoc);
             info.appendChild(lSpan);
           }
 
@@ -7021,85 +6579,39 @@
             var evTrWrap = document.createElement("div");
             evTrWrap.className = "post-card-links";
             evTrWrap.style.marginTop = "8px";
-            var evTrBtn = document.createElement("button");
-            evTrBtn.type = "button";
-            var evFallbackLink = null;
-            var evTrKey = getEventTrCacheKey(ev);
 
-            function applyEventDisplay(isEnNow, trObj) {
-              if (isEnNow && trObj) {
-                h3.textContent = trObj.title || origEvTitle;
-                summary.textContent = trObj.description || origEvDesc;
-                if (lSpan) lSpan.textContent = "📍 " + (trObj.location || origEvLoc);
-                evTrBtn.disabled = false;
-                evTrBtn.className = "post-translate-link is-translated";
-                evTrBtn.textContent = "🇩🇪 Show German original";
-                if (evFallbackLink && evFallbackLink.parentNode) evFallbackLink.parentNode.removeChild(evFallbackLink);
-                evFallbackLink = null;
-              } else {
-                h3.textContent = origEvTitle;
-                summary.textContent = origEvDesc;
-                if (lSpan) lSpan.textContent = "📍 " + origEvLoc;
-                evTrBtn.disabled = false;
-                evTrBtn.className = "post-translate-link";
-                evTrBtn.textContent = "🌐 Translate to English";
-              }
-            }
+            if (manualEvTr) {
+              var evTrBtn = document.createElement("button");
+              evTrBtn.type = "button";
 
-            function showEventFallback() {
-              evTrBtn.disabled = false;
-              evTrBtn.className = "post-translate-link";
-              evTrBtn.textContent = "🌐 Translate to English";
-              if (!evFallbackLink) {
-                evFallbackLink = createTranslateLinkEl(origEvTitle, origEvDesc);
-                evTrWrap.appendChild(evFallbackLink);
-              }
-            }
-
-            applyEventDisplay(showingEvEn, cachedEvTr);
-            if (eventTrFailed[evTrKey] && !hasEvEnManual && !cachedEvTr) {
-              showEventFallback();
-            }
-
-            evTrBtn.addEventListener("click", function (e) {
-              e.stopPropagation();
-              var currentlyEn = !!(eventTrShowEn[ev.id] === true && getCachedEventTranslation(ev));
-              if (currentlyEn) {
-                eventTrShowEn[ev.id] = false;
-                applyEventDisplay(false, null);
-                return;
-              }
-              var ready = getCachedEventTranslation(ev);
-              if (ready) {
-                eventTrShowEn[ev.id] = true;
-                applyEventDisplay(true, ready);
-                return;
-              }
-              evTrBtn.disabled = true;
-              evTrBtn.textContent = "⏳ Translating …";
-              translateEventItem(ev)
-                .then(function (trObj) {
-                  eventTrShowEn[ev.id] = true;
-                  applyEventDisplay(true, trObj);
-                })
-                .catch(function () {
-                  showEventFallback();
-                });
-            });
-
-            evTrWrap.appendChild(evTrBtn);
-            body.appendChild(evTrWrap);
-
-            if (!cachedEvTr && !eventTrFailed[evTrKey] && eventTrShowEn[ev.id] !== false) {
-              enqueueAutoTranslateEvent(ev, function (trObj, err) {
-                if (!row.isConnected || currentLang !== "en") return;
-                if (err || !trObj) {
-                  showEventFallback();
-                } else if (eventTrShowEn[ev.id] !== false) {
-                  applyEventDisplay(true, trObj);
+              function applyEventDisplay(isEnNow) {
+                if (isEnNow) {
+                  h3.textContent = manualEvTr.title;
+                  summary.textContent = manualEvTr.description;
+                  if (lSpan) lSpan.textContent = "📍 " + manualEvTr.location;
+                  evTrBtn.className = "post-translate-link is-translated";
+                  evTrBtn.textContent = "🇩🇪 Show German original";
+                } else {
+                  h3.textContent = origEvTitle;
+                  summary.textContent = origEvDesc;
+                  if (lSpan) lSpan.textContent = "📍 " + origEvLoc;
+                  evTrBtn.className = "post-translate-link";
+                  evTrBtn.textContent = "🇬🇧 Show English translation";
                 }
+              }
+
+              applyEventDisplay(showingEvEn);
+              evTrBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                var nextEn = eventTrShowEn[ev.id] === false;
+                eventTrShowEn[ev.id] = nextEn;
+                applyEventDisplay(nextEn);
               });
+              evTrWrap.appendChild(evTrBtn);
+            } else {
+              evTrWrap.appendChild(createTranslateLinkEl(origEvTitle, origEvDesc));
             }
+            body.appendChild(evTrWrap);
           }
 
           var actionWrap = document.createElement("div");
@@ -7570,7 +7082,11 @@
                 isoDate: d.isoDate || "",
                 time: d.time || "19:00 – 21:00 Uhr",
                 location: d.location || "Schützenhaus Partenen",
-                description: d.description || ""
+                description: d.description || "",
+                title_en: typeof d.title_en === "string" ? d.title_en.trim() : "",
+                description_en: typeof d.description_en === "string" ? d.description_en.trim() : "",
+                text_en: typeof d.text_en === "string" ? d.text_en.trim() : "",
+                location_en: typeof d.location_en === "string" ? d.location_en.trim() : ""
               });
             });
             liveEvents = loaded;
@@ -7609,7 +7125,11 @@
                   isoDate: d.isoDate || "",
                   time: d.time || "19:00 – 21:00 Uhr",
                   location: d.location || "Schützenhaus Partenen",
-                  description: d.description || ""
+                  description: d.description || "",
+                  title_en: typeof d.title_en === "string" ? d.title_en.trim() : "",
+                  description_en: typeof d.description_en === "string" ? d.description_en.trim() : "",
+                  text_en: typeof d.text_en === "string" ? d.text_en.trim() : "",
+                  location_en: typeof d.location_en === "string" ? d.location_en.trim() : ""
                 });
               } else {
                 var iso = String(d.isoDate || doc.id.replace(/^open_/, "")).slice(0, 10);
@@ -8937,7 +8457,7 @@
           btn.setAttribute("aria-pressed", active ? "true" : "false");
         });
 
-        var dict = STATIC_I18N[currentLang];
+        var dict = translations[currentLang] || STATIC_I18N.de;
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           var key = el.getAttribute("data-i18n");
           if (dict[key] !== undefined) el.textContent = dict[key];
@@ -9003,181 +8523,14 @@
         if (qrCloseBtn) qrCloseBtn.setAttribute("aria-label", t("Schließen", "Close"));
         if (qrImg) qrImg.alt = t("QR-Code zur öffentlichen Vereinsseite", "QR code for the public club website");
 
-        // Beim Umschalten auf EN fehlgeschlagene Versuche zurücksetzen; beim Rückwechsel auf DE Queues leeren
-        if (currentLang === "en") {
-          postTrFailed = {};
-        } else {
-          if (postTrQueueTimer) { clearTimeout(postTrQueueTimer); postTrQueueTimer = null; }
-          postTrQueue = [];
-          postTrCallbacks = {};
-          postTrQueueBusy = false;
-          eventTrQueue = [];
-          restoreGermanOriginalNodes();
-        }
-
-        // Dynamische Bereiche neu rendern
-        applyTexts(null);
-        updateOpeningBadge();
-        refreshNewsView();
-        renderEvents();
-        renderSeasonTable();
-        updateMemorialLabels();
-        renderMemorialTable();
-
-        // Im EN-Modus verbliebene deutsche Textknoten automatisch prüfen & übersetzen (mit localStorage-Cache)
-        if (currentLang === "en") {
-          setTimeout(function () {
-            if (currentLang === "en") translateRemainingGermanNodes();
-          }, 60);
-        }
-      }
-
-      // ============================================================
-      // AUTOMATISCHER SEITEN-SCANNER FÜR VERBLIEBENE DEUTSCHE TEXTE (EN)
-      // Dauercache in localStorage unter sv_en_cache_ + Originaltext in dataset.deOriginal
-      // ============================================================
-      var deScanQueue = [];
-      var deScanQueueBusy = false;
-      var trackedDeNodes = [];
-      var deNodeOriginalMap = typeof WeakMap !== "undefined" ? new WeakMap() : null;
-
-      var GERMAN_WORD_RE = /\b(und|der|die|das|den|dem|des|für|mit|von|aus|bei|auf|zum|zur|ein|eine|einer|eines|einen|Uhr|Freitag|Montag|Dienstag|Mittwoch|Donnerstag|Samstag|Sonntag|Öffnungszeiten|Öffnungstag|Öffnungstage|Schützenhaus|Verein|Vereinsleben|Beitrag|Termin|Termine|PDF öffnen|PDF-Dokument|Schließen|Abbrechen|Senden|Anfrage|Anfragen|Geöffnet|Geschlossen|Hinweis|Telefon|Ansprechpartner|Feier|Feiern|Gästeschießen|Mitglied|Chronik|Gedenktafeln|Datenschutz|Impressum|Standort|Anreise)\b/i;
-
-      var PROPER_NOUN_SKIP_RE = /^(KB Schützenverein Gaschurn-Partenen|Kameradschaftsbund\b.*Gaschurn\s*-\s*Partenen.*|ASVÖ Vorarlberg|Vorarlberger Kameradschaftsbund|Vorarlberger Traditionsschützenregiment|Gemeinde Gaschurn-Partenen|Bezirkshauptmannschaft Bludenz|Gaschurn\s*[–-]\s*Partenen|Gaschurn-Partenen|Gaschurn|Partenen|Vorarlberg|Montafon|Rütler 43b.*|Valschavielstraße 160.*|Simon Schweighofer|Sabrina Kinzl|Karin Stocker|Konrad Kofler|Albert Scheier|Bernhart Wittwer|Gerd Spratler|Dietmar Schweighofer|Werner Wachter|Frank Sandrell|Andreas Barbisch|Arnold Wachter|Bernhart Hammerer|Lothar und Ingrid Dona|Johann Anton Keßler|Johann Kaspar Keßler|Franz Josef Tschanhenz|Anton Keßler|Josef Nann|Erwin Keßler|Dr\. Johann Joanisevic|Wilhelm Lochner|🇩🇪 DE|🇬🇧 EN|DE|EN)$/;
-
-      function getPersistentEnCache(text) {
-        var key = "sv_en_cache_" + trHashStr(text);
-        try {
-          var val = localStorage.getItem(key);
-          if (val && typeof val === "string") return val;
-        } catch (err) {}
-        return "";
-      }
-
-      function setPersistentEnCache(text, translated) {
-        var key = "sv_en_cache_" + trHashStr(text);
-        try {
-          localStorage.setItem(key, translated);
-        } catch (err) {}
-      }
-
-      function shouldSkipScanElement(el) {
-        if (!el || el.nodeType !== 1) return true;
-        var tag = el.tagName;
-        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT" || tag === "OPTION" || tag === "CODE" || tag === "PRE" || tag === "SVG" || tag === "PATH") {
-          return true;
-        }
-        if (el.closest) {
-          if (el.closest(".lang-pill, [data-set-lang], .editor-only, #editor-bar, #login-backdrop, #text-edit-backdrop, #post-form-panel, #event-form-panel, #opening-add-panel, #gedenktafeln-gaschurn tbody, #news-container, #chronik-posts-container, #termine-posts-container, #events-container, #lightbox-backdrop, .memorial-surname, .memorial-rank")) {
-            return true;
-          }
-        }
-        return false;
-      }
-
-      function looksGermanText(str) {
-        var s = String(str || "").trim();
-        if (!s || s.length < 2) return false;
-        // Zahlen, Daten, Uhrzeiten ohne Wörter, E-Mails & URLs überspringen
-        if (/^[\d.\s·:–\-,+()\/°%#×▾→↗]+$/.test(s)) return false;
-        if (/^(https?:\/\/|mailto:|tel:|www\.|vbg\.|asvoe-|gaschurn-partenen\.|simon1234-tech\.)/i.test(s)) return false;
-        if (/@/.test(s) && /\.\w{2,}/.test(s) && s.indexOf(" ") === -1) return false;
-        if (PROPER_NOUN_SKIP_RE.test(s)) return false;
-        // Eigene Namen / reine Adresszeilen mit Hausnummer nicht an API senden
-        if (/\b(Valschavielstraße|Rütler 43b|Bezirkshauptmannschaft|Schweighofer|Kinzl|Stocker|Kofler)\b/.test(s) && s.length < 95) return false;
-        return /[äöüÄÖÜß]/.test(s) || GERMAN_WORD_RE.test(s);
-      }
-
-      function rememberAndApplyDeNode(node, originalRaw, translatedText) {
-        if (!node || !translatedText) return;
-        var lead = (originalRaw.match(/^\s*/) || [""])[0];
-        var trail = (originalRaw.match(/\s*$/) || [""])[0];
-        var parent = node.parentElement;
-
-        if (deNodeOriginalMap && !deNodeOriginalMap.has(node)) {
-          deNodeOriginalMap.set(node, originalRaw);
-          trackedDeNodes.push({ node: node, original: originalRaw, parent: parent });
-        } else if (!deNodeOriginalMap) {
-          var already = trackedDeNodes.some(function (entry) { return entry.node === node; });
-          if (!already) trackedDeNodes.push({ node: node, original: originalRaw, parent: parent });
-        }
-        if (parent && parent.dataset && parent.childNodes.length === 1 && !parent.dataset.deOriginal) {
-          parent.dataset.deOriginal = originalRaw;
-        }
-        node.nodeValue = lead + translatedText + trail;
-      }
-
-      function restoreGermanOriginalNodes() {
-        deScanQueue = [];
-        for (var i = 0; i < trackedDeNodes.length; i++) {
-          var entry = trackedDeNodes[i];
-          if (entry && entry.node && entry.node.parentNode) {
-            entry.node.nodeValue = entry.original;
-          }
-          if (entry && entry.parent && entry.parent.dataset && entry.parent.dataset.deOriginal !== undefined) {
-            delete entry.parent.dataset.deOriginal;
-          }
-        }
-        trackedDeNodes = [];
-        if (deNodeOriginalMap && typeof WeakMap !== "undefined") {
-          deNodeOriginalMap = new WeakMap();
-        }
-      }
-
-      function pumpDeScanQueue() {
-        if (deScanQueueBusy || !deScanQueue.length) return;
-        if (currentLang !== "en") {
-          deScanQueue = [];
-          return;
-        }
-        var job = deScanQueue.shift();
-        deScanQueueBusy = true;
-        var trimmed = job.trimmed;
-        var cached = getPersistentEnCache(trimmed);
-        var prom = cached ? Promise.resolve(cached) : translateTextViaMyMemory(trimmed).then(function (tr) {
-          if (tr) setPersistentEnCache(trimmed, tr);
-          return tr;
-        });
-
-        prom
-          .then(function (tr) {
-            if (currentLang === "en" && tr && job.node && job.node.isConnected) {
-              rememberAndApplyDeNode(job.node, job.originalRaw, tr);
-            }
-          })
-          .catch(function () {})
-          .then(function () {
-            deScanQueueBusy = false;
-            pumpDeScanQueue();
-          });
-      }
-
-      function translateRemainingGermanNodes() {
-        if (currentLang !== "en" || !document.body || typeof document.createTreeWalker !== "function") return;
-        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-        var node;
-        while ((node = walker.nextNode())) {
-          var parent = node.parentElement;
-          if (!parent || shouldSkipScanElement(parent)) continue;
-          if (deNodeOriginalMap && deNodeOriginalMap.has(node)) continue;
-          if (parent.dataset && parent.dataset.deOriginal !== undefined && parent.childNodes.length === 1) continue;
-          var raw = node.nodeValue || "";
-          var trimmed = raw.trim();
-          if (!looksGermanText(trimmed)) continue;
-          var cached = getPersistentEnCache(trimmed);
-          if (cached) {
-            rememberAndApplyDeNode(node, raw, cached);
-          } else {
-            var queued = false;
-            for (var i = 0; i < deScanQueue.length; i++) {
-              if (deScanQueue[i].node === node) { queued = true; break; }
-            }
-            if (!queued) {
-              deScanQueue.push({ node: node, originalRaw: raw, trimmed: trimmed });
-            }
-          }
-        }
-        pumpDeScanQueue();
+        // Dynamische Bereiche synchron und absturzsicher neu rendern
+        if (typeof applyTexts === "function") applyTexts(null);
+        if (typeof updateOpeningBadge === "function") updateOpeningBadge();
+        if (typeof refreshNewsView === "function") refreshNewsView();
+        if (typeof renderEvents === "function") renderEvents();
+        if (typeof renderSeasonTable === "function") renderSeasonTable();
+        if (typeof updateMemorialLabels === "function") updateMemorialLabels();
+        if (typeof renderMemorialTable === "function") renderMemorialTable();
       }
 
       // ============================================================
